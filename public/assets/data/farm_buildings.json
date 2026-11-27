@@ -1,0 +1,239 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "bld_bien_bao_1x1",
+   "mesh": "bld_bien_bao_1x1",
+   "model": "farm_buildings.glb",
+   "name": "Biển báo giới hạn cây",
+   "kind": "building",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/bld_bien_bao_1x1.png"
+  },
+  {
+   "id": "bld_chong_lam_thue_1x1",
+   "mesh": "bld_chong_lam_thue_1x1",
+   "model": "farm_buildings.glb",
+   "name": "Chòi người làm thuê",
+   "kind": "building",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/bld_chong_lam_thue_1x1.png"
+  },
+  {
+   "id": "bld_ham_mo_3x3",
+   "mesh": "bld_ham_mo_3x3",
+   "model": "farm_buildings.glb",
+   "name": "Hầm mỏ",
+   "kind": "building",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/bld_ham_mo_3x3.png"
+  },
+  {
+   "id": "bld_khung_cui_2x2",
+   "mesh": "bld_khung_cui_2x2",
+   "model": "farm_buildings.glb",
+   "name": "Khung cửi",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true,
+   "icon": "icons/bld_khung_cui_2x2.png"
+  },
+  {
+   "id": "bld_may_bo_lac_2x2",
+   "mesh": "bld_may_bo_lac_2x2",
+   "model": "farm_buildings.glb",
+   "name": "Máy bơ lạc",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true,
+   "icon": "icons/bld_may_bo_lac_2x2.png"
+  },
+  {
+   "id": "bld_may_chiet_mau_2x2",
+   "mesh": "bld_may_chiet_mau_2x2",
+   "model": "farm_buildings.glb",
+   "name": "Máy chiết màu",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true,
+   "icon": "icons/bld_may_chiet_mau_2x2.png"
+  },
+  {
+   "id": "bld_may_dong_hop_ca_2x2",
+   "mesh": "bld_may_dong_hop_ca_2x2",
+   "model": "farm_buildings.glb",
+   "name": "Máy đóng hộp cá",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true,
+   "icon": "icons/bld_may_dong_hop_ca_2x2.png"
+  },
+  {
+   "id": "bld_may_dong_hop_ca_chua_2x2",
+   "mesh": "bld_may_dong_hop_ca_chua_2x2",
+   "model": "farm_buildings.glb",
+   "name": "Máy đóng hộp cà chua",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true,
+   "icon": "icons/bld_may_dong_hop_ca_chua_2x2.png"
+  },
+  {
+   "id": "bld_may_ep_2x1",
+   "mesh": "bld_may_ep_2x1",
+   "model": "farm_buildings.glb",
+   "name": "Máy ép nước",
+   "kind": "building",
+   "footprint": [
+    2,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/bld_may_ep_2x1.png"
+  },
+  {
+   "id": "bld_nha_mien_tay_5x5",
+   "mesh": "bld_nha_mien_tay_5x5",
+   "model": "farm_buildings.glb",
+   "name": "Nhà miền Tây",
+   "kind": "building",
+   "footprint": [
+    5,
+    5
+   ],
+   "blocking": true,
+   "icon": "icons/bld_nha_mien_tay_5x5.png"
+  },
+  {
+   "id": "bld_nha_trang_trai_5x5",
+   "mesh": "bld_nha_trang_trai_5x5",
+   "model": "farm_buildings.glb",
+   "name": "Nhà trang trại",
+   "kind": "building",
+   "footprint": [
+    5,
+    5
+   ],
+   "blocking": true,
+   "icon": "icons/bld_nha_trang_trai_5x5.png"
+  },
+  {
+   "id": "bld_que_sang_1x1",
+   "mesh": "bld_que_sang_1x1",
+   "model": "farm_buildings.glb",
+   "name": "Que phát sáng",
+   "kind": "building",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/bld_que_sang_1x1.png"
+  },
+  {
+   "id": "bld_to_ong_2x2",
+   "mesh": "bld_to_ong_2x2",
+   "model": "farm_buildings.glb",
+   "name": "Tổ ong",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true,
+   "icon": "icons/bld_to_ong_2x2.png"
+  },
+  {
+   "id": "bld_xuong_dau_phu_2x2",
+   "mesh": "bld_xuong_dau_phu_2x2",
+   "model": "farm_buildings.glb",
+   "name": "Xưởng đậu phụ",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true,
+   "icon": "icons/bld_xuong_dau_phu_2x2.png"
+  },
+  {
+   "id": "bld_xuong_mut_3x3",
+   "mesh": "bld_xuong_mut_3x3",
+   "model": "farm_buildings.glb",
+   "name": "Xưởng mứt",
+   "kind": "building",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/bld_xuong_mut_3x3.png"
+  },
+  {
+   "id": "bld_xuong_pho_mai_2x2",
+   "mesh": "bld_xuong_pho_mai_2x2",
+   "model": "farm_buildings.glb",
+   "name": "Xưởng phô mai",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true,
+   "icon": "icons/bld_xuong_pho_mai_2x2.png"
+  },
+  {
+   "id": "bld_xuong_ruou_2x2",
+   "mesh": "bld_xuong_ruou_2x2",
+   "model": "farm_buildings.glb",
+   "name": "Xưởng rượu",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true,
+   "icon": "icons/bld_xuong_ruou_2x2.png"
+  },
+  {
+   "id": "bld_xuong_tra_2x2",
+   "mesh": "bld_xuong_tra_2x2",
+   "model": "farm_buildings.glb",
+   "name": "Xưởng trà",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true,
+   "icon": "icons/bld_xuong_tra_2x2.png"
+  }
+ ]
+}

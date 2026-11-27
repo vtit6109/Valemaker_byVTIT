@@ -1,0 +1,335 @@
+[
+  {
+    "id": "cai_ngot",
+    "name": "Cải ngọt",
+    "seedCost": 12,
+    "growthSeconds": 120,
+    "seasons": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "requiredLevel": 1,
+    "reward": {
+      "coins": 21,
+      "xp": 12,
+      "resource": {
+        "type": "rau",
+        "qty": 2
+      }
+    }
+  },
+  {
+    "id": "cu_cai",
+    "name": "Củ cải trắng",
+    "seedCost": 18,
+    "growthSeconds": 240,
+    "seasons": [
+      0,
+      2,
+      3
+    ],
+    "requiredLevel": 1,
+    "reward": {
+      "coins": 32,
+      "xp": 18,
+      "resource": {
+        "type": "rau",
+        "qty": 3
+      }
+    }
+  },
+  {
+    "id": "lua_nep",
+    "name": "Lúa nếp thơm",
+    "seedCost": 25,
+    "growthSeconds": 480,
+    "seasons": [
+      0,
+      1,
+      2
+    ],
+    "requiredLevel": 2,
+    "reward": {
+      "coins": 46,
+      "xp": 26,
+      "resource": {
+        "type": "ngu_coc",
+        "qty": 3
+      }
+    }
+  },
+  {
+    "id": "ca_chua_bi",
+    "name": "Cà chua bi",
+    "seedCost": 34,
+    "growthSeconds": 720,
+    "seasons": [
+      0,
+      1
+    ],
+    "requiredLevel": 3,
+    "reward": {
+      "coins": 62,
+      "xp": 34,
+      "resource": {
+        "type": "ca_chua",
+        "qty": 3
+      }
+    }
+  },
+  {
+    "id": "bap_vang",
+    "name": "Bắp vàng mật",
+    "seedCost": 45,
+    "growthSeconds": 1200,
+    "seasons": [
+      1,
+      2
+    ],
+    "requiredLevel": 4,
+    "reward": {
+      "coins": 83,
+      "xp": 45,
+      "resource": {
+        "type": "ngu_coc",
+        "qty": 4
+      }
+    }
+  },
+  {
+    "id": "dau_xanh",
+    "name": "Đậu xanh mẩy",
+    "seedCost": 58,
+    "growthSeconds": 1800,
+    "seasons": [
+      0,
+      1
+    ],
+    "requiredLevel": 5,
+    "reward": {
+      "coins": 108,
+      "xp": 58,
+      "resource": {
+        "type": "dau",
+        "qty": 4
+      }
+    }
+  },
+  {
+    "id": "dau_tay",
+    "name": "Dâu tây sương",
+    "seedCost": 76,
+    "growthSeconds": 3600,
+    "seasons": [
+      0,
+      3
+    ],
+    "requiredLevel": 6,
+    "reward": {
+      "coins": 145,
+      "xp": 78,
+      "resource": {
+        "type": "qua_mong",
+        "qty": 4
+      }
+    }
+  },
+  {
+    "id": "bi_do",
+    "name": "Bí đỏ tròn",
+    "seedCost": 98,
+    "growthSeconds": 7200,
+    "seasons": [
+      1,
+      2
+    ],
+    "requiredLevel": 8,
+    "reward": {
+      "coins": 190,
+      "xp": 105,
+      "resource": {
+        "type": "rau",
+        "qty": 5
+      }
+    }
+  },
+  {
+    "id": "oi_mat",
+    "name": "Ổi mật xanh",
+    "kind": "tree",
+    "seedCost": 60,
+    "cycleSeconds": 0,
+    "seasons": [
+      0,
+      1,
+      2
+    ],
+    "requiredLevel": 1,
+    "color": "#b6dc55",
+    "reward": {
+      "coins": 24,
+      "xp": 15,
+      "resource": {
+        "type": "trai_cay",
+        "qty": 2
+      }
+    }
+  },
+  {
+    "id": "quyt_nang",
+    "name": "Quýt nắng vàng",
+    "kind": "tree",
+    "seedCost": 85,
+    "cycleSeconds": 0,
+    "seasons": [
+      2,
+      3
+    ],
+    "requiredLevel": 2,
+    "color": "#ffac32",
+    "reward": {
+      "coins": 38,
+      "xp": 22,
+      "resource": {
+        "type": "trai_cay",
+        "qty": 3
+      }
+    }
+  },
+  {
+    "id": "man_tim",
+    "name": "Mận tím đồi",
+    "kind": "tree",
+    "seedCost": 110,
+    "cycleSeconds": 0,
+    "seasons": [
+      0,
+      1
+    ],
+    "requiredLevel": 3,
+    "color": "#ac64cd",
+    "reward": {
+      "coins": 50,
+      "xp": 28,
+      "resource": {
+        "type": "trai_cay",
+        "qty": 3
+      }
+    }
+  },
+  {
+    "id": "khe_hong",
+    "name": "Khế hồng sớm",
+    "kind": "tree",
+    "seedCost": 140,
+    "cycleSeconds": 0,
+    "seasons": [
+      1,
+      3
+    ],
+    "requiredLevel": 4,
+    "color": "#f2778d",
+    "reward": {
+      "coins": 65,
+      "xp": 35,
+      "resource": {
+        "type": "trai_cay",
+        "qty": 4
+      }
+    }
+  },
+  {
+    "id": "cuc_suong",
+    "name": "Cúc sương trắng",
+    "kind": "flower",
+    "seedCost": 35,
+    "cycleSeconds": 180,
+    "seasons": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "requiredLevel": 1,
+    "color": "#fff2db",
+    "reward": {
+      "coins": 8,
+      "xp": 6,
+      "resource": {
+        "type": "hoa",
+        "qty": 1
+      }
+    }
+  },
+  {
+    "id": "hoa_chuong",
+    "name": "Chuông tím biếc",
+    "kind": "flower",
+    "seedCost": 55,
+    "cycleSeconds": 300,
+    "seasons": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "requiredLevel": 2,
+    "color": "#ad79e2",
+    "reward": {
+      "coins": 13,
+      "xp": 10,
+      "resource": {
+        "type": "hoa",
+        "qty": 2
+      }
+    }
+  },
+  {
+    "id": "hoa_lua",
+    "name": "Hoa lửa cam",
+    "kind": "flower",
+    "seedCost": 75,
+    "cycleSeconds": 420,
+    "seasons": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "requiredLevel": 3,
+    "color": "#ff854b",
+    "reward": {
+      "coins": 19,
+      "xp": 14,
+      "resource": {
+        "type": "hoa",
+        "qty": 2
+      }
+    }
+  },
+  {
+    "id": "sao_hong",
+    "name": "Sao hồng nhỏ",
+    "kind": "flower",
+    "seedCost": 100,
+    "cycleSeconds": 600,
+    "seasons": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "requiredLevel": 4,
+    "color": "#ef75ae",
+    "reward": {
+      "coins": 28,
+      "xp": 20,
+      "resource": {
+        "type": "hoa",
+        "qty": 3
+      }
+    }
+  }
+]

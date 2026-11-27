@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "bld_gieng_1x1",
+   "mesh": "bld_gieng_1x1",
+   "model": "buildings.glb",
+   "name": "Giếng",
+   "kind": "building",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true
+  },
+  {
+   "id": "bld_nha_go_4x4",
+   "mesh": "bld_nha_go_4x4",
+   "model": "buildings.glb",
+   "name": "Nhà gỗ",
+   "kind": "building",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true
+  },
+  {
+   "id": "prop_hang_rao_1x1",
+   "mesh": "prop_hang_rao_1x1",
+   "model": "buildings.glb",
+   "name": "Hàng rào gỗ",
+   "kind": "fence",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true
+  },
+  {
+   "id": "prop_thung_go_1x1",
+   "mesh": "prop_thung_go_1x1",
+   "model": "buildings.glb",
+   "name": "Thùng gỗ",
+   "kind": "decor",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true
+  }
+ ]
+}

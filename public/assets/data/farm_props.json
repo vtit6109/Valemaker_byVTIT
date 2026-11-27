@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "bld_voi_tuoi_1x1",
+   "mesh": "bld_voi_tuoi_1x1",
+   "model": "farm_props.glb",
+   "name": "Vòi tưới",
+   "kind": "building",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": false
+  },
+  {
+   "id": "bld_coi_xay_gio_2x2",
+   "mesh": "bld_coi_xay_gio_2x2",
+   "model": "farm_props.glb",
+   "name": "Cối xay gió",
+   "kind": "building",
+   "footprint": [
+    2,
+    2
+   ],
+   "blocking": true
+  },
+  {
+   "id": "bld_silo_2x1",
+   "mesh": "bld_silo_2x1",
+   "model": "farm_props.glb",
+   "name": "Silo",
+   "kind": "building",
+   "footprint": [
+    2,
+    1
+   ],
+   "blocking": true
+  },
+  {
+   "id": "bld_mang_an_1x1",
+   "mesh": "bld_mang_an_1x1",
+   "model": "farm_props.glb",
+   "name": "Máng ăn",
+   "kind": "building",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true
+  },
+  {
+   "id": "bld_tru_dich_chuyen_1x1",
+   "mesh": "bld_tru_dich_chuyen_1x1",
+   "model": "farm_props.glb",
+   "name": "Trụ dịch chuyển",
+   "kind": "building",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true
+  },
+  {
+   "id": "bld_chot_bao_ve_1x1",
+   "mesh": "bld_chot_bao_ve_1x1",
+   "model": "farm_props.glb",
+   "name": "Chòi bảo vệ",
+   "kind": "building",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true
+  },
+  {
+   "id": "bld_tram_xang_1x1",
+   "mesh": "bld_tram_xang_1x1",
+   "model": "farm_props.glb",
+   "name": "Trạm xăng",
+   "kind": "building",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true
+  }
+ ]
+}

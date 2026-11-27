@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "town_cho_nhiem_vu_3x3",
+   "mesh": "town_cho_nhiem_vu_3x3",
+   "model": "town.glb",
+   "name": "Chợ nhiệm vụ",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_cho_nhiem_vu_3x3.png"
+  },
+  {
+   "id": "town_cho_ve_3x3",
+   "mesh": "town_cho_ve_3x3",
+   "model": "town.glb",
+   "name": "Chợ vé",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_cho_ve_3x3.png"
+  },
+  {
+   "id": "town_cong_ty_canh_quan_4x4",
+   "mesh": "town_cong_ty_canh_quan_4x4",
+   "model": "town.glb",
+   "name": "Công ty cảnh quan",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_cong_ty_canh_quan_4x4.png"
+  },
+  {
+   "id": "town_dai_ly_du_lich_3x3",
+   "mesh": "town_dai_ly_du_lich_3x3",
+   "model": "town.glb",
+   "name": "Đại lý du lịch",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_dai_ly_du_lich_3x3.png"
+  },
+  {
+   "id": "town_ga_ra_4x4",
+   "mesh": "town_ga_ra_4x4",
+   "model": "town.glb",
+   "name": "Ga-ra",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_ga_ra_4x4.png"
+  },
+  {
+   "id": "town_hoc_vien_4x4",
+   "mesh": "town_hoc_vien_4x4",
+   "model": "town.glb",
+   "name": "Học viện nông nghiệp",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_hoc_vien_4x4.png"
+  },
+  {
+   "id": "town_leu_su_kien_4x4",
+   "mesh": "town_leu_su_kien_4x4",
+   "model": "town.glb",
+   "name": "Lều sự kiện",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_leu_su_kien_4x4.png"
+  },
+  {
+   "id": "town_lo_ren_4x4",
+   "mesh": "town_lo_ren_4x4",
+   "model": "town.glb",
+   "name": "Lò rèn",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_lo_ren_4x4.png"
+  },
+  {
+   "id": "town_nghiep_doan_4x4",
+   "mesh": "town_nghiep_doan_4x4",
+   "model": "town.glb",
+   "name": "Nghiệp đoàn người làm",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_nghiep_doan_4x4.png"
+  },
+  {
+   "id": "town_nha_hang_4x4",
+   "mesh": "town_nha_hang_4x4",
+   "model": "town.glb",
+   "name": "Nhà hàng",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_nha_hang_4x4.png"
+  },
+  {
+   "id": "town_nha_kho_5x4",
+   "mesh": "town_nha_kho_5x4",
+   "model": "town.glb",
+   "name": "Nhà kho",
+   "kind": "town",
+   "footprint": [
+    5,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_nha_kho_5x4.png"
+  },
+  {
+   "id": "town_phong_thong_ke_3x3",
+   "mesh": "town_phong_thong_ke_3x3",
+   "model": "town.glb",
+   "name": "Phòng thống kê",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_phong_thong_ke_3x3.png"
+  },
+  {
+   "id": "town_phong_tranh_4x4",
+   "mesh": "town_phong_tranh_4x4",
+   "model": "town.glb",
+   "name": "Phòng tranh",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_phong_tranh_4x4.png"
+  },
+  {
+   "id": "town_quay_ca_3x3",
+   "mesh": "town_quay_ca_3x3",
+   "model": "town.glb",
+   "name": "Quầy cá",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_quay_ca_3x3.png"
+  },
+  {
+   "id": "town_quay_doi_tien_3x3",
+   "mesh": "town_quay_doi_tien_3x3",
+   "model": "town.glb",
+   "name": "Quầy đổi tiền",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_quay_doi_tien_3x3.png"
+  },
+  {
+   "id": "town_quay_nam_3x3",
+   "mesh": "town_quay_nam_3x3",
+   "model": "town.glb",
+   "name": "Quầy nấm",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_quay_nam_3x3.png"
+  },
+  {
+   "id": "town_quay_trai_cay_3x3",
+   "mesh": "town_quay_trai_cay_3x3",
+   "model": "town.glb",
+   "name": "Quầy trái cây",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_quay_trai_cay_3x3.png"
+  },
+  {
+   "id": "town_tap_hoa_4x4",
+   "mesh": "town_tap_hoa_4x4",
+   "model": "town.glb",
+   "name": "Tạp hóa",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_tap_hoa_4x4.png"
+  },
+  {
+   "id": "town_tiem_banh_4x4",
+   "mesh": "town_tiem_banh_4x4",
+   "model": "town.glb",
+   "name": "Tiệm bánh",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_tiem_banh_4x4.png"
+  },
+  {
+   "id": "town_tiem_hoa_3x3",
+   "mesh": "town_tiem_hoa_3x3",
+   "model": "town.glb",
+   "name": "Tiệm hoa",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_tiem_hoa_3x3.png"
+  },
+  {
+   "id": "town_tiem_keo_3x3",
+   "mesh": "town_tiem_keo_3x3",
+   "model": "town.glb",
+   "name": "Tiệm kẹo",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_tiem_keo_3x3.png"
+  },
+  {
+   "id": "town_tiem_rau_4x4",
+   "mesh": "town_tiem_rau_4x4",
+   "model": "town.glb",
+   "name": "Tiệm rau",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_tiem_rau_4x4.png"
+  },
+  {
+   "id": "town_tiem_thu_cong_4x4",
+   "mesh": "town_tiem_thu_cong_4x4",
+   "model": "town.glb",
+   "name": "Tiệm thủ công",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_tiem_thu_cong_4x4.png"
+  },
+  {
+   "id": "town_tiem_thuoc_3x3",
+   "mesh": "town_tiem_thuoc_3x3",
+   "model": "town.glb",
+   "name": "Tiệm thuốc thảo mộc",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_tiem_thuoc_3x3.png"
+  },
+  {
+   "id": "town_toa_thi_chinh_5x4",
+   "mesh": "town_toa_thi_chinh_5x4",
+   "model": "town.glb",
+   "name": "Tòa thị chính",
+   "kind": "town",
+   "footprint": [
+    5,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_toa_thi_chinh_5x4.png"
+  },
+  {
+   "id": "town_trung_tam_hop_tac_4x4",
+   "mesh": "town_trung_tam_hop_tac_4x4",
+   "model": "town.glb",
+   "name": "Trung tâm hợp tác",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_trung_tam_hop_tac_4x4.png"
+  },
+  {
+   "id": "town_tu_do_3x3",
+   "mesh": "town_tu_do_3x3",
+   "model": "town.glb",
+   "name": "Tủ đồ",
+   "kind": "town",
+   "footprint": [
+    3,
+    3
+   ],
+   "blocking": true,
+   "icon": "icons/town_tu_do_3x3.png"
+  },
+  {
+   "id": "town_xuong_moc_4x4",
+   "mesh": "town_xuong_moc_4x4",
+   "model": "town.glb",
+   "name": "Xưởng mộc",
+   "kind": "town",
+   "footprint": [
+    4,
+    4
+   ],
+   "blocking": true,
+   "icon": "icons/town_xuong_moc_4x4.png"
+  }
+ ]
+}

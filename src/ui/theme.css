@@ -1,0 +1,572 @@
+:root {
+  color-scheme: light;
+  --paper: #fffaf0; --cream: #f4ecdb; --wood: #77583d; --ink: #354336; --muted: #747b67;
+  --leaf: #426946; --leaf-light: #e6efdb; --gold: #bd8528; --diamond: #3f849a; --danger: #a74235;
+  --line: #dfd7c3; --radius: 18px; --radius-sm: 10px;
+  --shadow: 0 8px 32px #26351c24, 0 2px 5px #26351c15;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px;
+  --text-xs: 12px; --text-sm: 14px; --text: 16px; --text-lg: 20px; --text-xl: 24px; --motion: 150ms;
+  /* Placeholder 32×32: thay các SVG này bằng public/assets/ui/cursor_*.png khi có ảnh thật. */
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 Q4 2 4 5 L4 24 Q4 27 7 25 L11 21 L15 28 Q16 30 18 29 L21 27 Q22 26 21 24 L17 18 L23 18 Q26 18 24 16 L7 3 Q6 2 5 3Z' fill='%23fff8df' stroke='%23354336' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M10 15 V5 Q10 2 12.5 2 Q15 2 15 5 V12 Q17 10 19 12 Q21 10 23 13 Q26 12 27 16 L27 22 Q27 27 24 29 H13 Q10 28 8 25 L4 19 Q3 17 5 16 Q7 15 10 19Z' fill='%23fff8df' stroke='%23354336' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M15 12 V16 M19 12 V16 M23 13 V17' fill='none' stroke='%23927c59' stroke-width='1.3'/%3E%3C/svg%3E") 12 2, pointer;
+  --cursor-grabbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M7 15 V11 Q7 8 10 8 Q11 5 14 7 Q16 4 19 7 Q22 5 24 9 Q27 9 27 13 V21 Q27 26 24 28 H12 Q9 27 7 24 L4 19 Q3 16 5 15 Q6 14 7 15Z' fill='%23fff8df' stroke='%23354336' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 9 V15 M14 8 V14 M19 8 V14 M24 10 V15' fill='none' stroke='%23927c59' stroke-width='1.3'/%3E%3C/svg%3E") 15 15, grabbing;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); font-size: var(--text-sm);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #9cc4e8; cursor: var(--cursor-default); }
+label { cursor: inherit; } /* T-076: Chrome mặc định label = default → giữ con trỏ mới */
+[hidden] { display: none !important; }
+#c { width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+#c:active { cursor: var(--cursor-grabbing); }
+#c, .touch-stick { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.touch-stick { display: none; position: fixed; z-index: 4; width: 112px; height: 112px; margin: -56px 0 0 -56px; border: 2px solid #fffaf0b3; border-radius: 50%; background: #31482b59; pointer-events: none; touch-action: none; }
+.input-touch .touch-stick { display: grid; place-items: center; }
+.touch-stick-knob { width: 44px; height: 44px; border-radius: 50%; background: #fffaf0b3; border: 2px solid #42694680; }
+#touchWorkActions { display: none; position: fixed; left: 50%; bottom: calc(114px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5; gap: 6px; }
+.input-touch #touchWorkActions, .touch-placement-actions { display: flex; gap: 6px; }
+#touchWorkActions button { min-width: 44px; min-height: 44px; white-space: nowrap; touch-action: manipulation; }
+#touchWorkActions button[aria-pressed="true"] { background: var(--leaf); color: #fffaf0; }
+button, select, input { font: inherit; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); padding: 9px 14px; min-height: 36px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); cursor: var(--cursor-pointer); font-weight: 600; transition: background var(--motion), border-color var(--motion), box-shadow var(--motion), transform var(--motion); }
+button:hover:not(:disabled) { background: var(--leaf-light); border-color: #9caf8a; transform: translateY(-1px); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button.on, button.primary, button[aria-selected="true"] { background: var(--leaf); color: #fffaf0; border-color: var(--leaf); }
+button.primary:hover:not(:disabled), button.on:hover:not(:disabled) { background: #355939; }
+button.secondary { background: var(--cream); }
+button.danger { color: var(--danger); border-color: #d5aaa0; background: #fff0e9; }
+button:disabled { opacity: .46; cursor: var(--cursor-default); }
+:focus-visible { outline: 3px solid #d7a447; outline-offset: 3px; }
+.iconButton { padding: 6px; width: 36px; flex-shrink: 0; border: 0; background: #eee6d5; border-radius: 50%; }
+h1, h2, h3, p { margin: 0; }
+h2 { font-size: var(--text-xl); letter-spacing: -.6px; line-height: 1.3; color: var(--wood); }
+h3 { font-size: var(--text); margin: var(--s4) 0 var(--s2); }
+p { margin: 0 0 var(--s4); }
+small { font-size: var(--text-xs); }
+.muted { color: var(--muted); font-size: var(--text-sm); line-height: 1.6; }
+.eyebrow { display: block; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: 1.5px; margin-bottom: var(--s1); }
+.hudCard, .currency { background: #fffaf0ed; border: 1px solid #fffdf6bd; border-radius: var(--radius); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+#gameUI { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+#gameUI button, #gameUI select, #gameUI .hudCard, #walletHud { pointer-events: auto; }
+#farmHud { position: absolute; top: var(--s6); left: var(--s6); width: 296px; display: grid; gap: var(--s2); }
+.levelCard { display: grid; grid-template-columns: 48px 1fr; gap: var(--s3); padding: var(--s3); }
+.levelBadge { display: grid; place-items: center; border-radius: 14px; background: var(--leaf); color: var(--paper); font-size: 28px; font-weight: 800; box-shadow: inset 0 0 0 3px #ffffff20; }
+.levelBadge.levelLarge { font-size: 18px; font-variant-numeric: tabular-nums; }
+.hudRow { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+#xpLabel { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.seasonCard { padding: var(--s3) var(--s4); }
+#gameUI #fpsHud { padding: 6px 8px; width: fit-content; max-width: 100%; font-size: 11px; font-variant-numeric: tabular-nums; pointer-events: none; }
+#fpsHud[data-level="good"] { color: var(--leaf); }
+#fpsHud[data-level="fair"] { color: #876014; }
+#fpsHud[data-level="poor"] { color: var(--danger); }
+#seasonTime { color: var(--muted); }
+progress { display: block; appearance: none; border: 0; border-radius: 20px; overflow: hidden; width: 100%; height: 7px; margin-top: var(--s2); background: #e0e3d1; accent-color: var(--leaf); }
+progress::-webkit-progress-bar { background: #e0e3d1; border-radius: 20px; }
+progress::-webkit-progress-value { background: var(--leaf); border-radius: 20px; }
+progress::-moz-progress-bar { background: var(--leaf); border-radius: 20px; }
+#seasonProgress { accent-color: #bb984f; height: 5px; }
+#seasonProgress::-webkit-progress-value { background: #bb984f; }
+#seasonProgress::-moz-progress-bar { background: #bb984f; }
+#walletHud { position: absolute; top: var(--s6); right: var(--s6); text-align: right; }
+.wallet { display: flex; gap: var(--s2); }
+.currency { display: flex; align-items: center; gap: var(--s2); min-width: 94px; padding: 10px 14px 10px 10px; font-size: var(--text); font-variant-numeric: tabular-nums; }
+.coins { color: var(--gold); } .diamonds { color: var(--diamond); } .medals { color: var(--wood); }
+.assetIcon { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; flex-shrink: 0; }
+#saveStatus { display: inline-block; margin: var(--s2) var(--s1) 0; color: #fff; text-shadow: 0 1px 4px #24341b; font-size: 11px; }
+#saveConflict { max-width: min(340px, calc(100vw - 24px)); padding: var(--s3); text-align: left; font-size: var(--text-sm); }
+#saveConflict p { margin: 0 0 var(--s2); }
+#saveConflict button { margin: 2px; }
+#tileStatus { position: absolute; top: 108px; right: var(--s6); padding: var(--s3) var(--s4); width: 304px; line-height: 1.55; }
+#tileStatus:empty { display: none; }
+#tractorFuel { position: absolute; bottom: 150px; left: var(--s6); width: 265px; padding: var(--s3) var(--s4); }
+#tractorFuel small { display: block; margin-top: var(--s2); color: var(--muted); }
+#fuelLabel { font-size: var(--text-xs); }
+#panelActions { position: absolute; bottom: 145px; right: var(--s6); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); max-width: 260px; }
+#panelActions button { box-shadow: 0 3px 12px #23322220; background: #fffaf0ef; font-size: var(--text-xs); }
+#panelActions #settingsToggle { grid-column: 1 / -1; }
+[data-tooltip] { position: relative; }
+[data-tooltip]::after { content: attr(data-tooltip); position: absolute; right: 0; bottom: calc(100% + 8px); padding: 7px 10px; border-radius: 8px; width: max-content; max-width: 280px; background: #354336; color: #fffaf0; font-weight: 400; font-size: 12px; box-shadow: var(--shadow); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(3px); transition: opacity var(--motion), transform var(--motion); z-index: 2; }
+[data-tooltip]:hover::after, [data-tooltip]:focus-visible::after { opacity: 1; visibility: visible; transform: translateY(0); }
+#tools { position: absolute; bottom: var(--s4); left: 50%; transform: translateX(-50%); display: flex; gap: 5px; padding: var(--s2); border-radius: 20px; max-width: calc(100vw - 32px); overflow-x: auto; }
+#tools button { position: relative; display: flex; flex-direction: column; justify-content: flex-end; flex-shrink: 0; width: 59px; height: 67px; padding: 7px 3px; border-color: transparent; background: transparent; gap: 2px; }
+#tools button>span { font-size: 23px; line-height: 28px; }
+#tools small { font-size: 10px; font-weight: 650; white-space: nowrap; }
+#tools button.on { background: var(--leaf); color: #fffaf0; box-shadow: 0 3px 8px #42694640; border-color: #b6c79d; }
+kbd { background: #e8e7d9; border: 1px solid #d2d4c1; border-radius: 4px; padding: 1px 5px; color: var(--ink); font: 11px system-ui, sans-serif; }
+#tools kbd { position: absolute; top: 3px; left: 4px; padding: 0 3px; font-size: 9px; line-height: 13px; }
+#tools .on kbd { background: #ffffff26; border-color: #ffffff40; color: #fff; }
+#toolContext { position: absolute; bottom: 107px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: var(--s2); white-space: nowrap; padding: 4px 10px; border-radius: 12px; background: #31482be6; color: #fffaf0; font-size: var(--text-xs); }
+#toolContext button { min-height: 28px; padding: 3px 8px; font-size: var(--text-xs); }
+#toolContext select { min-height: 28px; padding: 2px 6px; font-size: var(--text-xs); }
+#paintControls { display: inline-flex; gap: 6px; } #paintControls[hidden], #soilInfo[hidden] { display: none; }
+#keyHint { position: absolute; bottom: 105px; left: var(--s6); display: flex; align-items: center; gap: var(--s2); padding: 6px 8px 6px 12px; font-size: 11px; }
+#keyHint .iconButton { min-height: 24px; width: 24px; height: 24px; font-size: 10px; }
+#panelShade { position: fixed; inset: 0; z-index: 10; background: #18281766; backdrop-filter: blur(2px); }
+.panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 11; width: min(760px, calc(100vw - 40px)); max-height: min(680px, calc(100dvh - 48px)); border: 1px solid #fffdf6; border-radius: var(--radius); background: var(--paper); color: var(--ink); box-shadow: 0 20px 80px #17231450; padding: 0; overflow: hidden; display: flex; flex-direction: column; line-height: 1.55; animation: panelEnter var(--motion) ease-out; transition: opacity var(--motion), display var(--motion) allow-discrete; }
+.panel[hidden], dialog.panel:not([open]) { opacity: 0; pointer-events: none; }
+.panelHeader { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: 20px var(--s6) var(--s4); border-bottom: 1px solid var(--line); background: linear-gradient(120deg, #f4ecd7, #faf6ea); flex-shrink: 0; }
+.panelBody { overflow: auto; min-height: 0; padding: var(--s6); overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #b6b99f transparent; }
+.panel::backdrop { background: #18281766; backdrop-filter: blur(2px); }
+dialog.panel { inset: 0; margin: auto; transform: none; height: fit-content; }
+dialog.panel:not([open]) { display: none; }
+.pickerPanel { top: auto; bottom: 104px; transform: translateX(-50%); max-height: min(520px, calc(100dvh - 150px)); }
+.cardGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+#inventoryList { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.resourceCard, .cardGrid>section, .itemCard, #seedGrid>button { border: 1px solid var(--line); border-radius: 12px; background: #fffdf7; padding: var(--s4); }
+.resourceCard { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); font-size: var(--text-xs); }
+.resourceCard .assetIcon { width: 32px; height: 32px; }
+.resourceCard progress { flex-basis: 100%; }
+.expansionCard { margin-top: var(--s4); padding: var(--s4); background: var(--leaf-light); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+.cardGrid>section>b { display: block; color: var(--leaf); font-size: var(--text); margin-bottom: var(--s2); }
+#marketList>section>div, #questList>section>div { font-size: var(--text-xs); margin-bottom: var(--s3); }
+.marketOffer { display: flex; flex-wrap: wrap; gap: var(--s2); border-bottom: 1px solid var(--line); padding: var(--s3) 0; }
+.marketOffer>span { flex-basis: 100%; }
+.marketOffer button { font-size: var(--text-xs); padding: 5px 10px; min-height: 30px; }
+#questList { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#questList button { width: 100%; margin-top: var(--s2); }
+#seedGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#seedGrid>b { grid-column: 1 / -1; margin-top: var(--s2); color: var(--wood); }
+#seedGrid>button { display: flex; flex-wrap: wrap; justify-content: flex-start; text-align: left; font-weight: 500; font-size: var(--text-xs); }
+#seedGrid>button>.assetIcon, .itemCard .assetIcon { width: 40px; height: 40px; }
+#seedGrid>button.on:hover { background: #d9e8c9; }
+#seedGrid>button.on { background: var(--leaf-light); color: var(--leaf); border-color: var(--leaf); }
+.seedTabs { flex-wrap: wrap; overflow-x: visible; }
+.seedTabs button { font-size: var(--text-xs); padding: 5px 9px; }
+.seedTabs button.on { background: var(--leaf); color: #fffaf0; }
+.seedFilters { display: flex; gap: var(--s2); align-items: center; padding: var(--s3) var(--s6); flex-shrink: 0; font-size: var(--text-xs); }
+#seedSearch { flex: 1; width: 100%; min-width: 0; padding: var(--s2); border: 1px solid var(--line); border-radius: 8px; background: #fffdf8; color: var(--ink); }
+#seedCount { white-space: nowrap; }
+#seedGrid>button.seedCard { flex-wrap: nowrap; align-items: flex-start; gap: var(--s2); }
+.seedDetails { display: flex; flex-direction: column; min-width: 0; }
+.seedDetails>span { font-size: 11px; }
+.seedDetails .assetIcon { width: 16px; height: 16px; }
+.seedStatus { color: var(--wood); }
+#seedGrid>button:disabled { opacity: 0.65; cursor: var(--cursor-default); }
+#seedGrid>button.outOfSeason { opacity: 0.45; }
+#seedGrid>button[hidden] { display: none; }
+.itemCard { display: flex; justify-content: flex-start; text-align: left; font-size: var(--text-xs); gap: var(--s3); }
+.itemCard.on { background: var(--leaf-light); color: var(--leaf); }
+.itemCard[hidden] { display: none; }
+.itemCard:disabled { opacity: 0.65; cursor: var(--cursor-default); }
+.itemEmoji { font-size: 32px; }
+.tabs { display: flex; gap: var(--s1); padding: var(--s3) var(--s6) 0; border-bottom: 1px solid var(--line); overflow-x: auto; flex-shrink: 0; }
+.tabs button { white-space: nowrap; border-radius: 10px 10px 0 0; border-bottom: none; }
+.field { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(120px, 1fr); gap: var(--s4); align-items: center; padding: var(--s3) 0; border-bottom: 1px solid #e8e2d3; }
+.field.check { display: flex; gap: var(--s2); }
+select, input[type="number"] { background: #fffdf8; color: var(--ink); border: 1px solid #cfcfbb; border-radius: 8px; padding: var(--s2); min-width: 0; max-width: 100%; }
+input[type="range"] { width: 100%; accent-color: var(--leaf); cursor: var(--cursor-pointer); }
+select:not(:disabled), input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled), a[href] { cursor: var(--cursor-pointer); }
+input:not([type]), input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="url"], [type="tel"], [type="number"]), textarea, [contenteditable="true"] { cursor: text; }
+input[type="checkbox"] { accent-color: var(--leaf); width: 16px; height: 16px; }
+.buttonRow { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.note { background: var(--cream); border-radius: var(--radius-sm); padding: var(--s3); color: var(--muted); font-size: var(--text-xs); margin-top: var(--s4); }
+#help { line-height: 2; }
+#teleportPanel { width: min(530px, calc(100vw - 40px)); }
+#teleportFade { position: fixed; inset: 0; z-index: 30; background: #102018; opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
+#teleportFade.on { opacity: 1; pointer-events: auto; }
+#debugToggle { position: fixed; bottom: 108px; right: var(--s6); z-index: 4; font-size: var(--text-xs); min-height: 28px; padding: 4px 10px; }
+#debugPanel { width: min(680px, calc(100vw - 40px)); }
+#debugPanel .debugRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+#debugPanel fieldset { border: 1px solid var(--line); border-radius: 12px; margin: var(--s3) 0 0; padding: var(--s3); }
+#debugPanel legend { color: var(--leaf); font-weight: 700; padding: 0 var(--s2); }
+#debugPanel small { flex-basis: 100%; color: var(--muted); }
+#debugPanel input[type="number"] { width: 80px; }
+#debugPanel p[role="status"] { color: var(--leaf); background: var(--leaf-light); border-radius: 10px; padding: var(--s3); margin-top: var(--s3); }
+#toast { position: fixed; top: var(--s6); left: 50%; transform: translateX(-50%); width: min(380px, calc(100vw - 32px)); z-index: 40; pointer-events: none; display: grid; gap: var(--s2); }
+.toast { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--leaf); padding: var(--s3) var(--s4); border-radius: 12px; box-shadow: var(--shadow); line-height: 1.5; animation: toastEnter var(--motion) ease-out; }
+.toast[data-kind="error"] { border-left-color: var(--danger); }
+.toast[data-kind="success"] { border-left-color: #61903e; }
+.toast[data-kind="info"] { border-left-color: var(--diamond); }
+#loading { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #fffaf0 0, #e5edda 60%, #c8d9bd 100%); text-align: center; padding: var(--s4); }
+.loadingCard { width: min(440px, 100%); min-height: 0; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; padding: var(--s2); scrollbar-width: thin; }
+.loadingMark { font-size: 56px; }
+#loading h1 { font-size: 60px; letter-spacing: -3px; color: var(--leaf); margin: var(--s2) 0; }
+#loading p { color: var(--muted); margin: var(--s3) 0; }
+#loading progress { height: 8px; margin-top: 32px; }
+#loadingStatus { font-size: var(--text-xs); }
+#welcome { margin-top: var(--s4); }
+#welcome h2 { font-size: var(--text-lg); }
+#authForm { text-align: left; }
+#authFields { border: 0; padding: 0; margin: 0; min-width: 0; }
+#authFields .tabs { padding: var(--s2) 0; }
+#authFields .field { grid-template-columns: 1fr; gap: var(--s1); padding: var(--s1) 0; margin: var(--s2) 0 var(--s1); border: 0; }
+#authFields input { width: 100%; min-width: 0; padding: var(--s2); border: 1px solid var(--line); border-radius: 8px; background: #fffdf8; color: var(--ink); }
+#welcome small { color: var(--muted); }
+#authSubmit { width: 100%; margin-top: var(--s3); }
+.authActions { justify-content: center; margin: var(--s3) 0; }
+.authActions:not(:has(button:not([hidden]))) { display: none; }
+.linkButton { border: 0; background: transparent; padding: 6px; text-decoration: underline; color: var(--leaf); }
+#authStatus[data-error="true"], #accountStatus { color: var(--danger); }
+#authStatus:empty { display: none; }
+@media (min-width: 480px) {
+  #authRegisterFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+}
+@media (max-height: 800px) {
+  #loading .loadingMark { font-size: 24px; vertical-align: middle; }
+  #loading h1 { display: inline-block; font-size: 28px; line-height: 1.1; letter-spacing: -1px; margin: 0 0 0 var(--s2); vertical-align: middle; }
+  #loading .loadingCard > p:not(#loadingStatus) { display: none; }
+  #loading p { margin: var(--s2) 0; }
+  #loading progress { margin-top: var(--s3); }
+  #welcome { margin-top: var(--s2); }
+  #welcome small { line-height: 1.35; }
+  #authStatus { font-size: var(--text-xs); }
+  #authFields .tabs { padding: var(--s1) 0; }
+  #authFields .tabs button { padding: 6px 12px; }
+  #authFields .field { gap: 2px; padding: 0; margin: var(--s1) 0; }
+  #authFields input { padding: 6px; min-height: 32px; }
+  #authShowPassword { display: block; min-height: 28px; padding: 4px 0; }
+  #authSubmit { margin-top: var(--s2); }
+  .authActions { margin: var(--s2) 0; }
+}
+#buildingLabels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.buildingLabel { position: absolute; white-space: nowrap; transform: translate(-50%, -100%); background: #fffaf0ee; color: var(--leaf); border: 1px solid #b6c79d; border-radius: 10px; padding: 4px 10px; font-size: var(--text-xs); box-shadow: var(--shadow); }
+@keyframes panelEnter { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@keyframes toastEnter { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 1500px) { #panelActions { display: flex; flex-wrap: wrap; max-width: 430px; bottom: 120px; } #panelActions #settingsToggle { flex: 1; } #debugToggle { bottom: 80px; } }
+@media (max-width: 1100px) { #keyHint { display: none; } #toast { top: 175px; } }
+@media (max-width: 899px) {
+  #farmHud { top: var(--s3); left: var(--s3); width: 244px; gap: 6px; }
+  .levelCard { grid-template-columns: 38px 1fr; gap: var(--s2); padding: 9px; } .levelBadge { font-size: var(--text-xl); }
+  .levelBadge.levelLarge { font-size: 14px; }
+  .eyebrow { font-size: 8px; letter-spacing: 1px; } #farmHud .hudRow { flex-wrap: wrap; gap: 2px; }
+  #walletHud { top: var(--s3); right: var(--s3); } .currency { min-width: 66px; padding: 8px; font-size: var(--text-sm); gap: var(--s1); }
+  #tileStatus { top: 92px; right: var(--s3); width: 230px; font-size: 11px; padding: 10px; }
+  #tools { bottom: var(--s2); gap: 2px; padding: 5px; max-width: calc(100vw - 16px); }
+  #tools button { width: 49px; height: 61px; } #tools small { font-size: 9px; } #tools button>span { font-size: 20px; }
+  #toolContext { bottom: 87px; } #panelActions { right: var(--s3); bottom: 130px; gap: 5px; max-width: 220px; } #panelActions button { padding: 6px 8px; font-size: 11px; }
+  #debugToggle { right: var(--s3); bottom: 92px; } #tractorFuel { left: var(--s3); bottom: 130px; width: 220px; }
+  .panel { width: min(680px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); } .pickerPanel { bottom: 88px; max-height: calc(100dvh - 116px); }
+  .panelHeader { padding: var(--s4); } .panelBody { padding: var(--s4); } h2 { font-size: var(--text-lg); }
+  .tabs { padding: var(--s2) var(--s4) 0; } .tabs button { font-size: var(--text-xs); padding: 8px; }
+  #questList { grid-template-columns: 1fr; } #questList>section { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); } #questList>section>b { flex-basis: 100%; } #questList button { width: auto; margin-left: auto; }
+}
+@media (max-width: 580px) {
+  #farmHud { width: 194px; } .levelCard .hudRow>b { display: none; } .levelCard .eyebrow { letter-spacing: .2px; }
+  .currency { min-width: 0; font-size: var(--text-xs); padding: 7px 5px; } .currency .assetIcon { width: 19px; height: 19px; } .wallet { gap: 4px; }
+  #tileStatus { top: 156px; width: 180px; } #tractorFuel { bottom: 120px; width: 180px; }
+  #panelActions { max-width: 190px; } .cardGrid, #inventoryList, #seedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field { grid-template-columns: 1fr; gap: var(--s2); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Desktop giữ vị trí tuyệt đối cũ; chỉ cảm ứng dùng dock và menu gọn. */
+#touchDock { display: contents; }
+#farmMenuToggle, #touchContextActions, #touchEmotes { display: none; }
+.touchHelp { display: none; }
+#helpToggle { display: none; }
+button, select, .tabs, #tools { touch-action: manipulation; }
+.input-touch {
+  --touch-left: max(150px, calc(env(safe-area-inset-left, 0px) + 132px));
+  --touch-right: max(8px, env(safe-area-inset-right, 0px));
+  --touch-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+}
+.input-touch button, .input-touch select, .input-touch input:not([type="checkbox"]),
+.input-touch .iconButton { min-width: 44px; min-height: 44px; }
+.input-touch .iconButton { width: 44px; height: 44px; }
+.input-touch kbd, .input-touch #keyHint,
+.input-touch [data-tooltip]::after, .input-touch .keyboardHint { display: none; }
+.input-touch .touchHelp { display: block; }
+.input-touch #panelActions #helpToggle { display: inline-flex; }
+.input-touch #gameUI { padding: env(safe-area-inset-top, 0px) var(--touch-right) var(--touch-bottom) env(safe-area-inset-left, 0px); }
+.input-touch #tools {
+  left: var(--touch-left); right: var(--touch-right); bottom: var(--touch-bottom);
+  transform: none; max-width: none; gap: 4px; padding: 4px;
+  overscroll-behavior: contain; touch-action: pan-x; scrollbar-width: thin;
+  border-radius: 14px; scroll-snap-type: x proximity;
+}
+.input-touch #tools button { width: 54px; height: 58px; scroll-snap-align: start; }
+.input-touch #tools button>span { font-size: 22px; }
+.input-touch #tools small { font-size: 10px; }
+.input-touch #touchDock {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  position: fixed; left: var(--touch-left); right: var(--touch-right);
+  bottom: calc(var(--touch-bottom) + 74px); max-height: calc(100dvh - 160px - env(safe-area-inset-top, 0px));
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; pointer-events: none;
+}
+.input-touch #toolContext, .input-touch #touchWorkActions {
+  position: static; inset: auto; transform: none; flex-shrink: 0; max-width: 100%;
+  white-space: normal; padding: 0; background: transparent;
+}
+@media (min-width: 421px) {
+  .input-touch #toolName { display: none; }
+  .input-touch #toolContext:not(:has(>button:not([hidden]), >#soilInfo:not([hidden]))) { display: none; }
+}
+@media (min-width: 421px) and (max-width: 580px) {
+  #toolName, #toolContext:not(:has(>button:not([hidden]), >#paintControls:not([hidden]), >#soilInfo:not([hidden]))) { display: none; }
+}
+.input-touch #paintControls { display: none; } /* cảm ứng: Nền/Cọ dùng nút của touchHUD */
+.input-touch #toolContext button { min-height: 44px; max-width: 100%; white-space: normal; background: var(--paper); color: var(--ink); padding: 6px 10px; }
+.input-touch #touchWorkActions { display: flex; width: 100%; justify-content: flex-end; }
+.input-touch #touchWorkActions { align-items: flex-end; flex-wrap: wrap; }
+.input-touch .touch-placement-actions { width: 100%; gap: 4px; }
+.input-touch .touch-placement-actions button { flex: 1; padding: 6px 3px; font-size: 12px; }
+.input-touch #touchContextActions, .input-touch #touchEmotes {
+  display: flex; flex-shrink: 0; gap: 6px; max-width: 100%; overflow-x: auto;
+  pointer-events: auto; overscroll-behavior: contain; touch-action: pan-x;
+}
+.input-touch #touchContextActions button { flex-shrink: 0; padding: 6px 10px; font-size: 12px; max-width: 180px; }
+.input-touch #touchEmotes { padding: 4px; border-radius: 12px; background: var(--cream); }
+.input-touch #farmMenuToggle {
+  display: flex; position: absolute; right: var(--touch-right);
+  top: calc(max(8px, env(safe-area-inset-top, 0px)) + 62px); z-index: 7;
+}
+.input-touch #panelActions { display: none; }
+.input-touch.touch-menu-open #panelActions {
+  display: grid; position: absolute; top: calc(max(8px, env(safe-area-inset-top, 0px)) + 112px);
+  right: var(--touch-right); bottom: auto; width: 240px; max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 130px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto; overscroll-behavior: contain; gap: 6px; padding: 8px;
+  border-radius: 14px; background: var(--cream); box-shadow: var(--shadow); z-index: 6; pointer-events: auto;
+}
+.input-touch #panelActions #tractorToggle, .input-touch #panelActions #tractorRefuel { display: none; }
+.input-touch #panelActions button { min-width: 44px; min-height: 44px; }
+.input-touch #panelActions #debugToggle { position: static; font-size: 12px; }
+.input-touch.touch-menu-open #touchDock { visibility: hidden; }
+.input-touch #tractorFuel { bottom: auto; top: calc(max(8px, env(safe-area-inset-top, 0px)) + 108px); left: max(8px, env(safe-area-inset-left, 0px)); width: 140px; padding: 8px; }
+.input-touch #tractorFuel small { display: none; }
+.input-touch #farmHud { top: max(8px, env(safe-area-inset-top, 0px)); left: max(8px, env(safe-area-inset-left, 0px)); width: min(180px, 46vw); gap: 4px; }
+.input-touch #farmHud .levelCard { grid-template-columns: 32px 1fr; padding: 6px; gap: 6px; }
+.input-touch .levelCard .eyebrow, .input-touch .levelCard .hudRow>b { display: none; }
+.input-touch .seasonCard { padding: 6px 8px; font-size: 11px; }
+.input-touch #walletHud { top: max(8px, env(safe-area-inset-top, 0px)); right: var(--touch-right); max-width: 48vw; }
+.input-touch .wallet { gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
+.input-touch .currency { min-width: 0; padding: 5px; font-size: 12px; gap: 2px; }
+.input-touch .currency .assetIcon { width: 18px; height: 18px; }
+.input-touch #saveStatus { margin-top: 3px; font-size: 10px; }
+.input-touch #tileStatus { top: calc(max(8px, env(safe-area-inset-top, 0px)) + 122px); right: var(--touch-right); width: min(220px, 55vw); max-height: 70px; overflow-y: auto; font-size: 11px; padding: 6px 8px; }
+.input-touch #tileStatus:has(+ #tractorFuel:not([hidden])) { display: none; }
+.input-touch #toast { top: calc(max(8px, env(safe-area-inset-top, 0px)) + 110px); }
+.input-touch .panel, .input-touch dialog.panel {
+  width: min(760px, calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  left: calc(50% + (env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) / 2);
+  top: calc(50% + (env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) / 2);
+}
+.input-touch dialog.panel { inset: 0; }
+.input-touch .pickerPanel { bottom: auto; transform: translate(-50%, -50%); }
+.input-touch .panelHeader { padding: 8px 12px; gap: 8px; }
+.input-touch .panelBody { padding: 12px; overflow-x: hidden; overflow-wrap: anywhere; }
+.input-touch .panel .tabs { padding: 4px 12px 0; }
+.input-touch .seedTabs { flex-wrap: nowrap; overflow-x: auto; }
+.input-touch .seedFilters { padding: 6px 12px; flex-wrap: wrap; }
+.input-touch #seedCount { font-size: 11px; }
+.input-touch #saveConflict { position: absolute; right: 0; width: min(340px, calc(100vw - 24px)); max-width: calc(100vw - 24px); }
+/* Màn chào có thể hiện trước PointerEvent đầu tiên: dùng viewport, không đoán UA. */
+@media (max-width: 900px), (pointer: coarse) {
+  #loading { padding: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); height: var(--welcome-height, 100dvh); }
+  #loading .loadingCard { max-height: 100%; }
+  #loading button, #loading input { min-width: 44px; min-height: 44px; }
+  #loading input { font-size: 16px; scroll-margin: 12px; }
+  #loading .loadingMark { font-size: 24px; }
+  #loading h1 { display: inline-block; font-size: 28px; letter-spacing: -1px; }
+}
+@media (max-width: 580px) {
+  .input-touch .cardGrid, .input-touch #seedGrid, .input-touch #inventoryList { grid-template-columns: 1fr; }
+  .input-touch .field { grid-template-columns: minmax(0, 1fr); }
+  .input-touch .panel h2 { font-size: 18px; }
+}
+@media (max-height: 500px) {
+  .input-touch #farmHud .seasonCard { padding: 4px 8px; }
+  .input-touch #farmHud .seasonCard progress { display: none; }
+  .input-touch #tileStatus { display: none; }
+}
+
+/* T-048: compact catalogs only; keep the T-047 HUD/touch dock geometry. */
+body:not(.input-touch) .pickerPanel, body:not(.input-touch) #inventoryPanel { width: min(860px, calc(100vw - 40px)); max-height: min(80dvh, calc(100dvh - 128px)); }
+#seedGrid, #itemGrid, #inventoryList { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+#seedGrid>button.seedCard, #itemGrid>.itemCard, #inventoryList>.compactCard {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-wrap: nowrap; gap: 2px; min-width: 0; min-height: 116px; padding: 8px;
+  text-align: center; font-size: 12px; font-weight: 500;
+}
+#seedGrid>button>.assetIcon, #itemGrid>.itemCard>.assetIcon, #inventoryList>.compactCard .assetIcon {
+  width: 60px; height: 60px; object-fit: contain; display: block;
+}
+#itemGrid>.itemCard>.itemEmoji { width: 60px; height: 60px; line-height: 60px; }
+.seedDetails { width: 100%; }
+.cardName { display: block; width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 18px; }
+.cardPrice { display: flex; align-items: center; justify-content: center; gap: 2px; font-size: 11px; line-height: 16px; color: var(--wood); }
+.cardPrice .assetIcon, .seedDetails .cardPrice .assetIcon { width: 14px; height: 14px; }
+#inventoryList>.compactCard .cardPrice .assetIcon { width: 14px; height: 14px; }
+.cardBadges { position: absolute; top: 4px; right: 4px; max-width: calc(100% - 8px); padding: 0 4px; border-radius: 6px; background: var(--cream); color: var(--wood); font-size: 10px; line-height: 16px; }
+.cardBadges:empty { display: none; }
+#inventoryList>.compactCard.on { background: var(--leaf-light); color: var(--leaf); border-color: var(--leaf); }
+#seedGrid>[aria-disabled="true"], #itemGrid>[aria-disabled="true"] { cursor: var(--cursor-default); background: #eeeade; }
+#seedGrid>button.outOfSeason { opacity: .45; }
+.cardDetail { flex: 0 0 auto; min-height: 76px; max-height: 112px; overflow: auto; padding: 10px 18px; border-top: 1px solid var(--line); background: var(--cream); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; overscroll-behavior: contain; }
+.catalogHint { margin: 0 0 8px; font-size: 12px; }
+body.input-touch .catalogHint .keyboardHint { display: none; }
+body.input-touch .catalogHint .touchHelp { display: block; }
+#itemMove { margin-bottom: 8px; }
+#helpPanel { max-height: 80dvh; }
+.input-touch #seedGrid, .input-touch #itemGrid, .input-touch #inventoryList { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+.input-touch .cardDetail { min-height: 70px; max-height: 100px; padding: 6px 12px; }
+@media (max-height: 500px) {
+  .input-touch .pickerPanel .panelHeader, .input-touch #inventoryPanel .panelHeader { padding: 0 8px; min-height: 44px; }
+  .input-touch .pickerPanel .eyebrow, .input-touch #inventoryPanel .eyebrow { display: none; }
+  .input-touch .pickerPanel .tabs { padding: 0 8px; }
+  .input-touch .pickerPanel .tabs button { padding-top: 0; padding-bottom: 0; }
+  .input-touch .seedFilters { flex-wrap: nowrap; padding: 0 8px; }
+  .input-touch .seedFilters label { display: none; }
+  .input-touch .pickerPanel .panelBody, .input-touch #inventoryPanel .panelBody { padding: 4px 8px; }
+  .input-touch #seedGrid, .input-touch #itemGrid, .input-touch #inventoryList { gap: 6px; }
+  .input-touch #seedGrid>button.seedCard, .input-touch #itemGrid>.itemCard, .input-touch #inventoryList>.compactCard { height: 76px; min-height: 76px; padding: 2px; gap: 0; }
+  .input-touch #seedGrid>button>.assetIcon, .input-touch #itemGrid>.itemCard>.assetIcon, .input-touch #inventoryList>.compactCard>span>.assetIcon { width: 36px; height: 36px; }
+  .input-touch #itemGrid>.itemCard>.itemEmoji { width: 36px; height: 36px; line-height: 36px; }
+  .input-touch .pickerPanel .cardDetail, .input-touch #inventoryPanel .cardDetail { height: 52px; min-height: 52px; max-height: 52px; padding: 4px 8px; line-height: 14px; font-size: 11px; }
+  .input-touch .catalogHint { line-height: 16px; margin: 0; }
+  .input-touch #itemMove { margin: 0; }
+}
+
+/* ---------- T-050: vòng chọn công cụ kiểu GTA + giao diện gọn ---------- */
+body:not(.wheel-open) #tools { display: none; }
+body.wheel-open #tools {
+  display: block; position: fixed; inset: 0; transform: none; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+  z-index: 30; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(circle at 50% 50%, #18241666 0, #182416b8 40%, #18241650 78%);
+}
+body.wheel-open #tools button {
+  position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; padding: 6px 4px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  background: #fffaf0f2; color: var(--ink); border: 2px solid #ffffff90; box-shadow: 0 4px 14px #0005;
+  transition: box-shadow .12s, background .12s; touch-action: none;
+}
+body.wheel-open #tools button>span { font-size: 26px; line-height: 30px; }
+body.wheel-open #tools button small { font-size: 10px; }
+body.wheel-open #tools kbd { top: 2px; left: 50%; transform: translateX(-50%); }
+body.wheel-open #tools button.on { background: var(--leaf); color: #fffaf0; }
+body.wheel-open #tools button.hot { background: #fff; color: var(--ink); box-shadow: 0 0 0 4px #f2c14e, 0 6px 18px #0007; }
+body.wheel-open #tools button.on.hot { background: var(--leaf); color: #fffaf0; }
+body.wheel-open #tools #toolWheelCenter { transform: translate(-50%, -50%); width: 92px; height: 92px; }
+#toolWheelLabel { display: none; }
+body.wheel-open #toolWheelLabel {
+  display: block; position: absolute; left: 50%; top: calc(50% + 56px); transform: translateX(-50%); margin: 0;
+  padding: 4px 10px; border-radius: 10px; background: #182416c0; color: #fffaf0; font-size: 12px; white-space: nowrap; pointer-events: none;
+}
+@media (max-height: 560px), (max-width: 560px) {
+  body.wheel-open #tools button { width: 60px; height: 60px; padding: 4px 2px; }
+  body.wheel-open #tools button>span { font-size: 21px; line-height: 24px; }
+  body.wheel-open #tools button small { font-size: 9px; }
+  body.wheel-open #tools #toolWheelCenter { width: 72px; height: 72px; }
+  body.wheel-open #toolWheelLabel { top: calc(50% + 44px); font-size: 11px; }
+}
+/* PC: bỏ thanh công cụ dưới đáy → thẻ công cụ nhỏ + ☰ Menu góc phải-dưới. */
+#toolContext, #keyHint { bottom: var(--s6); }
+.wheelHint { opacity: .85; }
+.wheelHint kbd { margin: 0 2px; }
+#farmHud { width: 250px; }
+#farmHud .levelCard .eyebrow { display: none; }
+#farmHud .seasonCard { padding: var(--s2) var(--s4); }
+#farmMenuToggle {
+  display: flex; position: absolute; right: var(--s6); bottom: var(--s6); z-index: 7;
+  box-shadow: 0 3px 12px #23322230; background: #fffaf0f2; font-weight: 700;
+}
+body:not(.touch-menu-open) #panelActions { display: none; }
+body.touch-menu-open #panelActions { bottom: calc(var(--s6) + 52px); z-index: 7; padding: 8px; border-radius: 14px; background: var(--cream); box-shadow: var(--shadow); }
+#panelActions #helpToggle { display: inline-flex; justify-content: center; }
+#panelActions #debugToggle { position: static; }
+#panelActions #touch-emotes { display: none; }
+.input-touch #panelActions #touch-emotes:not([hidden]) { display: inline-flex; }
+/* Cảm ứng: không có hotbar; nút cách mép màn hình, cụm ngón cái phải gồm Công cụ + Làm. */
+.input-touch {
+  --touch-right: max(28px, calc(env(safe-area-inset-right, 0px) + 16px));
+  --touch-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+}
+.input-touch #touchDock { bottom: var(--touch-bottom); max-height: calc(100dvh - 120px - env(safe-area-inset-top, 0px)); }
+.input-touch #farmMenuToggle { bottom: auto; }
+.input-touch #touchWorkActions { gap: 12px; align-items: center; }
+#touchTool {
+  width: 60px; height: 60px; border-radius: 50%; padding: 0; font-size: 26px; line-height: 1;
+  background: #fffaf0f2; color: var(--ink); box-shadow: var(--shadow);
+  pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+#touchTool:active { transform: scale(.94); }
+/* Thắng `#touchWorkActions button { touch-action: manipulation }`: kéo ngón trên nút không được thành cuộn trang (pointercancel). */
+#touchWorkActions #touchTool { touch-action: none; }
+
+/* T-059: la bàn – mặt số xoay theo camera, kim đỏ cố định chỉ hướng đang nhìn */
+#compass { position: relative; justify-self: start; width: 76px; height: 76px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+#compass .compassDial { position: absolute; inset: 6px; border-radius: 50%; border: 1px dashed var(--line); }
+#compass .compassDial b { position: absolute; font-size: 11px; line-height: 14px; width: 18px; text-align: center; color: var(--muted); }
+#compass .compassDial .n { top: 1px; left: calc(50% - 9px); color: var(--danger); }
+#compass .compassDial .s { bottom: 1px; left: calc(50% - 9px); }
+#compass .compassDial .e { right: 1px; top: calc(50% - 7px); }
+#compass .compassDial .w { left: 1px; top: calc(50% - 7px); }
+#compass .compassNeedle { position: absolute; top: 22px; left: calc(50% - 4px); border: 4px solid transparent; border-bottom: 9px solid var(--danger); border-top: 0; }
+#compass .compassHeading { position: relative; top: 4px; font-size: 10px; color: var(--ink); font-weight: 600; }
+@media (max-width: 1100px) { #compass { width: 60px; height: 60px; } #compass .compassHeading { font-size: 9px; } #compass .compassNeedle { top: 21px; } #compass .compassHeading { top: 6px; } }
+
+/* T-060: danh sách nông trại */
+#farmList { list-style: none; margin: var(--s2) 0; padding: 0; display: grid; gap: var(--s2); }
+#farmList li { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s3); align-items: center; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--cream); }
+#farmList li small { grid-column: 1; color: var(--muted); }
+#farmList li .buttonRow { grid-column: 2; grid-row: 1 / span 2; }
+#newFarmName { flex: 1 1 160px; min-width: 0; }
+@media (max-width: 560px) { #farmList li { grid-template-columns: 1fr; } #farmList li .buttonRow { grid-column: 1; grid-row: auto; } }
+/* T-064: menu chính ở màn ngoài – nút lớn, mỗi mục mở một bảng có nút ← quay lại */
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#loading .startWho { margin: 0 0 var(--s3); font-size: var(--text-xs); }
+.startMenu { display: grid; gap: var(--s2); margin: var(--s3) auto; max-width: 340px; }
+.startMenu button { justify-content: flex-start; gap: var(--s3); padding: 10px 16px; min-height: 56px; border-radius: 14px; text-align: left; box-shadow: 0 2px 0 #0000000d; }
+.startMenu button > span:last-child { display: grid; gap: 1px; min-width: 0; }
+.startMenu button b { font-size: var(--text); }
+.startMenu button small { font-weight: 500; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.startMenu .startIcon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--cream); font-size: 18px; flex: none; }
+.startMenu .startPlay { min-height: 64px; }
+#welcome .startPlay small { color: #fffaf0d9; }
+.startMenu .startPlay .startIcon { background: #ffffff26; color: #fffaf0; }
+.startView { text-align: left; margin: var(--s2) 0; animation: toastEnter var(--motion) ease-out; }
+.startViewHeader { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s2); }
+.startViewHeader h3 { margin: 0; font-size: var(--text-lg); }
+.startViewHeader small { color: var(--muted); font-weight: 500; }
+.startBack { width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 18px; flex: none; }
+.startView h4 { margin: var(--s4) 0 var(--s1); font-size: var(--text-sm); color: var(--leaf); }
+.startView .field { display: grid; grid-template-columns: 1fr minmax(0, 1.3fr); align-items: center; gap: var(--s3); padding: var(--s1) 0; }
+.startView .field.check { display: flex; }
+.startView .field input[type="range"], .startView .field select { width: 100%; min-width: 0; }
+.startView .note { margin-top: var(--s3); }
+#startFarmList { list-style: none; margin: var(--s2) 0; padding: 0; display: grid; gap: var(--s2); }
+#startFarmList li { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s3); align-items: center; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--cream); }
+#startFarmList li[aria-current="true"] { border-color: var(--leaf); box-shadow: inset 3px 0 0 var(--leaf); }
+#startFarmList li small { grid-column: 1; color: var(--muted); }
+#startFarmList li button { grid-column: 2; grid-row: 1 / span 2; }
+.startCreate input { flex: 1 1 140px; min-width: 0; padding: var(--s2); border: 1px solid var(--line); border-radius: 8px; background: #fffdf8; color: var(--ink); }
+.startSteps { margin: var(--s2) 0; padding-left: 22px; display: grid; gap: var(--s2); line-height: 1.45; }
+#authAccount .buttonRow { justify-content: flex-start; }
+
+/* T-071: chia chỗ cho ví và giữ tên công cụ trên màn hình hẹp. */
+@media (max-width: 420px) {
+  #farmHud, .input-touch #farmHud { width: min(170px, 44vw); }
+  #walletHud, .input-touch #walletHud { max-width: 50vw; }
+  .wallet { flex-wrap: wrap; justify-content: flex-end; }
+  #toolName { display: inline; }
+  #toolContext:not([hidden]), .input-touch #toolContext:not([hidden]) { display: flex; }
+  .input-touch #toolName { padding: 4px 8px; border-radius: 10px; background: #31482be6; color: #fffaf0; }
+  /* Chừa chỗ nút ☰ Menu góc phải dưới: thanh công cụ dài (Gieo hạt + chọn giống) xuống dòng thay vì đè nút. */
+  #toolContext { max-width: calc(100vw - 140px); flex-wrap: wrap; white-space: normal; justify-content: center; left: calc(50% - 58px); }
+}
+
+/* T-077: lớp xoay màn hình nằm trên cả các dialog đang mở. */
+#orientationGate { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 24px; box-sizing: border-box; background: #263e2b; color: #fff9dc; text-align: center; font-size: 1.3rem; font-weight: 700; }
+#orientationGate[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#orientationGate::backdrop { background: #263e2b; }
+.rotateIllustration { position: relative; width: 110px; height: 100px; display: grid; place-items: center; }
+.rotatePhone { width: 37px; height: 68px; border: 4px solid currentColor; border-radius: 9px; box-sizing: border-box; animation: rotateDevice 2s ease-in-out infinite alternate; }
+.rotatePhone::after { content: ''; display: block; width: 12px; border-top: 3px solid currentColor; margin: 4px auto; }
+.rotateArrow { position: absolute; right: 0; top: 0; font-size: 2.5rem; line-height: 1; }
+@keyframes rotateDevice { 0%, 20% { transform: rotate(0); } 80%, 100% { transform: rotate(-90deg); } }
+#mobileFullscreen:not([hidden]) { position: fixed; z-index: 8; left: 50%; transform: translateX(-50%); top: max(4px, env(safe-area-inset-top)); padding: 6px 14px; min-height: 40px; font-size: .85rem; }
+body:has(.panel:not(dialog):not([hidden]), dialog.panel[open], #debugPanel:not([hidden])) #mobileFullscreen { display: none; }
+@media (max-height: 430px) and (orientation: landscape) {
+  #loading .loadingCard { padding: 0; }
+  #loading .loadingMark { font-size: 20px; }
+  #loading h1 { font-size: 23px; }
+  #welcome { margin-top: 2px; }
+  #loading .startWho { margin-bottom: 2px; }
+  #loading .startMenu { gap: 3px; margin: 3px auto; }
+  #loading .startMenu button { min-height: 44px; padding: 3px 10px; border-radius: 9px; }
+  #loading .startMenu .startIcon { width: 30px; height: 30px; font-size: 16px; }
+  #loading .startMenu button b { font-size: 14px; }
+  #loading .startMenu button small { font-size: 11px; line-height: 1.15; }
+}

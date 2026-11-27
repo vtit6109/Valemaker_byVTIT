@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#426946">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ValeMaker">
+<meta name="application-name" content="ValeMaker">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>ValeMaker - Thung Lũng của bạn</title>
+<link rel="stylesheet" href="/src/ui/theme.css">
+</head>
+<body>
+<dialog id="orientationGate" aria-labelledby="orientationMessage"><div class="rotateIllustration" aria-hidden="true"><span class="rotatePhone"></span><span class="rotateArrow">↻</span></div><p id="orientationMessage">Xoay ngang điện thoại để chơi</p></dialog>
+<button id="mobileFullscreen" type="button" hidden>⛶ Toàn màn hình</button>
+<canvas id="c" aria-label="Thế giới nông trại 3D" inert></canvas>
+<div id="loading" role="dialog" aria-modal="true" aria-labelledby="loadingTitle" tabindex="-1">
+  <div class="loadingCard"><span class="loadingMark" aria-hidden="true">🌱</span><h1 id="loadingTitle">ValeMaker</h1><p>Một góc xanh của riêng bạn</p>
+    <section id="welcome" aria-labelledby="welcomeTitle">
+      <!-- T-064: menu chính – Chơi / Nông trại / Cài đặt / Hướng dẫn / Tài khoản; dùng được cả trước khi đăng nhập. -->
+      <h2 id="welcomeTitle" class="srOnly">Menu chính</h2>
+      <p id="startWho" class="startWho">Đang chơi: Khách</p>
+      <p id="authStatus" role="status" aria-live="polite" aria-atomic="true">Đang kiểm tra tài khoản…</p>
+      <div class="buttonRow authActions"><button id="authRetry" type="button" hidden>Thử lại</button></div>
+      <nav id="startMenu" class="startMenu" aria-label="Menu chính">
+        <button id="authEnter" class="primary startPlay" type="button"><span class="startIcon" aria-hidden="true">▶</span><span><b>Chơi</b><small id="startPlayName">Nông trại 1</small></span></button>
+        <button type="button" data-start-view="startFarms"><span class="startIcon" aria-hidden="true">🏡</span><span><b>Nông trại</b><small id="startFarmsLabel">Chọn hoặc tạo nông trại</small></span></button>
+        <button type="button" data-start-view="startSettings"><span class="startIcon" aria-hidden="true">⚙</span><span><b>Cài đặt</b><small>Đồ họa, âm thanh, camera</small></span></button>
+        <button type="button" data-start-view="startHelp"><span class="startIcon" aria-hidden="true">❓</span><span><b>Hướng dẫn</b><small>Cách chơi cơ bản</small></span></button>
+        <button type="button" data-start-view="startAccount"><span class="startIcon" aria-hidden="true">👤</span><span><b>Tài khoản</b><small id="startAccountLabel">Đăng nhập / Đăng ký</small></span></button>
+      </nav>
+      <div id="startFarms" class="startView" role="group" aria-labelledby="startFarmsTitle" hidden>
+        <header class="startViewHeader"><button class="startBack" type="button" aria-label="Quay lại menu">←</button><h3 id="startFarmsTitle">Nông trại <small id="startFarmCount"></small></h3></header>
+        <p id="startFarmsNote" class="note">Mỗi nông trại có tiền, kho, cấp và bản đồ riêng.</p>
+        <ul id="startFarmList"></ul>
+        <div class="buttonRow startCreate"><input id="startNewFarm" type="text" maxlength="40" placeholder="Tên nông trại mới" aria-label="Tên nông trại mới"><button id="startCreateFarm" type="button">＋ Tạo</button></div>
+      </div>
+      <div id="startSettings" class="startView" role="group" aria-labelledby="startSettingsTitle" hidden>
+        <header class="startViewHeader"><button class="startBack" type="button" aria-label="Quay lại menu">←</button><h3 id="startSettingsTitle">Cài đặt</h3></header>
+        <h4>Đồ họa</h4>
+        <label class="field">Chất lượng <select data-setting="graphics.preset"><option value="low">Thấp – máy yếu</option><option value="medium">Vừa</option><option value="high">Cao</option><option value="custom" hidden>Tùy chỉnh</option></select></label>
+        <label class="field">Độ sáng <output id="startBrightnessValue">100%</output><input type="range" min="0.6" max="1.6" step="0.05" data-setting="graphics.brightness"></label><button type="button" id="startBrightnessReset">Mặc định</button>
+        <label class="field check"><input type="checkbox" data-setting="showFps"> Hiện FPS</label>
+        <h4>Âm thanh</h4>
+        <label class="field">Tổng <input type="range" min="0" max="1" step="0.05" data-setting="audio.master"></label>
+        <label class="field">Nhạc <input type="range" min="0" max="1" step="0.05" data-setting="audio.music"></label>
+        <label class="field">Hiệu ứng <input type="range" min="0" max="1" step="0.05" data-setting="audio.sfx"></label>
+        <label class="field">Âm nền <input type="range" min="0" max="1" step="0.05" data-setting="audio.ambient"></label>
+        <label class="field">Giao diện <input type="range" min="0" max="1" step="0.05" data-setting="audio.ui"></label>
+        <label class="field check"><input type="checkbox" data-setting="audio.muted"> Tắt tiếng</label>
+        <h4>Điều khiển</h4>
+        <label class="field check"><input type="checkbox" data-setting="cameraFollow"> Camera tự xoay theo hướng đi</label>
+        <p class="note">Độ chi tiết mô hình đổi từ lần tải trang sau. Đổi phím và các tùy chọn khác: trong game mở ☰ Menu → Cài đặt.</p>
+      </div>
+      <div id="startHelp" class="startView" role="group" aria-labelledby="startHelpTitle" hidden>
+        <header class="startViewHeader"><button class="startBack" type="button" aria-label="Quay lại menu">←</button><h3 id="startHelpTitle">Hướng dẫn</h3></header>
+        <ol class="startSteps">
+          <li><b>Cuốc đất</b> (phím 1) rồi <b>Gieo</b> (phím 3) giống đã chọn.</li>
+          <li><b>Tưới</b> (phím 2) để cây lớn nhanh gấp đôi – mưa cũng tưới giúp.</li>
+          <li><b>Thu hoạch</b> (phím 4) lấy xu và XP; lên cấp mở giống và công trình hỗ trợ trồng trọt.</li>
+          <li>Bán nông sản ở <b>Chợ</b> (M) lấy kim cương mở thêm đất; làm <b>Nhiệm vụ</b> (J) lấy huy chương.</li>
+        </ol>
+        <p class="note">Đi: W A S D · chạy: Shift · Alt hiện/ẩn chuột · N tắt tiếng. Cây vẫn lớn khi tắt trang; 1 ngày trong game dài 15 phút.<br>Hướng dẫn đầy đủ: trong game nhấn <b>H</b>.</p>
+      </div>
+      <div id="startAccount" class="startView" role="group" aria-labelledby="startAccountTitle" hidden>
+        <header class="startViewHeader"><button class="startBack" type="button" aria-label="Quay lại menu">←</button><h3 id="startAccountTitle">Tài khoản</h3></header>
+        <p id="authOffline" class="note" hidden>Chưa kết nối được máy chủ – bấm <b>Thử lại</b> ở trên để đăng nhập. Vẫn chơi khách được.</p>
+        <div id="authAccount" hidden><p id="authGreeting"></p><p class="note">Nông trại lưu trên máy chủ (tối đa 5), chơi được ở máy khác.</p>
+          <div class="buttonRow"><button id="authLogout" type="button">Đăng xuất</button></div></div>
+        <form id="authForm" novalidate hidden>
+          <p class="note">Đăng nhập để lưu nông trại trên máy chủ và chơi ở máy khác. Không đăng nhập vẫn chơi được – lưu trên máy này.</p>
+          <fieldset id="authFields">
+          <div class="tabs" role="tablist" aria-label="Tài khoản">
+            <button id="authLoginTab" type="button" role="tab" aria-controls="authFormBody" aria-selected="true">Đăng nhập</button>
+            <button id="authRegisterTab" type="button" role="tab" aria-controls="authFormBody" aria-selected="false" tabindex="-1">Đăng ký</button>
+          </div>
+          <div id="authFormBody" role="tabpanel" aria-labelledby="authLoginTab">
+            <label class="field" for="authUsername">Tên đăng nhập<input id="authUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required aria-describedby="authUsernameHint"></label>
+            <small id="authUsernameHint">3–20 ký tự: chữ, số, _ hoặc dấu chấm.</small>
+            <label class="field" for="authPassword">Mật khẩu<input id="authPassword" name="password" type="password" autocomplete="current-password" required aria-describedby="authPasswordHint"></label>
+            <small id="authPasswordHint">8–72 ký tự, không toàn khoảng trắng hoặc trùng tên.</small>
+            <button id="authShowPassword" class="linkButton" type="button" aria-controls="authPassword authRepeat" aria-pressed="false">Hiện mật khẩu</button>
+            <div id="authRegisterFields" hidden>
+              <label class="field" for="authRepeat">Nhập lại mật khẩu<input id="authRepeat" name="passwordRepeat" type="password" autocomplete="new-password"></label>
+              <label class="field" for="authEmail">Email (tùy chọn)<input id="authEmail" name="email" type="email" autocomplete="email" maxlength="254"></label>
+            </div>
+            <button id="authSubmit" type="submit" class="primary">Đăng nhập</button>
+          </div>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+    <progress id="loadingProgress" max="100" value="5" aria-label="Tiến độ tải"></progress><p id="loadingStatus" role="status" aria-live="polite">Đang chuẩn bị nông trại…</p>
+  </div>
+</div>
+<div id="gameUI" inert>
+  <div id="farmHud" aria-label="Nông trại">
+    <div class="levelCard hudCard"><span class="levelBadge" id="farmLevel">1</span><div><small class="eyebrow">NÔNG TRẠI CỦA BẠN</small><div class="hudRow"><b>Cấp nông trại</b><small id="xpLabel">0 / 100 XP</small></div><progress id="xpProgress" max="1" value="0" aria-label="Tiến độ cấp nông trại"></progress></div></div>
+    <div class="seasonCard hudCard"><div class="hudRow"><b id="seasonName">🌱 Xuân</b><small id="seasonTime">17:00 còn lại</small></div><progress id="seasonProgress" max="1" value="0" aria-label="Tiến độ mùa"></progress></div>
+    <div id="compass" class="hudCard" role="img" aria-label="La bàn"><div class="compassDial"><b class="n">B</b><b class="e">Đ</b><b class="s">N</b><b class="w">T</b></div><i class="compassNeedle"></i><small class="compassHeading">Bắc</small></div>
+    <small id="fpsHud" class="hudCard" hidden title="Đo trên máy bạn · trung bình và khung chậm nhất trong 5 giây gần nhất">Đang đo FPS…</small>
+  </div>
+  <div id="walletHud"><div class="wallet">
+    <span class="currency coins" title="Xu"><img class="assetIcon" src="assets/icons/cur_coins.png" alt="Xu" width="24" height="24"><b id="coins">200</b></span>
+    <span class="currency diamonds" title="Kim cương"><img class="assetIcon" src="assets/icons/cur_diamonds.png" alt="Kim cương" width="24" height="24"><b id="diamonds">0</b></span>
+    <span class="currency medals" title="Huy chương"><img class="assetIcon" src="assets/icons/cur_medals.png" alt="Huy chương" width="24" height="24"><b id="medals">0</b></span>
+  </div><small id="saveStatus" role="status">Tự lưu mỗi 30 giây</small>
+  <div id="saveConflict" class="hudCard" role="alert" hidden><p>Nông trại đã được lưu ở nơi khác</p><button id="saveLatest" type="button">Tải bản mới nhất</button><button id="saveOverwrite" type="button">Ghi đè bằng bản này</button></div></div>
+  <small id="tileStatus" class="hudCard" role="status" aria-live="polite"></small>
+  <div id="tractorFuel" class="hudCard" hidden><b id="fuelLabel"></b><progress id="fuelProgress" max="50" value="50" aria-label="Xăng máy kéo"></progress><small>1–4 rồi nhấp hoặc giữ E (vừa chạy vừa làm) vùng 3×3 · 1 xăng/ô · V nạp trong 3 m</small></div>
+  <nav id="panelActions" aria-label="Bảng nông trại">
+    <button id="inventoryToggle" data-tooltip="Kho tài nguyên & mở đất" aria-label="Kho tài nguyên & mở đất" aria-expanded="false" aria-controls="inventoryPanel">🎒 Kho</button>
+    <button id="marketToggle" data-tooltip="Chợ nông sản · M" aria-label="Chợ nông sản · M" aria-expanded="false" aria-controls="marketPanel">🏪 Chợ</button>
+    <button id="questToggle" data-tooltip="Nhiệm vụ · J" aria-label="Nhiệm vụ · J" aria-expanded="false" aria-controls="questPanel">📜 Nhiệm vụ</button>
+    <button id="tractorToggle" data-tooltip="Gọi / lên / xuống máy kéo · T" aria-label="Gọi / lên / xuống máy kéo · T">🚜 Máy kéo</button>
+    <button id="tractorRefuel" data-tooltip="Nạp xăng tại trạm trong 3 m · V" aria-label="Nạp xăng tại trạm trong 3 m · V">⛽ Nạp xăng</button>
+    <button id="helpToggle" aria-controls="helpPanel" aria-expanded="false">❓ Hướng dẫn</button>
+    <button id="teleportToggle" data-tooltip="Dịch chuyển gần trụ trong 2 m" aria-label="Dịch chuyển gần trụ trong 2 m">🌀 Dịch chuyển</button>
+    <button id="settingsToggle" data-tooltip="Cài đặt" aria-label="Cài đặt" aria-expanded="false" aria-controls="settingsPanel">⚙ Cài đặt</button>
+  </nav>
+  <div id="keyHint" class="hudCard"><span><kbd data-key-action="help">H</kbd> hướng dẫn · <kbd data-key-actions="moveForward moveLeft moveBack moveRight">WASD</kbd> đi · nhấp ô để làm</span><button id="hintClose" class="iconButton" aria-label="Ẩn gợi ý phím">✕</button></div>
+  <div id="toolContext"><span id="toolName">Cuốc đất</span><span class="keyboardHint wheelHint">· giữ <kbd data-key-action="toolWheel">Tab</kbd> đổi</span><button id="seedToggle" hidden aria-expanded="false" aria-controls="seedPanel">Chọn giống</button><button id="itemToggle" hidden aria-expanded="false" aria-controls="itemPanel">Chọn đồ đặt</button><span id="paintControls" hidden><select id="surfSel" title="Loại nền" aria-label="Loại nền"></select><select id="brush" title="Cỡ cọ" aria-label="Cỡ cọ"><option value="0">1×1</option><option value="1" selected>3×3</option><option value="2">5×5</option></select></span><span id="soilInfo" hidden>Đất: <b id="soil">0.0</b> m³</span></div>
+  <nav id="tools" aria-label="Vòng chọn công cụ">
+    <button data-t="0" id="toolWheelCenter" title="Tay không · nhấp / chạm đất để đi"><span aria-hidden="true">✋</span><small>Tay không</small></button>
+    <p id="toolWheelLabel" aria-live="polite"></p>
+    <button data-t="1" class="on" aria-pressed="true" title="Cuốc đất · 1"><kbd data-key-action="hotbar1">1</kbd><span aria-hidden="true">⛏️</span><small>Cuốc</small></button>
+    <button data-t="2" title="Tưới nước · 2"><kbd data-key-action="hotbar2">2</kbd><span aria-hidden="true">💧</span><small>Tưới</small></button>
+    <button data-t="3" title="Gieo hạt · 3"><kbd data-key-action="hotbar3">3</kbd><span aria-hidden="true">🌱</span><small>Gieo</small></button>
+    <button data-t="4" title="Thu hoạch / trả ô trống về cỏ · 4"><kbd data-key-action="hotbar4">4</kbd><span aria-hidden="true">🧺</span><small>Thu</small></button>
+    <button data-t="5" title="Đào đất · 5"><kbd data-key-action="hotbar5">5</kbd><span aria-hidden="true">🪏</span><small>Đào</small></button>
+    <button data-t="6" title="Đắp đất · 6"><kbd data-key-action="hotbar6">6</kbd><span aria-hidden="true">⛰️</span><small>Đắp</small></button>
+    <button data-t="7" title="San phẳng · 7"><kbd data-key-action="hotbar7">7</kbd><span aria-hidden="true">📏</span><small>San</small></button>
+    <button data-t="8" title="Đổ nước · 8"><kbd data-key-action="hotbar8">8</kbd><span aria-hidden="true">🌊</span><small>Nước</small></button>
+    <button data-t="9" title="Sơn nền · 9"><kbd data-key-action="hotbar9">9</kbd><span aria-hidden="true">🖌️</span><small>Sơn</small></button>
+    <button data-t="10" title="Đặt đồ · 0, R xoay"><kbd data-key-action="hotbar10">0</kbd><span aria-hidden="true">🏡</span><small>Đặt đồ</small></button>
+    <button data-t="12" title="Cho ăn tối đa 3 phần từ kho · F. Thu sản phẩm bằng 4."><kbd data-key-action="feed">F</kbd><span aria-hidden="true">🌾</span><small>Cho ăn</small></button>
+    <button data-t="13" title="Đặt vòi tưới"><span aria-hidden="true">🚿</span><small>Vòi tưới</small></button>
+    <button data-t="11" title="Dỡ bỏ · X / Delete"><kbd data-key-action="hotbar11">X</kbd><span aria-hidden="true">🔨</span><small>Dỡ</small></button>
+  </nav>
+</div>
+<div id="panelShade" hidden aria-hidden="true"></div>
+<section id="inventoryPanel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="inventoryTitle" tabindex="-1">
+  <header class="panelHeader"><div><small class="eyebrow">NÔNG TRẠI</small><h2 id="inventoryTitle">Kho tài nguyên</h2></div><button class="iconButton" data-panel-close aria-label="Đóng kho">✕</button></header>
+  <div class="panelBody"><p class="muted catalogHint"><span class="keyboardHint">Nhấn <kbd data-key-action="help">H</kbd> để xem hướng dẫn</span><span class="touchHelp">Mở ☰ Menu → Hướng dẫn</span></p><div id="inventoryList" class="cardGrid"></div><section class="expansionCard"><b id="expansionStatus">Đã mở 1 vùng</b><button id="buyExpansion" class="primary">Mua mở rộng đất</button></section></div>
+  <footer id="inventoryDetail" class="cardDetail">Chọn hoặc trỏ vào thẻ để xem chi tiết.</footer>
+</section>
+<section id="marketPanel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="marketTitle" tabindex="-1">
+  <header class="panelHeader"><div><small class="eyebrow">GIAO THƯƠNG</small><h2 id="marketTitle">Chợ nông sản</h2></div><button id="marketClose" class="iconButton" aria-label="Đóng chợ">✕</button></header>
+  <div class="panelBody"><p class="muted">Bán lô nguyên lấy kim cương mở đất; phần lẻ giữ trong kho. Các loại cùng quầy dùng chung sức mua, hồi cả khi tắt game.</p><div id="marketList" class="cardGrid"></div></div>
+</section>
+<section id="questPanel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="questTitle" tabindex="-1">
+  <header class="panelHeader"><div><small class="eyebrow">MỖI NGÀY MỘT CHÚT</small><h2 id="questTitle">Nhiệm vụ nông trại</h2></div><button id="questClose" class="iconButton" aria-label="Đóng nhiệm vụ">✕</button></header>
+  <div class="panelBody"><p class="muted">Mỗi lần thu tính cho mọi nhiệm vụ cần món đó. Nhận thưởng để mở việc mới; ★ đánh dấu giống đang cần.</p><div id="questList" class="cardGrid"></div><p class="muted">Vòi tưới giữ ướt 3×3 cả khi offline: cây lớn gấp đôi, hoa tăng xu. Đặt trên ô trống; dỡ không hoàn huy chương.</p></div>
+</section>
+<section id="seedPanel" class="panel pickerPanel" hidden role="dialog" aria-modal="true" aria-labelledby="seedTitle" tabindex="-1">
+  <header class="panelHeader"><div><small class="eyebrow">GIEO MỘT MÙA MỚI</small><h2 id="seedTitle">Chọn giống</h2></div><button class="iconButton" data-panel-close aria-label="Đóng bảng giống">✕</button></header>
+  <div id="seedTabs" class="tabs seedTabs" role="group" aria-label="Nhóm giống"></div>
+  <div class="seedFilters"><label for="seedSearch">Tìm giống</label><input id="seedSearch" type="search" placeholder="Tên có dấu hoặc không dấu…" autocomplete="off"><span id="seedCount" class="muted" role="status"></span></div>
+  <div class="panelBody"><p class="muted catalogHint"><span class="keyboardHint">Nhấn <kbd data-key-action="help">H</kbd> để xem hướng dẫn</span><span class="touchHelp">Mở ☰ Menu → Hướng dẫn</span></p><p id="seedEmpty" hidden>Không có giống phù hợp.</p><div id="seedGrid" class="cardGrid"></div></div>
+  <footer id="seedDetail" class="cardDetail">Chọn hoặc trỏ vào thẻ để xem chi tiết.</footer>
+</section>
+<section id="itemPanel" class="panel pickerPanel" hidden role="dialog" aria-modal="true" aria-labelledby="itemTitle" tabindex="-1">
+  <header class="panelHeader"><div><small class="eyebrow">XÂY GÓC NHỎ CỦA BẠN</small><h2 id="itemTitle">Đồ đặt & công trình</h2></div><button class="iconButton" data-panel-close aria-label="Đóng bảng đồ đặt">✕</button></header>
+  <div id="itemTabs" class="tabs seedTabs" role="tablist" aria-label="Nhóm đồ đặt"></div>
+  <div class="panelBody"><label hidden>Vật phẩm <select id="itemSel" title="Vật phẩm"></select></label>
+    <p class="muted catalogHint"><span class="keyboardHint">Nhấn <kbd data-key-action="help">H</kbd> để xem hướng dẫn</span><span class="touchHelp">Mở ☰ Menu → Hướng dẫn</span></p>
+    <button id="itemMove">Di chuyển trang trí / nội thất</button>
+    <div id="itemGrid" class="cardGrid" role="tabpanel" aria-label="Danh sách đồ đặt"></div>
+  </div>
+  <footer id="itemDetail" class="cardDetail">Chọn hoặc trỏ vào thẻ để xem chi tiết.</footer>
+</section>
+<section id="processingPanel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="processingTitle" tabindex="-1">
+  <header class="panelHeader"><div><small class="eyebrow">CHẾ BIẾN NÔNG SẢN</small><h2 id="processingTitle">Công trình chế biến</h2></div><button class="iconButton" data-panel-close aria-label="Đóng bảng chế biến">✕</button></header>
+  <div class="panelBody">
+    <label class="field">Công thức <select id="processingRecipe"></select></label><p id="processingInputs" class="muted"></p>
+    <label class="field">Số mẻ <input id="processingCount" type="number" min="1" max="3" step="1" value="1"></label><button id="processingEnqueue" class="primary">Nạp nguyên liệu</button>
+    <p id="processingSlots" role="status"></p><div id="processingQueue" class="cardGrid"></div><button id="processingCollect" class="primary">Lấy sản phẩm</button>
+    <p class="muted">3 chỗ gồm cả mẻ chờ lấy. Mỗi mẻ chạy nối tiếp, kể cả khi tắt game. Kho đầy thì sản phẩm được giữ tại đây. Bán tại Chợ → Sạp Thành phẩm. Dỡ công trình mất nguyên liệu và hàng chờ, không hoàn tiền.</p>
+  </div>
+</section>
+<section id="settingsPanel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle" tabindex="-1">
+  <header class="panelHeader"><div><small class="eyebrow">THEO CÁCH CỦA BẠN</small><h2 id="settingsTitle">Cài đặt</h2></div><button class="iconButton" data-panel-close aria-label="Đóng cài đặt">✕</button></header>
+  <div class="tabs" role="tablist" aria-label="Nhóm cài đặt">
+    <button id="tabGraphics" role="tab" aria-controls="settingsGraphics" aria-selected="true" data-tab="settingsGraphics">Đồ họa</button>
+    <button id="tabAudio" role="tab" aria-controls="settingsAudio" aria-selected="false" data-tab="settingsAudio" tabindex="-1">Âm thanh</button>
+    <button id="tabKeys" role="tab" aria-controls="settingsKeys" aria-selected="false" data-tab="settingsKeys" tabindex="-1">Điều khiển</button>
+    <button id="tabSave" role="tab" aria-controls="settingsSave" aria-selected="false" data-tab="settingsSave" tabindex="-1">Nông trại</button>
+    <button id="tabAccount" role="tab" aria-controls="settingsAccount" aria-selected="false" data-tab="settingsAccount" tabindex="-1">Tài khoản</button>
+  </div>
+  <div id="opts" class="panelBody">
+    <!-- T-063: 5 nhóm – Đồ họa (kèm thời tiết) · Âm thanh · Điều khiển · Nông trại · Tài khoản. -->
+    <div id="settingsGraphics" role="tabpanel" aria-labelledby="tabGraphics">
+      <h3>Chất lượng</h3>
+      <label class="field">Chất lượng đồ họa <select id="quality"><option value="low">Thấp – máy yếu</option><option value="medium" selected>Vừa</option><option value="high">Cao</option></select></label>
+      <label class="field check"><input id="autoGraphics" type="checkbox" checked> Tự giảm đồ họa khi giật</label>
+      <label class="field check"><input id="post" type="checkbox" checked> Hậu kỳ (tông màu, khử răng cưa; mức Cao thêm ánh sáng lan)</label>
+      <label class="field">Độ sáng <output id="brightnessValue">100%</output><input id="brightness" type="range" min="0.6" max="1.6" step="0.05" value="1"></label><button type="button" id="brightnessReset">Mặc định</button>
+      <label class="field">Mật độ cỏ cao và hoa <input id="dens" type="range" min="0.3" max="1.6" step="0.1" value="1"></label>
+      <label class="field">Đậm nhạt cỏ thấp <input id="lowg" type="range" min="0" max="2" step="0.05" value="1"></label>
+      <label class="field check"><input id="showFps" type="checkbox" checked> Hiện FPS</label>
+      <div class="hudRow"><h3>Thời tiết</h3><span>Giờ trong game <b id="clock">09:00</b></span></div>
+      <div id="weather" class="buttonRow"><button data-w="auto" class="on">Tự động</button><button data-w="sunny">Luôn nắng (chỉ hình ảnh)</button></div>
+      <p class="note">1 ngày trong game dài 15 phút. Mưa vẫn tưới cây theo thời tiết thật kể cả khi chọn Luôn nắng; cây và mùa theo giờ thực.</p>
+    </div>
+    <div id="settingsAudio" role="tabpanel" aria-labelledby="tabAudio" hidden><h3>Âm lượng</h3>
+      <label class="field check"><input id="audioMuted" type="checkbox"> Tắt tiếng (phím <kbd data-key-action="muteToggle">N</kbd>)</label>
+      <label class="field">Tổng <input id="vol_master" data-bus="master" type="range" min="0" max="1" step="0.05"></label>
+      <label class="field">Giao diện <input id="vol_ui" data-bus="ui" type="range" min="0" max="1" step="0.05"></label>
+      <label class="field">Hiệu ứng (làm nông, vật nuôi…) <input id="vol_sfx" data-bus="sfx" type="range" min="0" max="1" step="0.05"></label>
+      <label class="field">Âm nền (chim, mưa, gió, suối) <input id="vol_ambience" data-bus="ambience" type="range" min="0" max="1" step="0.05"></label>
+      <label class="field">Nhạc <input id="vol_music" data-bus="music" type="range" min="0" max="1" step="0.05"></label></div>
+    <div id="settingsKeys" role="tabpanel" aria-labelledby="tabKeys" hidden><h3>Camera</h3>
+      <label class="field check"><input id="cameraFollow" type="checkbox" checked> Camera tự xoay theo hướng đi</label>
+      <p class="note keyboardHint">Đi lại, làm ruộng: chuột ẩn, rê chuột để xoay camera. <kbd data-key-action="cursorToggle">Alt</kbd> hiện / ẩn chuột.</p>
+      <h3>Đổi phím</h3><p id="bindingStatus" role="status" aria-live="polite"></p><div id="bindingControls"></div>
+      <div class="buttonRow"><button id="resetBindings" type="button">Khôi phục phím mặc định</button><button id="settingsHelp" type="button">Xem hướng dẫn</button></div></div>
+    <div id="settingsSave" role="tabpanel" aria-labelledby="tabSave" hidden>
+      <div id="farmManager" hidden><h3>Nông trại của bạn <small id="farmCount"></small></h3><p class="note">Đang chơi: <b id="currentFarmName"></b>. Mỗi nông trại có tiền, kho, cấp và bản đồ riêng.</p><ul id="farmList"></ul>
+        <div class="buttonRow"><input id="newFarmName" type="text" maxlength="40" placeholder="Tên nông trại mới" aria-label="Tên nông trại mới"><button id="createFarm" type="button">Tạo nông trại</button></div></div>
+      <h3>Lưu game</h3><p>Nông trại tự lưu mỗi 30 giây và khi rời trang. Tải lại sẽ khôi phục bản lưu gần nhất.</p><div class="buttonRow"><button id="save" class="primary">Lưu nông trại</button><button id="load">Tải lại</button></div>
+      <h3>Chơi lại nông trại này</h3><p>Dọn sạch công trình, đồ trang trí, cây trồng, vật nuôi, vòi tưới, đất đã cuốc và địa hình đã sửa. Hoàn lại <b>50%</b> xu/kim cương/huy chương đã bỏ ra (và 50% nguyên liệu đang chờ ở máy chế biến). Giữ cấp, tiền đang có, kho đồ và khu đất đã mở.</p>
+      <button id="resetFarm" type="button" class="danger">Reset nông trại</button></div>
+    <div id="settingsAccount" role="tabpanel" aria-labelledby="tabAccount" hidden><h3>Tài khoản</h3><p id="accountPlaying">Đang chơi: Khách</p><p>Tài khoản lưu trên máy chủ và có bản dự phòng trên máy này. Khách chỉ lưu trên máy này.</p><button id="accountAction" type="button">Đăng nhập</button><p id="accountStatus" role="status" aria-live="polite" aria-atomic="true"></p></div>
+  </div>
+</section>
+<section id="helpPanel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle" tabindex="-1">
+  <header class="panelHeader"><h2 id="helpTitle">Hướng dẫn</h2><button class="iconButton" data-panel-close aria-label="Đóng hướng dẫn">✕</button></header>
+  <div id="help" class="panelBody">
+    <!-- T-063: viết lại theo game hiện tại; <kbd data-key-action> tự đổi theo phím đã gán trong Cài đặt › Điều khiển. -->
+    <h3>Bắt đầu nhanh</h3>
+    <p>Cuốc đất → chọn giống và Gieo → Tưới → chờ cây lớn → Thu hoạch lấy xu và XP. Bán nông sản ở Chợ lấy kim cương để mở thêm đất; làm Nhiệm vụ lấy huy chương. Lên cấp mở giống và công trình hỗ trợ trồng trọt.</p>
+    <h3>Di chuyển &amp; camera</h3>
+    <p class="keyboardHint"><kbd data-key-actions="moveForward moveLeft moveBack moveRight">W A S D</kbd> đi · <kbd data-key-action="run">Shift</kbd> chạy · <kbd data-key-action="sit">C</kbd> ngồi · <kbd data-key-action="wave">G</kbd> vẫy tay · lăn chuột phóng to/thu nhỏ.<br>Khi đi lại và làm ruộng, chuột ẩn: rê chuột để xoay camera, nhấp chuột để làm ô trước mặt. <kbd data-key-action="cursorToggle">Alt</kbd> hiện / ẩn chuột để bấm ô ở xa hoặc menu; mở bảng hay cầm Đặt đồ, Sơn, Dỡ, Đào, Đắp, San phẳng, Đổ nước thì chuột tự hiện. Camera tự xoay theo hướng đi (tắt trong Cài đặt › Điều khiển).</p>
+    <p class="touchHelp">iPhone: Chia sẻ → Thêm vào Màn hình chính để chơi toàn màn hình.</p>
+    <p class="touchHelp">Chạm đất để đi tới đó (tay không), chạm ô đất để đi tới làm bằng công cụ đang cầm. Kéo một ngón để xoay, chụm hai ngón để phóng to, kéo hai ngón để nghiêng. Lái máy kéo thì kéo cần ở góc trái-dưới. Ngồi và Vẫy trong ☰ Menu → Cử chỉ.</p>
+    <h3>Công cụ</h3>
+    <p class="keyboardHint"><kbd data-key-action="hotbar1">1</kbd> Cuốc · <kbd data-key-action="hotbar2">2</kbd> Tưới · <kbd data-key-action="hotbar3">3</kbd> Gieo · <kbd data-key-action="hotbar4">4</kbd> Thu hoạch / trả ô về cỏ<br><kbd data-key-action="hotbar5">5</kbd> Đào · <kbd data-key-action="hotbar6">6</kbd> Đắp · <kbd data-key-action="hotbar7">7</kbd> San phẳng · <kbd data-key-action="hotbar8">8</kbd> Đổ nước · <kbd data-key-action="hotbar9">9</kbd> Sơn nền · <kbd data-key-action="hotbar10">0</kbd> Đặt đồ · <kbd data-key-action="hotbar11">X</kbd> Dỡ bỏ.<br>Giữ <kbd data-key-action="toolWheel">Tab</kbd> mở vòng công cụ, rê tới công cụ rồi thả. Giữ <kbd data-key-action="useToolHold">E</kbd> và đi để làm các ô trước mặt khi chuột ẩn; khi chuột hiện, giữ E và rê qua các ô. Đào, Đắp, San lặp tại điểm chọn khi đứng yên.</p>
+    <p class="touchHelp">Nút tròn công cụ (phải-dưới) mở vòng chọn: chạm công cụ, hoặc giữ nút rồi kéo ngón tới công cụ và thả; ✋ giữa vòng là tay không. Chạm ô đất để nhân vật đi tới làm; chạm thêm ô khác để xếp hàng việc. Sơn có nút Nền và Cọ.</p>
+    <p>Cầm Sơn thì chọn loại nền và cỡ cọ ngay trên thanh công cụ. Đào nối với sông thì nước sông chảy vào ngay, như mở rộng dòng sông (đào tiếp tới đâu nước theo tới đó); hố không nối với sông thì đào sâu rồi Đổ nước mới có nước. Đất đào ra dùng để đắp (số đất còn lại hiện khi cầm Đào/Đắp/San). Đắp và San phẳng chỉ lấp lại tới mặt đất ban đầu rồi tự ngưng; muốn hạ thấp thì dùng Đào.</p>
+    <h3>Gieo và thu hoạch</h3>
+    <p>Chọn giống rồi Gieo trên ô đã cuốc. 🔒 kèm cấp cần mở, ★ là nhiệm vụ đang cần, giống trái mùa hiện mờ; thẻ giống ghi thời gian, đất cần, mùa và giá. Tưới để cây lớn nhanh gấp đôi; mưa cũng tưới. <span id="cropTimingHelp"></span></p>
+    <p><span id="sprinklerCost"></span> huy chương đặt 1 vòi tưới, giữ ướt 3×3 cả khi offline; dùng Dỡ để tháo, không hoàn huy chương.</p>
+    <p>Cây và mùa theo giờ thực, vẫn lớn khi tắt trang. Bầu trời: 1 ngày trong game dài 15 phút.</p>
+    <h3>Đặt đồ</h3>
+    <p class="keyboardHint"><kbd data-key-action="hotbar10">0</kbd> mở Đồ đặt; chọn rồi nhấp ô trống. <kbd data-key-action="rotate">R</kbd> xoay · <kbd data-key-action="pause">Esc</kbd> hủy.</p>
+    <p class="touchHelp">Chọn đồ rồi chạm đất để xem trước. Kéo bóng mờ để đổi chỗ; dùng Xoay, Đặt ✓ hoặc Hủy ✕. Chỉ xác nhận mới đặt đồ.</p>
+    <h3>Chợ, Kho &amp; Nhiệm vụ</h3>
+    <p class="keyboardHint"><kbd data-key-action="market">M</kbd> Chợ · <kbd data-key-action="quests">J</kbd> Nhiệm vụ · Kho, Chợ, Nhiệm vụ, Cài đặt cũng nằm trong ☰ Menu góc phải-dưới.</p>
+    <p class="touchHelp">Mở ☰ Menu để vào Chợ, Kho và Nhiệm vụ. Chạm thẻ Kho để xem số lượng/sức chứa; chạm cây trưởng thành để đặt lại.</p>
+    <p>Bán tài nguyên ở Chợ lấy kim cương (thưởng theo cấp quầy), mua vùng đất kế tiếp trong Kho.</p>
+    <h3>Máy kéo và Dịch chuyển</h3>
+    <p class="keyboardHint"><kbd data-key-action="tractorToggle">T</kbd> gọi / lên / xuống máy kéo (cấp 2) · <kbd data-key-action="tractorRefuel">V</kbd> nạp xăng tại trạm trong 3 m · <kbd data-key-action="teleport">U</kbd> dịch chuyển gần trụ trong 2 m.</p>
+    <p class="touchHelp">Dùng nút Máy kéo / Xuống xe; gần trạm có Nạp xăng. Mở ☰ Menu → Dịch chuyển khi gần trụ trong 2 m.</p>
+    <p>Máy kéo làm cả vùng 3×3 trước mũi xe một lần, tốn xăng; <span class="keyboardHint">giữ <kbd data-key-action="useToolHold">E</kbd> khi chạy để làm liên tục.</span> Trụ dịch chuyển mở từ cấp 16, 20 kim cương/trụ, tối đa 10.</p>
+    <h3>Nông trại, lưu game &amp; âm thanh</h3>
+    <p>Nông trại tự lưu mỗi 30 giây và khi rời trang. Có tới 5 nông trại riêng (tiền, kho, cấp, bản đồ): chọn hoặc tạo ở mục Nông trại của menu chính, hoặc Cài đặt › Nông trại. Tài khoản lưu trên máy chủ; khách lưu trên máy này. Reset nông trại dọn bản đồ và hoàn 50%.</p>
+    <p class="keyboardHint"><kbd data-key-action="quickSave">F5</kbd> lưu nhanh · <kbd data-key-action="muteToggle">N</kbd> tắt / bật tiếng · <kbd data-key-action="help">H</kbd> mở / đóng hướng dẫn · <kbd data-key-action="pause">Esc</kbd> mở / đóng menu hoặc đóng bảng.</p>
+    <p class="touchHelp">Âm lượng trong Cài đặt › Âm thanh. Dùng ✕ để đóng bảng và trở lại nông trại.</p>
+  </div>
+</section>
+<dialog id="teleportPanel" class="panel" aria-labelledby="teleportSource">
+  <header class="panelHeader"><div><small class="eyebrow">ĐI MỘT CHÚT, VỀ THẬT NHANH</small><h2 id="teleportSource">Trụ dịch chuyển</h2></div><button id="teleportClose" class="iconButton" aria-label="Đóng dịch chuyển">✕</button></header>
+  <div class="panelBody"><div id="teleportList" class="cardGrid"></div></div>
+</dialog>
+<div id="teleportFade" aria-hidden="true"></div>
+<div id="toast" role="region" aria-label="Thông báo" aria-live="polite" aria-atomic="false"></div>
+<script>
+// T-055: mã game (module) chưa chạy sau 25 giây (mạng chậm / máy chủ dev đang dịch) → báo và cho tải lại,
+// không đứng mãi ở "Đang kiểm tra tài khoản…".
+setTimeout(function () {
+  if (window.__myfarmStarted) return;
+  var status = document.getElementById('authStatus'), retry = document.getElementById('authRetry');
+  if (status) status.textContent = 'Tải game lâu hơn bình thường. Hãy kiểm tra mạng rồi bấm Thử lại.';
+  if (retry) { retry.hidden = false; retry.onclick = function () { location.reload(); }; }
+}, 25000);
+</script>
+<script type="module" src="/src/game/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.idea/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+.agents/
+*.blend1
+
+# Secrets
+.env
+.env.*
+!.env.example

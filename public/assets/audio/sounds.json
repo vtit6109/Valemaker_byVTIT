@@ -1,0 +1,974 @@
+{
+  "version": 1,
+  "generated": "2026-11-25",
+  "license": "Procedurally generated for ValeMaker — free to use/modify (own work, CC0-equivalent)",
+  "basePath": "assets/audio/",
+  "formats": [
+    "ogg",
+    "mp3"
+  ],
+  "categories": {
+    "ui": [
+      "ui_click",
+      "ui_hover",
+      "ui_open",
+      "ui_close",
+      "ui_confirm",
+      "ui_error",
+      "ui_tab",
+      "ui_notification",
+      "ui_place",
+      "ui_rotate",
+      "ui_pickup_item"
+    ],
+    "reward": [
+      "coin_single",
+      "coin_multi",
+      "purchase",
+      "xp_gain",
+      "level_up",
+      "unlock",
+      "quest_complete"
+    ],
+    "farming": [
+      "hoe_till",
+      "seed_plant",
+      "water_pour",
+      "water_splash_small",
+      "harvest_pop",
+      "fruit_pick",
+      "crop_ready",
+      "fertilize",
+      "scythe_cut",
+      "axe_chop",
+      "tree_fall",
+      "pickaxe_rock",
+      "rock_break",
+      "shovel_dig"
+    ],
+    "player": [
+      "footstep_grass_01",
+      "footstep_grass_02",
+      "footstep_grass_03",
+      "footstep_grass_04",
+      "footstep_dirt_01",
+      "footstep_dirt_02",
+      "footstep_dirt_03",
+      "footstep_dirt_04",
+      "footstep_wood_01",
+      "footstep_wood_02",
+      "footstep_wood_03",
+      "footstep_stone_01",
+      "footstep_stone_02",
+      "footstep_stone_03",
+      "footstep_water_01",
+      "footstep_water_02",
+      "footstep_water_03",
+      "jump",
+      "land",
+      "splash_big",
+      "tool_swing",
+      "tool_equip"
+    ],
+    "fishing": [
+      "fishing_cast",
+      "fishing_bite",
+      "fishing_reel",
+      "fish_splash",
+      "fish_catch"
+    ],
+    "building": [
+      "build_hammer",
+      "build_saw",
+      "build_complete",
+      "demolish",
+      "door_open",
+      "door_close"
+    ],
+    "animals": [
+      "chicken_cluck",
+      "chick_peep",
+      "cow_moo",
+      "sheep_baa",
+      "pig_oink",
+      "duck_quack",
+      "animal_happy",
+      "animal_eat",
+      "egg_collect"
+    ],
+    "ambience": [
+      "amb_day_farm",
+      "amb_night",
+      "amb_wind",
+      "amb_rain",
+      "amb_stream",
+      "amb_pond",
+      "thunder"
+    ],
+    "music": [
+      "stinger_morning",
+      "stinger_night"
+    ]
+  },
+  "sounds": {
+    "ui_click": {
+      "file": "ui/ui_click",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.06,
+      "desc": "Nút bấm thường"
+    },
+    "ui_hover": {
+      "file": "ui/ui_hover",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.3,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.035,
+      "desc": "Rê chuột qua nút"
+    },
+    "ui_open": {
+      "file": "ui/ui_open",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.564,
+      "desc": "Mở panel/menu/túi đồ"
+    },
+    "ui_close": {
+      "file": "ui/ui_close",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.12,
+      "desc": "Đóng panel/menu"
+    },
+    "ui_confirm": {
+      "file": "ui/ui_confirm",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.718,
+      "desc": "Xác nhận / OK"
+    },
+    "ui_error": {
+      "file": "ui/ui_error",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.31,
+      "desc": "Không đủ tiền / thao tác không hợp lệ"
+    },
+    "ui_tab": {
+      "file": "ui/ui_tab",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.4,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.085,
+      "desc": "Chuyển tab"
+    },
+    "ui_notification": {
+      "file": "ui/ui_notification",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 1.083,
+      "desc": "Thông báo / nhiệm vụ mới"
+    },
+    "ui_place": {
+      "file": "ui/ui_place",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.7,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.198,
+      "desc": "Đặt công trình/đồ trang trí xuống"
+    },
+    "ui_rotate": {
+      "file": "ui/ui_rotate",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.4,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.06,
+      "desc": "Xoay vật thể khi đặt"
+    },
+    "ui_pickup_item": {
+      "file": "ui/ui_pickup_item",
+      "category": "ui",
+      "bus": "ui",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.1,
+      "desc": "Nhặt vật phẩm vào túi"
+    },
+    "coin_single": {
+      "file": "reward/coin_single",
+      "category": "reward",
+      "bus": "ui",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.41,
+      "desc": "Nhận 1 đồng xu"
+    },
+    "coin_multi": {
+      "file": "reward/coin_multi",
+      "category": "reward",
+      "bus": "ui",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.855,
+      "desc": "Nhận nhiều xu / bán hàng"
+    },
+    "purchase": {
+      "file": "reward/purchase",
+      "category": "reward",
+      "bus": "ui",
+      "volume": 0.7,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.868,
+      "desc": "Mua hàng thành công (ka-ching)"
+    },
+    "xp_gain": {
+      "file": "reward/xp_gain",
+      "category": "reward",
+      "bus": "ui",
+      "volume": 0.5,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.804,
+      "desc": "Nhận kinh nghiệm"
+    },
+    "level_up": {
+      "file": "reward/level_up",
+      "category": "reward",
+      "bus": "ui",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 1.769,
+      "desc": "Lên cấp"
+    },
+    "unlock": {
+      "file": "reward/unlock",
+      "category": "reward",
+      "bus": "ui",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 1.956,
+      "desc": "Mở khóa khu vực / vật phẩm mới"
+    },
+    "quest_complete": {
+      "file": "reward/quest_complete",
+      "category": "reward",
+      "bus": "ui",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 1.118,
+      "desc": "Hoàn thành nhiệm vụ / đơn hàng"
+    },
+    "hoe_till": {
+      "file": "farming/hoe_till",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.291,
+      "desc": "Cuốc đất / xới luống"
+    },
+    "seed_plant": {
+      "file": "farming/seed_plant",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.26,
+      "desc": "Gieo hạt"
+    },
+    "water_pour": {
+      "file": "farming/water_pour",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.7,
+      "loop": false,
+      "spatial": false,
+      "duration": 1.1,
+      "desc": "Tưới nước bằng bình"
+    },
+    "water_splash_small": {
+      "file": "farming/water_splash_small",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.25,
+      "desc": "Nước tưới chạm đất"
+    },
+    "harvest_pop": {
+      "file": "farming/harvest_pop",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.643,
+      "desc": "Thu hoạch cây trồng (bật lên)"
+    },
+    "fruit_pick": {
+      "file": "farming/fruit_pick",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.7,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.25,
+      "desc": "Hái trái cây trên cây"
+    },
+    "crop_ready": {
+      "file": "farming/crop_ready",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.4,
+      "loop": false,
+      "spatial": true,
+      "duration": 1.017,
+      "desc": "Cây trồng đã chín (lấp lánh)"
+    },
+    "fertilize": {
+      "file": "farming/fertilize",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.5,
+      "desc": "Bón phân"
+    },
+    "scythe_cut": {
+      "file": "farming/scythe_cut",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.7,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.22,
+      "desc": "Cắt cỏ / gặt"
+    },
+    "axe_chop": {
+      "file": "farming/axe_chop",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.9,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.484,
+      "desc": "Chặt cây (mỗi nhát)"
+    },
+    "tree_fall": {
+      "file": "farming/tree_fall",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.9,
+      "loop": false,
+      "spatial": true,
+      "duration": 2.2,
+      "desc": "Cây đổ"
+    },
+    "pickaxe_rock": {
+      "file": "farming/pickaxe_rock",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.9,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.492,
+      "desc": "Đập đá bằng cuốc chim"
+    },
+    "rock_break": {
+      "file": "farming/rock_break",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.9,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.706,
+      "desc": "Tảng đá vỡ"
+    },
+    "shovel_dig": {
+      "file": "farming/shovel_dig",
+      "category": "farming",
+      "bus": "sfx",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.65,
+      "desc": "Đào đất bằng xẻng (ao, hầm)"
+    },
+    "footstep_grass_01": {
+      "file": "player/footstep_grass_01",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.16,
+      "desc": "Bước chân trên grass (biến thể 1)"
+    },
+    "footstep_grass_02": {
+      "file": "player/footstep_grass_02",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.16,
+      "desc": "Bước chân trên grass (biến thể 2)"
+    },
+    "footstep_grass_03": {
+      "file": "player/footstep_grass_03",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.16,
+      "desc": "Bước chân trên grass (biến thể 3)"
+    },
+    "footstep_grass_04": {
+      "file": "player/footstep_grass_04",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.16,
+      "desc": "Bước chân trên grass (biến thể 4)"
+    },
+    "footstep_dirt_01": {
+      "file": "player/footstep_dirt_01",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.14,
+      "desc": "Bước chân trên dirt (biến thể 1)"
+    },
+    "footstep_dirt_02": {
+      "file": "player/footstep_dirt_02",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.138,
+      "desc": "Bước chân trên dirt (biến thể 2)"
+    },
+    "footstep_dirt_03": {
+      "file": "player/footstep_dirt_03",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.139,
+      "desc": "Bước chân trên dirt (biến thể 3)"
+    },
+    "footstep_dirt_04": {
+      "file": "player/footstep_dirt_04",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.14,
+      "desc": "Bước chân trên dirt (biến thể 4)"
+    },
+    "footstep_wood_01": {
+      "file": "player/footstep_wood_01",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.102,
+      "desc": "Bước chân trên wood (biến thể 1)"
+    },
+    "footstep_wood_02": {
+      "file": "player/footstep_wood_02",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.107,
+      "desc": "Bước chân trên wood (biến thể 2)"
+    },
+    "footstep_wood_03": {
+      "file": "player/footstep_wood_03",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.107,
+      "desc": "Bước chân trên wood (biến thể 3)"
+    },
+    "footstep_stone_01": {
+      "file": "player/footstep_stone_01",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.076,
+      "desc": "Bước chân trên stone (biến thể 1)"
+    },
+    "footstep_stone_02": {
+      "file": "player/footstep_stone_02",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.077,
+      "desc": "Bước chân trên stone (biến thể 2)"
+    },
+    "footstep_stone_03": {
+      "file": "player/footstep_stone_03",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.077,
+      "desc": "Bước chân trên stone (biến thể 3)"
+    },
+    "footstep_water_01": {
+      "file": "player/footstep_water_01",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.3,
+      "desc": "Bước chân trên water (biến thể 1)"
+    },
+    "footstep_water_02": {
+      "file": "player/footstep_water_02",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.3,
+      "desc": "Bước chân trên water (biến thể 2)"
+    },
+    "footstep_water_03": {
+      "file": "player/footstep_water_03",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.45,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.3,
+      "desc": "Bước chân trên water (biến thể 3)"
+    },
+    "jump": {
+      "file": "player/jump",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.5,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.12,
+      "desc": "Nhảy"
+    },
+    "land": {
+      "file": "player/land",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.177,
+      "desc": "Tiếp đất sau khi nhảy"
+    },
+    "splash_big": {
+      "file": "player/splash_big",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 1.085,
+      "desc": "Rơi xuống nước / nhảy xuống ao"
+    },
+    "tool_swing": {
+      "file": "player/tool_swing",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.5,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.25,
+      "desc": "Vung công cụ (whoosh)"
+    },
+    "tool_equip": {
+      "file": "player/tool_equip",
+      "category": "player",
+      "bus": "sfx",
+      "volume": 0.5,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.164,
+      "desc": "Đổi công cụ trên tay"
+    },
+    "fishing_cast": {
+      "file": "fishing/fishing_cast",
+      "category": "fishing",
+      "bus": "sfx",
+      "volume": 0.7,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.75,
+      "desc": "Quăng cần câu"
+    },
+    "fishing_bite": {
+      "file": "fishing/fishing_bite",
+      "category": "fishing",
+      "bus": "sfx",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.45,
+      "desc": "Cá cắn câu (phao chìm)"
+    },
+    "fishing_reel": {
+      "file": "fishing/fishing_reel",
+      "category": "fishing",
+      "bus": "sfx",
+      "volume": 0.5,
+      "loop": true,
+      "spatial": false,
+      "duration": 1.0,
+      "desc": "Quay cuộn dây (loop)"
+    },
+    "fish_splash": {
+      "file": "fishing/fish_splash",
+      "category": "fishing",
+      "bus": "sfx",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.592,
+      "desc": "Cá quẫy nước khi kéo lên"
+    },
+    "fish_catch": {
+      "file": "fishing/fish_catch",
+      "category": "fishing",
+      "bus": "sfx",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.995,
+      "desc": "Bắt được cá (jingle)"
+    },
+    "build_hammer": {
+      "file": "building/build_hammer",
+      "category": "building",
+      "bus": "sfx",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.48,
+      "desc": "Gõ búa khi xây (mỗi nhát)"
+    },
+    "build_saw": {
+      "file": "building/build_saw",
+      "category": "building",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": true,
+      "duration": 1.2,
+      "desc": "Cưa gỗ"
+    },
+    "build_complete": {
+      "file": "building/build_complete",
+      "category": "building",
+      "bus": "sfx",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 1.003,
+      "desc": "Xây xong công trình"
+    },
+    "demolish": {
+      "file": "building/demolish",
+      "category": "building",
+      "bus": "sfx",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.761,
+      "desc": "Phá dỡ / thu hồi công trình"
+    },
+    "door_open": {
+      "file": "building/door_open",
+      "category": "building",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.53,
+      "desc": "Mở cửa (nhà, chuồng)"
+    },
+    "door_close": {
+      "file": "building/door_close",
+      "category": "building",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.288,
+      "desc": "Đóng cửa"
+    },
+    "chicken_cluck": {
+      "file": "animals/chicken_cluck",
+      "category": "animals",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.68,
+      "desc": "Gà cục tác"
+    },
+    "chick_peep": {
+      "file": "animals/chick_peep",
+      "category": "animals",
+      "bus": "sfx",
+      "volume": 0.4,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.38,
+      "desc": "Gà con chiếp chiếp"
+    },
+    "cow_moo": {
+      "file": "animals/cow_moo",
+      "category": "animals",
+      "bus": "sfx",
+      "volume": 0.7,
+      "loop": false,
+      "spatial": true,
+      "duration": 1.4,
+      "desc": "Bò kêu"
+    },
+    "sheep_baa": {
+      "file": "animals/sheep_baa",
+      "category": "animals",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.8,
+      "desc": "Cừu kêu be be"
+    },
+    "pig_oink": {
+      "file": "animals/pig_oink",
+      "category": "animals",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.38,
+      "desc": "Heo ụt ịt"
+    },
+    "duck_quack": {
+      "file": "animals/duck_quack",
+      "category": "animals",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.38,
+      "desc": "Vịt quạc quạc"
+    },
+    "animal_happy": {
+      "file": "animals/animal_happy",
+      "category": "animals",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 1.117,
+      "desc": "Vuốt ve / cho thú ăn (tim bay lên)"
+    },
+    "animal_eat": {
+      "file": "animals/animal_eat",
+      "category": "animals",
+      "bus": "sfx",
+      "volume": 0.5,
+      "loop": false,
+      "spatial": true,
+      "duration": 0.736,
+      "desc": "Thú ăn (nhai)"
+    },
+    "egg_collect": {
+      "file": "animals/egg_collect",
+      "category": "animals",
+      "bus": "sfx",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 0.15,
+      "desc": "Nhặt trứng / sản phẩm từ thú"
+    },
+    "amb_day_farm": {
+      "file": "ambience/amb_day_farm",
+      "category": "ambience",
+      "bus": "ambience",
+      "volume": 0.35,
+      "loop": true,
+      "spatial": false,
+      "duration": 30.0,
+      "desc": "Nền ban ngày: gió nhẹ + chim hót (loop 30s)"
+    },
+    "amb_night": {
+      "file": "ambience/amb_night",
+      "category": "ambience",
+      "bus": "ambience",
+      "volume": 0.3,
+      "loop": true,
+      "spatial": false,
+      "duration": 30.0,
+      "desc": "Nền ban đêm: dế + côn trùng (loop 30s)"
+    },
+    "amb_wind": {
+      "file": "ambience/amb_wind",
+      "category": "ambience",
+      "bus": "ambience",
+      "volume": 0.35,
+      "loop": true,
+      "spatial": false,
+      "duration": 29.5,
+      "desc": "Gió trên đồi cao (loop 30s)"
+    },
+    "amb_rain": {
+      "file": "ambience/amb_rain",
+      "category": "ambience",
+      "bus": "ambience",
+      "volume": 0.4,
+      "loop": true,
+      "spatial": false,
+      "duration": 30.0,
+      "desc": "Mưa (loop 30s)"
+    },
+    "amb_stream": {
+      "file": "ambience/amb_stream",
+      "category": "ambience",
+      "bus": "ambience",
+      "volume": 0.45,
+      "loop": true,
+      "spatial": true,
+      "duration": 20.0,
+      "desc": "Suối / sông chảy (loop 20s, đặt 3D gần nước)"
+    },
+    "amb_pond": {
+      "file": "ambience/amb_pond",
+      "category": "ambience",
+      "bus": "ambience",
+      "volume": 0.35,
+      "loop": true,
+      "spatial": true,
+      "duration": 20.0,
+      "desc": "Ao tĩnh: nước vỗ nhẹ + ếch (loop 20s, 3D)"
+    },
+    "thunder": {
+      "file": "ambience/thunder",
+      "category": "ambience",
+      "bus": "ambience",
+      "volume": 0.8,
+      "loop": false,
+      "spatial": false,
+      "duration": 4.0,
+      "desc": "Sấm (one-shot, dùng khi mưa bão)"
+    },
+    "stinger_morning": {
+      "file": "music/stinger_morning",
+      "category": "music",
+      "bus": "music",
+      "volume": 0.7,
+      "loop": false,
+      "spatial": false,
+      "duration": 2.529,
+      "desc": "Chuyển sang buổi sáng (gà gáy + nhạc ngắn)"
+    },
+    "stinger_night": {
+      "file": "music/stinger_night",
+      "category": "music",
+      "bus": "music",
+      "volume": 0.6,
+      "loop": false,
+      "spatial": false,
+      "duration": 2.292,
+      "desc": "Chuyển sang buổi tối"
+    }
+  },
+  "groups": {
+    "footstep_grass": [
+      "footstep_grass_01",
+      "footstep_grass_02",
+      "footstep_grass_03",
+      "footstep_grass_04"
+    ],
+    "footstep_dirt": [
+      "footstep_dirt_01",
+      "footstep_dirt_02",
+      "footstep_dirt_03",
+      "footstep_dirt_04"
+    ],
+    "footstep_wood": [
+      "footstep_wood_01",
+      "footstep_wood_02",
+      "footstep_wood_03"
+    ],
+    "footstep_stone": [
+      "footstep_stone_01",
+      "footstep_stone_02",
+      "footstep_stone_03"
+    ],
+    "footstep_water": [
+      "footstep_water_01",
+      "footstep_water_02",
+      "footstep_water_03"
+    ]
+  }
+}

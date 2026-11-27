@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "fur_ban_dieu_khac",
+   "mesh": "fur_ban_dieu_khac",
+   "model": "furniture.glb",
+   "name": "Bàn điêu khắc",
+   "kind": "furniture",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/fur_ban_dieu_khac.png"
+  },
+  {
+   "id": "fur_ban_do_khoang",
+   "mesh": "fur_ban_do_khoang",
+   "model": "furniture.glb",
+   "name": "Bàn dò khoáng",
+   "kind": "furniture",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/fur_ban_do_khoang.png"
+  },
+  {
+   "id": "fur_bep",
+   "mesh": "fur_bep",
+   "model": "furniture.glb",
+   "name": "Bếp",
+   "kind": "furniture",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/fur_bep.png"
+  },
+  {
+   "id": "fur_dan_piano",
+   "mesh": "fur_dan_piano",
+   "model": "furniture.glb",
+   "name": "Đàn piano",
+   "kind": "furniture",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/fur_dan_piano.png"
+  },
+  {
+   "id": "fur_gia_ve",
+   "mesh": "fur_gia_ve",
+   "model": "furniture.glb",
+   "name": "Giá vẽ",
+   "kind": "furniture",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/fur_gia_ve.png"
+  }
+ ]
+}

@@ -1,0 +1,2598 @@
+{
+  "version": 11,
+  "savedAt": "2027-01-15T09:08:00.000Z",
+  "farm": {
+    "version": 7,
+    "epoch": 1800000000000,
+    "wallet": {
+      "coins": 9736567,
+      "diamonds": 0,
+      "medals": 0
+    },
+    "inventory": {
+      "defaultCapacity": 100,
+      "capacities": {},
+      "resources": {}
+    },
+    "xp": 46875000,
+    "itemLevels": {},
+    "tiles": {
+      "0": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cai_ngot",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "growthMs": 75000,
+          "wetUntil": 1800000375000
+        }
+      },
+      "1": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cu_cai",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "growthMs": 75000,
+          "wetUntil": 1800000375000
+        }
+      },
+      "2": {
+        "tilled": true,
+        "crop": {
+          "cropId": "lua_nep",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000120000,
+          "growthMs": 120000,
+          "wetUntil": 1800000420000
+        }
+      },
+      "3": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua_bi",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000180000,
+          "growthMs": 180000,
+          "wetUntil": 1800000480000
+        }
+      },
+      "4": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bap_vang",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001320000,
+          "growthMs": 300000,
+          "wetUntil": 1800001620000
+        }
+      },
+      "5": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_xanh",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "6": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_tay",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "growthMs": 900000,
+          "wetUntil": 1800001200000
+        }
+      },
+      "7": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bi_do",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001920000,
+          "growthMs": 900000,
+          "wetUntil": 1800002220000
+        }
+      },
+      "8": {
+        "tilled": true,
+        "crop": {
+          "cropId": "khoai_tay",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "growthMs": 75000,
+          "wetUntil": 1800000375000
+        }
+      },
+      "9": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_rot",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "10": {
+        "tilled": true,
+        "crop": {
+          "cropId": "xa_lach",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000150000,
+          "growthMs": 150000,
+          "wetUntil": 1800000450000
+        }
+      },
+      "11": {
+        "tilled": true,
+        "crop": {
+          "cropId": "hanh_tim",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "growthMs": 900000,
+          "wetUntil": 1800001200000
+        }
+      },
+      "12": {
+        "tilled": true,
+        "crop": {
+          "cropId": "toi_trang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "13": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dua_leo",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001695000,
+          "growthMs": 675000,
+          "wetUntil": 1800001995000
+        }
+      },
+      "14": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ot_xanh",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001320000,
+          "growthMs": 300000,
+          "wetUntil": 1800001620000
+        }
+      },
+      "15": {
+        "tilled": true,
+        "crop": {
+          "cropId": "lua_mi",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "growthMs": 75000,
+          "wetUntil": 1800000375000
+        }
+      },
+      "16": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_tim",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001470000,
+          "growthMs": 450000,
+          "wetUntil": 1800001770000
+        }
+      },
+      "17": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_que",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000150000,
+          "growthMs": 150000,
+          "wetUntil": 1800000450000
+        }
+      },
+      "18": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cai_thao",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "growthMs": 900000,
+          "wetUntil": 1800001200000
+        }
+      },
+      "19": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ngo_vang",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001245000,
+          "growthMs": 225000,
+          "wetUntil": 1800001545000
+        }
+      },
+      "20": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dua_hau",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001695000,
+          "growthMs": 675000,
+          "wetUntil": 1800001995000
+        }
+      },
+      "21": {
+        "tilled": true,
+        "crop": {
+          "cropId": "rau_mui",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000300000,
+          "growthMs": 300000,
+          "wetUntil": 1800000600000
+        }
+      },
+      "22": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bap_cai_xanh",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "growthMs": 75000,
+          "wetUntil": 1800000375000
+        }
+      },
+      "23": {
+        "tilled": true,
+        "crop": {
+          "cropId": "can_tay",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "24": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bi_ngoi",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001170000,
+          "growthMs": 150000,
+          "wetUntil": 1800001470000
+        }
+      },
+      "25": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_nanh",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "growthMs": 900000,
+          "wetUntil": 1800001200000
+        }
+      },
+      "26": {
+        "tilled": true,
+        "crop": {
+          "cropId": "rau_chan_vit",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "27": {
+        "tilled": true,
+        "crop": {
+          "cropId": "hanh_trang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "growthMs": 675000,
+          "wetUntil": 1800000975000
+        }
+      },
+      "28": {
+        "tilled": true,
+        "crop": {
+          "cropId": "lac",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000300000,
+          "growthMs": 300000,
+          "wetUntil": 1800000600000
+        }
+      },
+      "29": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cu_den",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "growthMs": 75000,
+          "wetUntil": 1800000375000
+        }
+      },
+      "30": {
+        "tilled": true,
+        "crop": {
+          "cropId": "mang_tay",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "31": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_van",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000150000,
+          "growthMs": 150000,
+          "wetUntil": 1800000450000
+        }
+      },
+      "32": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dua_luoi",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001920000,
+          "growthMs": 900000,
+          "wetUntil": 1800002220000
+        }
+      },
+      "33": {
+        "tilled": true,
+        "crop": {
+          "cropId": "tieu_den",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001245000,
+          "growthMs": 225000,
+          "wetUntil": 1800001545000
+        }
+      },
+      "34": {
+        "tilled": true,
+        "crop": {
+          "cropId": "lua_arborio",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "growthMs": 675000,
+          "wetUntil": 1800000975000
+        }
+      },
+      "35": {
+        "tilled": true,
+        "crop": {
+          "cropId": "he_tay",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000300000,
+          "growthMs": 300000,
+          "wetUntil": 1800000600000
+        }
+      },
+      "36": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001095000,
+          "growthMs": 75000,
+          "wetUntil": 1800001395000
+        }
+      },
+      "37": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dai_mach",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "38": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bap_cai_do",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "growthMs": 1800000,
+          "wetUntil": 1800002100000
+        }
+      },
+      "39": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dua_thom_vang",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001470000,
+          "growthMs": 450000,
+          "wetUntil": 1800001770000
+        }
+      },
+      "40": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cu_cai_tron",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "growthMs": 5400000,
+          "wetUntil": 1800005700000
+        }
+      },
+      "41": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ot_do",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001920000,
+          "growthMs": 900000,
+          "wetUntil": 1800002220000
+        }
+      },
+      "42": {
+        "tilled": true,
+        "crop": {
+          "cropId": "mui_tay_det",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "growthMs": 10800000,
+          "wetUntil": 1800011100000
+        }
+      },
+      "43": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_tam",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "growthMs": 675000,
+          "wetUntil": 1800000975000
+        }
+      },
+      "44": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bi_ngo",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800004620000,
+          "growthMs": 3600000,
+          "wetUntil": 1800004920000
+        }
+      },
+      "45": {
+        "tilled": true,
+        "crop": {
+          "cropId": "toi_tim",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "46": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nho_thompson",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800002820000,
+          "growthMs": 1800000,
+          "wetUntil": 1800003120000
+        }
+      },
+      "47": {
+        "tilled": true,
+        "crop": {
+          "cropId": "hanh_vang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "48": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_tim_dai",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800006420000,
+          "growthMs": 5400000,
+          "wetUntil": 1800006720000
+        }
+      },
+      "49": {
+        "tilled": true,
+        "crop": {
+          "cropId": "lua_basmati",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "growthMs": 900000,
+          "wetUntil": 1800001200000
+        }
+      },
+      "50": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cai_brussels",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "growthMs": 10800000,
+          "wetUntil": 1800011100000
+        }
+      },
+      "51": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dua_cantaloupe",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001695000,
+          "growthMs": 675000,
+          "wetUntil": 1800001995000
+        }
+      },
+      "52": {
+        "tilled": true,
+        "crop": {
+          "cropId": "can_tay_vang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "growthMs": 3600000,
+          "wetUntil": 1800003900000
+        }
+      },
+      "53": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua_cherry",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001245000,
+          "growthMs": 225000,
+          "wetUntil": 1800001545000
+        }
+      },
+      "54": {
+        "tilled": true,
+        "crop": {
+          "cropId": "khoai_carolina",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "growthMs": 1800000,
+          "wetUntil": 1800002100000
+        }
+      },
+      "55": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_lang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "56": {
+        "tilled": true,
+        "crop": {
+          "cropId": "tieu_trang",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800006420000,
+          "growthMs": 5400000,
+          "wetUntil": 1800006720000
+        }
+      },
+      "57": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bi_acorn",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001920000,
+          "growthMs": 900000,
+          "wetUntil": 1800002220000
+        }
+      },
+      "58": {
+        "tilled": true,
+        "crop": {
+          "cropId": "rau_chan_vit_do",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "growthMs": 10800000,
+          "wetUntil": 1800011100000
+        }
+      },
+      "59": {
+        "tilled": true,
+        "crop": {
+          "cropId": "mang_tay_washington",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "growthMs": 675000,
+          "wetUntil": 1800000975000
+        }
+      },
+      "60": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ngo_do_dau",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800004620000,
+          "growthMs": 3600000,
+          "wetUntil": 1800004920000
+        }
+      },
+      "61": {
+        "tilled": true,
+        "crop": {
+          "cropId": "hanh_ngot",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "62": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_rot_tim",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "growthMs": 1800000,
+          "wetUntil": 1800002100000
+        }
+      },
+      "63": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_ga",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "64": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dua_thom_mauritius",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800006420000,
+          "growthMs": 5400000,
+          "wetUntil": 1800006720000
+        }
+      },
+      "65": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua_beefsteak",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001920000,
+          "growthMs": 900000,
+          "wetUntil": 1800002220000
+        }
+      },
+      "66": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bap_cai_savoy",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "growthMs": 10800000,
+          "wetUntil": 1800011100000
+        }
+      },
+      "67": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nho_concord",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001695000,
+          "growthMs": 675000,
+          "wetUntil": 1800001995000
+        }
+      },
+      "68": {
+        "tilled": true,
+        "crop": {
+          "cropId": "toi_do",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "growthMs": 3600000,
+          "wetUntil": 1800003900000
+        }
+      },
+      "69": {
+        "tilled": true,
+        "crop": {
+          "cropId": "lua_gao_do",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "70": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ot_vang",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800002820000,
+          "growthMs": 1800000,
+          "wetUntil": 1800003120000
+        }
+      },
+      "71": {
+        "tilled": true,
+        "crop": {
+          "cropId": "mui_tay_xoan",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "72": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bi_ngoi_lodge",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800006420000,
+          "growthMs": 5400000,
+          "wetUntil": 1800006720000
+        }
+      },
+      "73": {
+        "tilled": true,
+        "crop": {
+          "cropId": "lac_virginia",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "growthMs": 900000,
+          "wetUntil": 1800001200000
+        }
+      },
+      "74": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua_cherry_vang",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800011820000,
+          "growthMs": 10800000,
+          "wetUntil": 1800012120000
+        }
+      },
+      "75": {
+        "tilled": true,
+        "crop": {
+          "cropId": "can_tay_hong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "growthMs": 675000,
+          "wetUntil": 1800000975000
+        }
+      },
+      "76": {
+        "tilled": true,
+        "crop": {
+          "cropId": "tieu_xanh",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800004620000,
+          "growthMs": 3600000,
+          "wetUntil": 1800004920000
+        }
+      },
+      "77": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dua_canary",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001245000,
+          "growthMs": 225000,
+          "wetUntil": 1800001545000
+        }
+      },
+      "78": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_rot_kyoto",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "growthMs": 1800000,
+          "wetUntil": 1800002100000
+        }
+      },
+      "79": {
+        "tilled": true,
+        "crop": {
+          "cropId": "radicchio",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "80": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nho_crimson",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800006420000,
+          "growthMs": 5400000,
+          "wetUntil": 1800006720000
+        }
+      },
+      "81": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_tim_trang",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001920000,
+          "growthMs": 900000,
+          "wetUntil": 1800002220000
+        }
+      },
+      "82": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ngo_junin",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800011820000,
+          "growthMs": 10800000,
+          "wetUntil": 1800012120000
+        }
+      },
+      "83": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua_cherokee",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001695000,
+          "growthMs": 675000,
+          "wetUntil": 1800001995000
+        }
+      },
+      "84": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cu_den_vang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "growthMs": 3600000,
+          "wetUntil": 1800003900000
+        }
+      },
+      "85": {
+        "tilled": true,
+        "crop": {
+          "cropId": "lua_mach_den",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "86": {
+        "tilled": true,
+        "crop": {
+          "cropId": "mang_tay_tim",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "growthMs": 1800000,
+          "wetUntil": 1800002100000
+        }
+      },
+      "87": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_tay_trang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "88": {
+        "tilled": true,
+        "crop": {
+          "cropId": "toi_den",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "growthMs": 5400000,
+          "wetUntil": 1800005700000
+        }
+      },
+      "89": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua_beefsteak_vang",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001920000,
+          "growthMs": 900000,
+          "wetUntil": 1800002220000
+        }
+      },
+      "90": {
+        "tilled": true,
+        "crop": {
+          "cropId": "can_tay_do",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "growthMs": 10800000,
+          "wetUntil": 1800011100000
+        }
+      },
+      "91": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bi_ma_trang",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001695000,
+          "growthMs": 675000,
+          "wetUntil": 1800001995000
+        }
+      },
+      "92": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_rot_lobbericher",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "growthMs": 3600000,
+          "wetUntil": 1800003900000
+        }
+      },
+      "93": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nho_cabernet",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001245000,
+          "growthMs": 225000,
+          "wetUntil": 1800001545000
+        }
+      },
+      "94": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cai_lombardy",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "growthMs": 1800000,
+          "wetUntil": 1800002100000
+        }
+      },
+      "95": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dua_thom_do",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001470000,
+          "growthMs": 450000,
+          "wetUntil": 1800001770000
+        }
+      },
+      "96": {
+        "tilled": true,
+        "crop": {
+          "cropId": "khoai_vitelotte",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "growthMs": 5400000,
+          "wetUntil": 1800005700000
+        }
+      },
+      "97": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua_cherry_den",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001920000,
+          "growthMs": 900000,
+          "wetUntil": 1800002220000
+        }
+      },
+      "98": {
+        "tilled": true,
+        "crop": {
+          "cropId": "lua_japonica_den",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "growthMs": 10800000,
+          "wetUntil": 1800011100000
+        }
+      },
+      "99": {
+        "tilled": true,
+        "crop": {
+          "cropId": "tieu_hong",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001695000,
+          "growthMs": 675000,
+          "wetUntil": 1800001995000
+        }
+      },
+      "100": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua_to_ong",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800004620000,
+          "growthMs": 3600000,
+          "wetUntil": 1800004920000
+        }
+      },
+      "101": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_rot_trang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "102": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua_beefsteak_den",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800002820000,
+          "growthMs": 1800000,
+          "wetUntil": 1800003120000
+        }
+      },
+      "103": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bac_ha",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "growthMs": 75000,
+          "wetUntil": 1800000375000
+        }
+      },
+      "104": {
+        "tilled": true,
+        "crop": {
+          "cropId": "hung_que",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "105": {
+        "tilled": true,
+        "crop": {
+          "cropId": "tra_xanh",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "growthMs": 1800000,
+          "wetUntil": 1800002100000
+        }
+      },
+      "106": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cuc_la_ma",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "107": {
+        "tilled": true,
+        "crop": {
+          "cropId": "hung_que_chanh",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "growthMs": 5400000,
+          "wetUntil": 1800005700000
+        }
+      },
+      "108": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cam_thao",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "growthMs": 900000,
+          "wetUntil": 1800001200000
+        }
+      },
+      "109": {
+        "tilled": true,
+        "crop": {
+          "cropId": "xa_huong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "growthMs": 10800000,
+          "wetUntil": 1800011100000
+        }
+      },
+      "110": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bac_ha_cam",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "growthMs": 675000,
+          "wetUntil": 1800000975000
+        }
+      },
+      "111": {
+        "tilled": true,
+        "crop": {
+          "cropId": "tra_den",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "growthMs": 3600000,
+          "wetUntil": 1800003900000
+        }
+      },
+      "112": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cuc_nhuom",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "113": {
+        "tilled": true,
+        "crop": {
+          "cropId": "hung_que_tim",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "growthMs": 1800000,
+          "wetUntil": 1800002100000
+        }
+      },
+      "114": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bac_ha_dua",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "115": {
+        "tilled": true,
+        "crop": {
+          "cropId": "tra_matcha",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "growthMs": 5400000,
+          "wetUntil": 1800005700000
+        }
+      },
+      "116": {
+        "tilled": true,
+        "crop": {
+          "cropId": "xa_huong_phap",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "growthMs": 900000,
+          "wetUntil": 1800001200000
+        }
+      },
+      "117": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bac_ha_socola",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "growthMs": 10800000,
+          "wetUntil": 1800011100000
+        }
+      },
+      "118": {
+        "tilled": true,
+        "crop": {
+          "cropId": "tra_pho_nhi",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "growthMs": 675000,
+          "wetUntil": 1800000975000
+        }
+      },
+      "119": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nam_huong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "growthMs": 225000,
+          "wetUntil": 1800000525000
+        }
+      },
+      "120": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nam_mo_trang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "growthMs": 1800000,
+          "wetUntil": 1800002100000
+        }
+      },
+      "121": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nam_cay_duong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "growthMs": 450000,
+          "wetUntil": 1800000750000
+        }
+      },
+      "122": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nam_nau",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "growthMs": 5400000,
+          "wetUntil": 1800005700000
+        }
+      },
+      "123": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nam_du",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "growthMs": 900000,
+          "wetUntil": 1800001200000
+        }
+      },
+      "124": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nam_portobello",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "growthMs": 10800000,
+          "wetUntil": 1800011100000
+        }
+      },
+      "125": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nam_thong_do",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "growthMs": 675000,
+          "wetUntil": 1800000975000
+        }
+      },
+      "126": {
+        "tilled": true,
+        "crop": {
+          "cropId": "nam_porcini",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "growthMs": 3600000,
+          "wetUntil": 1800003900000
+        }
+      },
+      "127": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cuc_suong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000375000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "128": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hoa_chuong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000375000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "129": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hoa_lua",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000105000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000405000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "130": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "sao_hong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000150000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000450000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "131": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cuc",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000375000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "132": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000750000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "133": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hd_ruc",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000150000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000450000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "134": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cc_trang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800001200000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "135": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "tn_do",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000525000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "136": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "anh_tuc",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000975000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "137": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "tulip_hong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000300000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000600000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "138": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "ctc_hong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000075000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000375000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "139": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "pl_do",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000525000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "140": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "bb_lam",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800002100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "141": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "px_hong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000750000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "142": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hd_dat",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800005700000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "143": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cuc_shasta",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800001200000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "144": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hong_damask",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800011100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "145": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cc_bizet",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000975000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "146": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "tn_trang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800003900000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "147": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "at_flanders",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000525000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "148": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "tulip_cam",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800002100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "149": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "ctc_lam",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000750000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "150": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "pl_trang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800005700000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "151": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "bb_celestial",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800001200000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "152": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "px_trang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800011100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "153": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hd_rung",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000975000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "154": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cuc_cape",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800003900000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "155": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hong_grandiflora",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000525000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "156": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cc_domingo",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800002100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "157": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "tn_hong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000750000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "158": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "at_california",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800005700000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "159": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "tulip_tim",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800001200000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "160": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "ctc_tim",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800011100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "161": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "pl_hac",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000975000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "162": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "bb_ngoc",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800003900000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "163": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "px_tim",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000525000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "164": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hd_hong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800002100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "165": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cuc_chau_phi",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000750000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "166": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hong_provence",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800005700000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "167": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cc_salamanca",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800001200000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "168": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "tn_vang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800011100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "169": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "at_bang_dao",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000975000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "170": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "tulip_sevilla",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800003900000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "171": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "ctc_do",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000525000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "172": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "pl_binh_minh",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800002100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "173": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "bb_lua",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000750000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "174": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "px_lam",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800005700000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "175": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hd_trang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800001200000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "176": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cuc_swan",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800011100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "177": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hong_ramanas",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000975000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "178": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cc_lam",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800003600000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800003900000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "179": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "tn_lam",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000225000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000525000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "180": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "at_a_rap",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800001800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800002100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "181": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "tulip_lam",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000450000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000750000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "182": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "ctc_chanh",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800005400000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800005700000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "183": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "pl_lam",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000900000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800001200000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "184": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "bb_noah",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800010800000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800011100000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "185": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "at_nho",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000675000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000975000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "186": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "oi_mat",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000000000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000000000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "187": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "quyt_nang",
+          "plantedAt": 1800002040000,
+          "updatedAt": 1800002040000,
+          "cycleStartedAt": 1800002040000,
+          "wetUntil": 1800002040000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "188": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "man_tim",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000000000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000000000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "189": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "khe_hong",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001020000,
+          "cycleStartedAt": 1800001020000,
+          "wetUntil": 1800001020000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      }
+    },
+    "market": {
+      "vuon_rau": {
+        "level": 1,
+        "lots": 4,
+        "recoveredMs": 0,
+        "updatedAt": 1800000000000
+      },
+      "qua_ngot": {
+        "level": 1,
+        "lots": 4,
+        "recoveredMs": 0,
+        "updatedAt": 1800000000000
+      },
+      "dong_co": {
+        "level": 1,
+        "lots": 4,
+        "recoveredMs": 0,
+        "updatedAt": 1800000000000
+      },
+      "che_bien": {
+        "level": 1,
+        "lots": 4,
+        "recoveredMs": 0,
+        "updatedAt": 1800000000000
+      },
+      "huong_hoa": {
+        "level": 1,
+        "lots": 4,
+        "recoveredMs": 0,
+        "updatedAt": 1800000000000
+      }
+    },
+    "quests": {
+      "seed": 2418197425,
+      "nextId": 4,
+      "active": [
+        {
+          "id": 1,
+          "tier": 0,
+          "goals": [
+            {
+              "itemId": "oi_mat",
+              "target": 3,
+              "done": 0
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "tier": 2,
+          "goals": [
+            {
+              "itemId": "cai_ngot",
+              "target": 10,
+              "done": 0
+            },
+            {
+              "itemId": "cu_cai",
+              "target": 10,
+              "done": 0
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "tier": 2,
+          "goals": [
+            {
+              "itemId": "vit_co",
+              "target": 10,
+              "done": 0
+            },
+            {
+              "itemId": "oi_mat",
+              "target": 10,
+              "done": 0
+            }
+          ]
+        }
+      ]
+    },
+    "gridWidth": 20,
+    "buildings": [],
+    "processing": []
+  },
+  "tiles": [
+    0,
+    4,
+    1,
+    4,
+    2,
+    4,
+    3,
+    4,
+    4,
+    4,
+    5,
+    4,
+    6,
+    4,
+    7,
+    4,
+    8,
+    4,
+    9,
+    4,
+    10,
+    4,
+    11,
+    4,
+    12,
+    4,
+    13,
+    4,
+    14,
+    4,
+    15,
+    4,
+    16,
+    4,
+    17,
+    4,
+    18,
+    4,
+    19,
+    4,
+    20,
+    4,
+    21,
+    4,
+    22,
+    4,
+    23,
+    4,
+    24,
+    4,
+    25,
+    4,
+    26,
+    4,
+    27,
+    4,
+    28,
+    4,
+    29,
+    4,
+    30,
+    4,
+    31,
+    4,
+    32,
+    4,
+    33,
+    4,
+    34,
+    4,
+    35,
+    4,
+    36,
+    4,
+    37,
+    4,
+    38,
+    4,
+    39,
+    4,
+    40,
+    4,
+    41,
+    4,
+    42,
+    4,
+    43,
+    4,
+    44,
+    4,
+    45,
+    4,
+    46,
+    4,
+    47,
+    4,
+    48,
+    4,
+    49,
+    4,
+    50,
+    4,
+    51,
+    4,
+    52,
+    4,
+    53,
+    4,
+    54,
+    4,
+    55,
+    4,
+    56,
+    4,
+    57,
+    4,
+    58,
+    4,
+    59,
+    4,
+    60,
+    4,
+    61,
+    4,
+    62,
+    4,
+    63,
+    4,
+    64,
+    4,
+    65,
+    4,
+    66,
+    4,
+    67,
+    4,
+    68,
+    4,
+    69,
+    4,
+    70,
+    4,
+    71,
+    4,
+    72,
+    4,
+    73,
+    4,
+    74,
+    4,
+    75,
+    4,
+    76,
+    4,
+    77,
+    4,
+    78,
+    4,
+    79,
+    4,
+    80,
+    4,
+    81,
+    4,
+    82,
+    4,
+    83,
+    4,
+    84,
+    4,
+    85,
+    4,
+    86,
+    4,
+    87,
+    4,
+    88,
+    4,
+    89,
+    4,
+    90,
+    4,
+    91,
+    4,
+    92,
+    4,
+    93,
+    4,
+    94,
+    4,
+    95,
+    4,
+    96,
+    4,
+    97,
+    4,
+    98,
+    4,
+    99,
+    4,
+    100,
+    4,
+    101,
+    4,
+    102,
+    4,
+    103,
+    4,
+    104,
+    4,
+    105,
+    4,
+    106,
+    4,
+    107,
+    4,
+    108,
+    4,
+    109,
+    4,
+    110,
+    4,
+    111,
+    4,
+    112,
+    4,
+    113,
+    4,
+    114,
+    4,
+    115,
+    4,
+    116,
+    4,
+    117,
+    4,
+    118,
+    4,
+    119,
+    4,
+    120,
+    4,
+    121,
+    4,
+    122,
+    4,
+    123,
+    4,
+    124,
+    4,
+    125,
+    4,
+    126,
+    4,
+    127,
+    4,
+    128,
+    4,
+    129,
+    4,
+    130,
+    4,
+    131,
+    4,
+    132,
+    4,
+    133,
+    4,
+    134,
+    4,
+    135,
+    4,
+    136,
+    4,
+    137,
+    4,
+    138,
+    4,
+    139,
+    4,
+    140,
+    4,
+    141,
+    4,
+    142,
+    4,
+    143,
+    4,
+    144,
+    4,
+    145,
+    4,
+    146,
+    4,
+    147,
+    4,
+    148,
+    4,
+    149,
+    4,
+    150,
+    4,
+    151,
+    4,
+    152,
+    4,
+    153,
+    4,
+    154,
+    4,
+    155,
+    4,
+    156,
+    4,
+    157,
+    4,
+    158,
+    4,
+    159,
+    4,
+    160,
+    4,
+    161,
+    4,
+    162,
+    4,
+    163,
+    4,
+    164,
+    4,
+    165,
+    4,
+    166,
+    4,
+    167,
+    4,
+    168,
+    4,
+    169,
+    4,
+    170,
+    4,
+    171,
+    4,
+    172,
+    4,
+    173,
+    4,
+    174,
+    4,
+    175,
+    4,
+    176,
+    4,
+    177,
+    4,
+    178,
+    4,
+    179,
+    4,
+    180,
+    4,
+    181,
+    4,
+    182,
+    4,
+    183,
+    4,
+    184,
+    4,
+    185,
+    4,
+    186,
+    4,
+    187,
+    4,
+    188,
+    4,
+    189,
+    4
+  ],
+  "objects": [],
+  "tractor": {
+    "version": 1,
+    "tank": {
+      "fuel": 50,
+      "updatedAt": 1800000000000,
+      "remainderMs": 0
+    },
+    "stations": []
+  },
+  "teleport": {
+    "version": 1,
+    "posts": []
+  },
+  "soil": 12,
+  "unlock": 0,
+  "hour": 13,
+  "weather": "sunny",
+  "terrain": {},
+  "ponds": [],
+  "farmName": "Vườn trước T-026"
+}

@@ -1,0 +1,135 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "deco_bien_chi_duong_1x1",
+   "mesh": "deco_bien_chi_duong_1x1",
+   "model": "decor.glb",
+   "name": "Biển chỉ đường",
+   "kind": "decor",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/deco_bien_chi_duong_1x1.png"
+  },
+  {
+   "id": "deco_bu_nhin_1x1",
+   "mesh": "deco_bu_nhin_1x1",
+   "model": "decor.glb",
+   "name": "Bù nhìn",
+   "kind": "decor",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/deco_bu_nhin_1x1.png"
+  },
+  {
+   "id": "deco_chau_hoa_1x1",
+   "mesh": "deco_chau_hoa_1x1",
+   "model": "decor.glb",
+   "name": "Chậu hoa",
+   "kind": "decor",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/deco_chau_hoa_1x1.png"
+  },
+  {
+   "id": "deco_cong_go_1x1",
+   "mesh": "deco_cong_go_1x1",
+   "model": "decor.glb",
+   "name": "Cổng gỗ",
+   "kind": "decor",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": false,
+   "icon": "icons/deco_cong_go_1x1.png"
+  },
+  {
+   "id": "deco_den_duong_1x1",
+   "mesh": "deco_den_duong_1x1",
+   "model": "decor.glb",
+   "name": "Đèn đường",
+   "kind": "decor",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/deco_den_duong_1x1.png"
+  },
+  {
+   "id": "deco_dong_rom_1x1",
+   "mesh": "deco_dong_rom_1x1",
+   "model": "decor.glb",
+   "name": "Đống rơm",
+   "kind": "decor",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/deco_dong_rom_1x1.png"
+  },
+  {
+   "id": "deco_ghe_dai_2x1",
+   "mesh": "deco_ghe_dai_2x1",
+   "model": "decor.glb",
+   "name": "Ghế dài",
+   "kind": "decor",
+   "footprint": [
+    2,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/deco_ghe_dai_2x1.png"
+  },
+  {
+   "id": "deco_hang_rao_da_1x1",
+   "mesh": "deco_hang_rao_da_1x1",
+   "model": "decor.glb",
+   "name": "Hàng rào đá",
+   "kind": "decor",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/deco_hang_rao_da_1x1.png"
+  },
+  {
+   "id": "deco_hop_thu_1x1",
+   "mesh": "deco_hop_thu_1x1",
+   "model": "decor.glb",
+   "name": "Hộp thư",
+   "kind": "decor",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/deco_hop_thu_1x1.png"
+  },
+  {
+   "id": "deco_thung_tron_1x1",
+   "mesh": "deco_thung_tron_1x1",
+   "model": "decor.glb",
+   "name": "Thùng gỗ tròn",
+   "kind": "decor",
+   "footprint": [
+    1,
+    1
+   ],
+   "blocking": true,
+   "icon": "icons/deco_thung_tron_1x1.png"
+  }
+ ]
+}

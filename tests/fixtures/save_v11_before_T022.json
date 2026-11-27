@@ -1,0 +1,364 @@
+{
+  "version": 11,
+  "savedAt": "2027-01-15T08:34:01.000Z",
+  "farm": {
+    "version": 7,
+    "epoch": 1800000000000,
+    "wallet": {
+      "coins": 8974,
+      "diamonds": 10,
+      "medals": 0
+    },
+    "inventory": {
+      "defaultCapacity": 100,
+      "capacities": {},
+      "resources": {
+        "rau": 5
+      }
+    },
+    "xp": 1600,
+    "itemLevels": {
+      "cai_ngot": 7,
+      "cu_cai": 7,
+      "lua_nep": 7,
+      "ca_chua_bi": 7,
+      "bap_vang": 7,
+      "dau_xanh": 7,
+      "dau_tay": 7,
+      "bi_do": 7,
+      "cuc_suong": 7,
+      "hoa_chuong": 7,
+      "hoa_lua": 7,
+      "sao_hong": 7,
+      "oi_mat": 7,
+      "quyt_nang": 7,
+      "man_tim": 7,
+      "khe_hong": 7
+    },
+    "tiles": {
+      "0": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cai_ngot",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000001000,
+          "wetUntil": 1800000301000,
+          "growthMs": 1000
+        }
+      },
+      "1": {
+        "tilled": true,
+        "crop": {
+          "cropId": "cu_cai",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000001000,
+          "wetUntil": 1800000301000,
+          "growthMs": 1000
+        }
+      },
+      "2": {
+        "tilled": true,
+        "crop": {
+          "cropId": "lua_nep",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000001000,
+          "wetUntil": 1800000301000,
+          "growthMs": 1000
+        }
+      },
+      "3": {
+        "tilled": true,
+        "crop": {
+          "cropId": "ca_chua_bi",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000001000,
+          "wetUntil": 1800000301000,
+          "growthMs": 1000
+        }
+      },
+      "4": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bap_vang",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001021000,
+          "wetUntil": 1800001321000,
+          "growthMs": 1000
+        }
+      },
+      "5": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_xanh",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000001000,
+          "wetUntil": 1800000301000,
+          "growthMs": 1000
+        }
+      },
+      "6": {
+        "tilled": true,
+        "crop": {
+          "cropId": "dau_tay",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000001000,
+          "wetUntil": 1800000301000,
+          "growthMs": 1000
+        }
+      },
+      "7": {
+        "tilled": true,
+        "crop": {
+          "cropId": "bi_do",
+          "plantedAt": 1800001020000,
+          "updatedAt": 1800001021000,
+          "wetUntil": 1800001321000,
+          "growthMs": 1000
+        }
+      },
+      "8": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "cuc_suong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000001000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000301000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "9": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hoa_chuong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000001000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000301000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "10": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "hoa_lua",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000001000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000301000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "11": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "sao_hong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000001000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000301000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "12": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "oi_mat",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000000000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000000000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "13": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "quyt_nang",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000000000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000000000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "14": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "man_tim",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000000000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000000000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      },
+      "15": {
+        "tilled": false,
+        "crop": null,
+        "perennial": {
+          "plantId": "khe_hong",
+          "plantedAt": 1800000000000,
+          "updatedAt": 1800000000000,
+          "cycleStartedAt": 1800000000000,
+          "wetUntil": 1800000000000,
+          "wetMs": 0,
+          "lastHarvestedSeason": -1
+        }
+      }
+    },
+    "market": {
+      "vuon_rau": {
+        "level": 1,
+        "lots": 2,
+        "recoveredMs": 0,
+        "updatedAt": 1800000002000
+      },
+      "qua_ngot": {
+        "level": 1,
+        "lots": 4,
+        "recoveredMs": 0,
+        "updatedAt": 1800000000000
+      },
+      "dong_co": {
+        "level": 1,
+        "lots": 4,
+        "recoveredMs": 0,
+        "updatedAt": 1800000000000
+      },
+      "che_bien": {
+        "level": 1,
+        "lots": 4,
+        "recoveredMs": 0,
+        "updatedAt": 1800000000000
+      },
+      "huong_hoa": {
+        "level": 1,
+        "lots": 4,
+        "recoveredMs": 0,
+        "updatedAt": 1800000000000
+      }
+    },
+    "quests": {
+      "seed": 2418197425,
+      "nextId": 4,
+      "active": [
+        {
+          "id": 1,
+          "tier": 0,
+          "goals": [
+            {
+              "itemId": "oi_mat",
+              "target": 3,
+              "done": 0
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "tier": 2,
+          "goals": [
+            {
+              "itemId": "cai_ngot",
+              "target": 10,
+              "done": 0
+            },
+            {
+              "itemId": "cu_cai",
+              "target": 10,
+              "done": 0
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "tier": 2,
+          "goals": [
+            {
+              "itemId": "vit_co",
+              "target": 10,
+              "done": 0
+            },
+            {
+              "itemId": "oi_mat",
+              "target": 10,
+              "done": 0
+            }
+          ]
+        }
+      ]
+    },
+    "gridWidth": 20,
+    "buildings": [],
+    "processing": []
+  },
+  "tiles": [
+    0,
+    4,
+    1,
+    4,
+    2,
+    4,
+    3,
+    4,
+    4,
+    4,
+    5,
+    4,
+    6,
+    4,
+    7,
+    4,
+    8,
+    4,
+    9,
+    4,
+    10,
+    4,
+    11,
+    4,
+    12,
+    4,
+    13,
+    4,
+    14,
+    4,
+    15,
+    4
+  ],
+  "objects": [],
+  "tractor": {
+    "version": 1,
+    "tank": {
+      "fuel": 50,
+      "updatedAt": 1800000000000,
+      "remainderMs": 0
+    },
+    "stations": []
+  },
+  "teleport": {
+    "version": 1,
+    "posts": []
+  },
+  "soil": 12,
+  "unlock": 0,
+  "hour": 13,
+  "weather": "sunny",
+  "terrain": {},
+  "ponds": [],
+  "farmName": "Vườn trước T-022"
+}

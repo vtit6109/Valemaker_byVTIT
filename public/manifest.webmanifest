@@ -1,0 +1,9 @@
+{
+  "name": "ValeMaker - Thung Lũng của bạn",
+  "short_name": "ValeMaker",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#426946",
+  "theme_color": "#426946"
+}

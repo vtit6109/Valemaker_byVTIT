@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "plants": {
+  "cai_ngot": {
+   "model": "crop_cai_ngot.glb",
+   "kind": "crop",
+   "stages": [
+    "crop_cai_ngot_s0",
+    "crop_cai_ngot_s1",
+    "crop_cai_ngot_s2",
+    "crop_cai_ngot_s3"
+   ],
+   "icon": "icons/seed_cai_ngot.png"
+  },
+  "cu_cai": {
+   "model": "crop_cu_cai.glb",
+   "kind": "crop",
+   "stages": [
+    "crop_cu_cai_s0",
+    "crop_cu_cai_s1",
+    "crop_cu_cai_s2",
+    "crop_cu_cai_s3"
+   ],
+   "icon": "icons/seed_cu_cai.png"
+  },
+  "lua_nep": {
+   "model": "crop_lua_nep.glb",
+   "kind": "crop",
+   "stages": [
+    "crop_lua_nep_s0",
+    "crop_lua_nep_s1",
+    "crop_lua_nep_s2",
+    "crop_lua_nep_s3"
+   ],
+   "icon": "icons/seed_lua_nep.png"
+  },
+  "ca_chua_bi": {
+   "model": "crop_ca_chua_bi.glb",
+   "kind": "crop",
+   "stages": [
+    "crop_ca_chua_bi_s0",
+    "crop_ca_chua_bi_s1",
+    "crop_ca_chua_bi_s2",
+    "crop_ca_chua_bi_s3"
+   ],
+   "icon": "icons/seed_ca_chua_bi.png"
+  },
+  "bap_vang": {
+   "model": "crop_bap_vang.glb",
+   "kind": "crop",
+   "stages": [
+    "crop_bap_vang_s0",
+    "crop_bap_vang_s1",
+    "crop_bap_vang_s2",
+    "crop_bap_vang_s3"
+   ],
+   "icon": "icons/seed_bap_vang.png"
+  },
+  "dau_xanh": {
+   "model": "crop_dau_xanh.glb",
+   "kind": "crop",
+   "stages": [
+    "crop_dau_xanh_s0",
+    "crop_dau_xanh_s1",
+    "crop_dau_xanh_s2",
+    "crop_dau_xanh_s3"
+   ],
+   "icon": "icons/seed_dau_xanh.png"
+  },
+  "dau_tay": {
+   "model": "crop_dau_tay.glb",
+   "kind": "crop",
+   "stages": [
+    "crop_dau_tay_s0",
+    "crop_dau_tay_s1",
+    "crop_dau_tay_s2",
+    "crop_dau_tay_s3"
+   ],
+   "icon": "icons/seed_dau_tay.png"
+  },
+  "bi_do": {
+   "model": "crop_bi_do.glb",
+   "kind": "crop",
+   "stages": [
+    "crop_bi_do_s0",
+    "crop_bi_do_s1",
+    "crop_bi_do_s2",
+    "crop_bi_do_s3"
+   ],
+   "icon": "icons/seed_bi_do.png"
+  },
+  "cuc_suong": {
+   "model": "flower_cuc_suong.glb",
+   "kind": "flower",
+   "stages": [
+    "flower_cuc_suong_s0",
+    "flower_cuc_suong_s1",
+    "flower_cuc_suong_s2",
+    "flower_cuc_suong_s3"
+   ],
+   "icon": "icons/seed_cuc_suong.png"
+  },
+  "hoa_chuong": {
+   "model": "flower_hoa_chuong.glb",
+   "kind": "flower",
+   "stages": [
+    "flower_hoa_chuong_s0",
+    "flower_hoa_chuong_s1",
+    "flower_hoa_chuong_s2",
+    "flower_hoa_chuong_s3"
+   ],
+   "icon": "icons/seed_hoa_chuong.png"
+  },
+  "hoa_lua": {
+   "model": "flower_hoa_lua.glb",
+   "kind": "flower",
+   "stages": [
+    "flower_hoa_lua_s0",
+    "flower_hoa_lua_s1",
+    "flower_hoa_lua_s2",
+    "flower_hoa_lua_s3"
+   ],
+   "icon": "icons/seed_hoa_lua.png"
+  },
+  "sao_hong": {
+   "model": "flower_sao_hong.glb",
+   "kind": "flower",
+   "stages": [
+    "flower_sao_hong_s0",
+    "flower_sao_hong_s1",
+    "flower_sao_hong_s2",
+    "flower_sao_hong_s3"
+   ],
+   "icon": "icons/seed_sao_hong.png"
+  },
+  "oi_mat": {
+   "model": "tree_oi_mat.glb",
+   "kind": "tree",
+   "stages": [
+    "tree_oi_mat_s0",
+    "tree_oi_mat_s1",
+    "tree_oi_mat_s2",
+    "tree_oi_mat_s3"
+   ],
+   "icon": "icons/seed_oi_mat.png"
+  },
+  "quyt_nang": {
+   "model": "tree_quyt_nang.glb",
+   "kind": "tree",
+   "stages": [
+    "tree_quyt_nang_s0",
+    "tree_quyt_nang_s1",
+    "tree_quyt_nang_s2",
+    "tree_quyt_nang_s3"
+   ],
+   "icon": "icons/seed_quyt_nang.png"
+  },
+  "man_tim": {
+   "model": "tree_man_tim.glb",
+   "kind": "tree",
+   "stages": [
+    "tree_man_tim_s0",
+    "tree_man_tim_s1",
+    "tree_man_tim_s2",
+    "tree_man_tim_s3"
+   ],
+   "icon": "icons/seed_man_tim.png"
+  },
+  "khe_hong": {
+   "model": "tree_khe_hong.glb",
+   "kind": "tree",
+   "stages": [
+    "tree_khe_hong_s0",
+    "tree_khe_hong_s1",
+    "tree_khe_hong_s2",
+    "tree_khe_hong_s3"
+   ],
+   "icon": "icons/seed_khe_hong.png"
+  }
+ },
+ "files": [
+  "crop_cai_ngot.glb",
+  "crop_cu_cai.glb",
+  "crop_lua_nep.glb",
+  "crop_ca_chua_bi.glb",
+  "crop_bap_vang.glb",
+  "crop_dau_xanh.glb",
+  "crop_dau_tay.glb",
+  "crop_bi_do.glb",
+  "flower_cuc_suong.glb",
+  "flower_hoa_chuong.glb",
+  "flower_hoa_lua.glb",
+  "flower_sao_hong.glb",
+  "farm_props.glb",
+  "veh_may_keo.glb"
+ ],
+ "icons": [
+  "cur_coins.png",
+  "cur_diamonds.png",
+  "cur_medals.png",
+  "res_ca_chua.png",
+  "res_dau.png",
+  "res_hoa.png",
+  "res_len.png",
+  "res_long_vu.png",
+  "res_ngu_coc.png",
+  "res_qua_mong.png",
+  "res_rau.png",
+  "res_sua.png",
+  "res_trai_cay.png",
+  "res_trung.png",
+  "seed_bap_vang.png",
+  "seed_bi_do.png",
+  "seed_ca_chua_bi.png",
+  "seed_cai_ngot.png",
+  "seed_cu_cai.png",
+  "seed_cuc_suong.png",
+  "seed_dau_tay.png",
+  "seed_dau_xanh.png",
+  "seed_hoa_chuong.png",
+  "seed_hoa_lua.png",
+  "seed_lua_nep.png",
+  "seed_sao_hong.png"
+ ]
+}
