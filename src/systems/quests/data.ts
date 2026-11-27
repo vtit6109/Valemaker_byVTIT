@@ -4,10 +4,10 @@ import { SEASON_MS } from '../progression/season.ts';
 
 export const QUEST_ITEMS = [...CROPS, ...PERENNIALS, ...ANIMALS];
 export const QUEST_TIERS = [
-  { name: 'Việc vườn nhỏ', harvests: 3, medals: 4, xp: 25 },
-  { name: 'Giỏ đầy hôm nay', harvests: 6, medals: 8, xp: 55 },
-  { name: 'Mùa bội thu', harvests: 10, medals: 12, xp: 90 },
-  { name: 'Bàn tay nhà nông', harvests: 16, medals: 20, xp: 160 },
+  { name: 'Việc vườn nhỏ', harvests: 3, medals: 4, xpFactor: 0.25 },
+  { name: 'Giỏ đầy hôm nay', harvests: 6, medals: 8, xpFactor: 0.30 },
+  { name: 'Mùa bội thu', harvests: 10, medals: 12, xpFactor: 0.35 },
+  { name: 'Bàn tay nhà nông', harvests: 16, medals: 20, xpFactor: 0.40 },
 ] as const;
 export const SPRINKLER_COST = 2;
 

@@ -209,9 +209,9 @@ test('v9 → v12 giữ mọi dữ liệu/xăng/chu kỳ, gán tên cho trụ cũ
   const raw = snapshot(w, 9); raw.farm.version = 6; delete raw.farm.processing; delete raw.teleport;
   raw.savedAt = new Date(epoch).toISOString(); raw.hour = 21; raw.weather = 'rain';
   const before = copy(raw), migrated = migrateSave(raw, epoch + 99999);
-  assert.equal(migrated.version, 14); assert.equal(migrated.farm.version, 8);
+  assert.equal(migrated.version, 15); assert.equal(migrated.farm.version, 8);
   for (const field of Object.keys(raw).filter(k => k !== 'version' && k !== 'farm')) assert.deepEqual(migrated[field], raw[field]);
-  assert.deepEqual(migrated.farm, { ...raw.farm, version: 8, processing: [], wildTrees: null, treeStorage: [] });
+  assert.deepEqual(migrated.farm, { ...raw.farm, version: 8, processing: [], wildTrees: null, treeStorage: [], guide: { step: 8, progress: [] } });
   assert.deepEqual(migrated.teleport, w.state.exportState()); assert.deepEqual(raw, before);
   assert.deepEqual(migrateSave(copy(migrated), epoch + 999999), migrated);
 });
@@ -227,7 +227,7 @@ test('SaveGame JSON round-trip giữ tên/đồ/ví; lỗi tên/object/footprint
   };
   const save = createSaveGame(world), raw = copy(save.serialize());
   save.load(raw); assert.deepEqual(state.exportState(), raw.teleport); assert.deepEqual(farm.exportState(), raw.farm);
-  assert.equal(save.serialize().version, 14);
+  assert.equal(save.serialize().version, 15);
   for (const mutate of [
     d => delete d.teleport, d => d.teleport.posts.pop(), d => d.objects.pop(), d => d.teleport.posts[0].name = '',
     d => { d.objects[0].c = 19; d.teleport.posts[0].c = 19; },

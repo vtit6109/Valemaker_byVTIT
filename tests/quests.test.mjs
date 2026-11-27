@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { questCapacity, Quests } from '../src/systems/quests/quests.ts';
+import { questCapacity, questReward, Quests } from '../src/systems/quests/quests.ts';
 import { QUEST_ITEMS, QUEST_TIERS } from '../src/systems/quests/data.ts';
 import { FarmState } from '../src/systems/farming/farmState.ts';
 import { xpForLevel } from '../src/systems/progression/levels.ts';
@@ -26,6 +26,7 @@ test('seed lặp được, luôn 3 nhiệm vụ, 1–3 món khác nhau đã mở
     assert.deepEqual(a.exportState(), b.exportState());
     assert.equal(a.list().length, 3);
     for (const quest of a.list()) {
+      if (level <= 2) { assert.ok(quest.tier < 3); assert.ok(quest.goals.every(g => g.target <= 10)); }
       tiers.add(quest.tier); counts.add(quest.goals.length);
       assert.equal(new Set(quest.goals.map(g => g.itemId)).size, quest.goals.length);
       for (const g of quest.goals) {
@@ -74,8 +75,9 @@ test('thu cây/hoa/quả/con vật tăng đúng một lần, mọi nhiệm vụ 
 
 test('nhận thưởng đủ bốn bậc đúng một lần, thay đúng một nhiệm vụ và giữ hai nhiệm vụ kia', () => {
   for (let tier = 0; tier < 4; tier++) {
-    const base = farm(), s = base.exportState(), reward = QUEST_TIERS[tier];
-    s.quests.active[0] = { id: 1, tier, startedAt: epoch, expiresAt: epoch + 2 * SEASON_MS, goals: [{ itemId: 'cai_ngot', target: reward.harvests, done: reward.harvests }] };
+    const base = farm(), s = base.exportState(), target = QUEST_TIERS[tier].harvests;
+    s.quests.active[0] = { id: 1, tier, startedAt: epoch, expiresAt: epoch + 2 * SEASON_MS, goals: [{ itemId: 'cai_ngot', target, done: target }] };
+    const reward = questReward(s.quests.active[0]);
     s.xp = xpForLevel(2) - reward.xp;
     if (s.xp < 0) s.xp = 0;
     const f = FarmState.importState(s), before = f.exportState();
@@ -91,6 +93,26 @@ test('nhận thưởng đủ bốn bậc đúng một lần, thay đúng một n
     assert.equal(f.claimQuest(-1).ok, false);
     assert.deepEqual(f.exportState(), after);
   }
+});
+
+test('T-090: XP theo mục tiêu đã lưu và công sức thu hoạch', () => {
+  for (const level of [1, 10, 20, 30]) {
+    let xp = 0, harvestXp = 0;
+    for (let seed = 0; seed < 200; seed++) for (const card of new Quests(seed, level).list()) {
+      xp += questReward(card).xp;
+      harvestXp += card.goals.reduce((sum, g) => sum + g.target * QUEST_ITEMS.find(item => item.id === g.itemId).reward.xp, 0);
+    }
+    assert.ok(xp / harvestXp >= 0.25 && xp / harvestXp <= 0.40);
+  }
+  const card = itemId => ({ id: 1, tier: 2, goals: [{ itemId, target: 10, done: 0 }], startedAt: epoch, expiresAt: epoch + 2 * SEASON_MS });
+  assert.ok(questReward(card('dau_tay')).xp >= 5 * questReward(card('cai_ngot')).xp);
+  const state = farm().exportState();
+  state.quests.active[0] = card('cai_ngot');
+  state.quests.active[0].tier = 3;
+  state.quests.active[0].goals[0].target = 16;
+  const loaded = FarmState.importState(state);
+  assert.equal(loaded.questList()[0].goals[0].target, 16);
+  assert.equal(questReward(loaded.questList()[0]).xp, Math.round(16 * cai.reward.xp * 0.4));
 });
 
 test('đạt đích thì chờ nhận, không tích lũy tiến độ cho nhiệm vụ chưa sinh; seed tiếp tục sau JSON', () => {

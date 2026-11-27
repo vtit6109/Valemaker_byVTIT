@@ -570,3 +570,12 @@ body:has(.panel:not(dialog):not([hidden]), dialog.panel[open], #debugPanel:not([
   #loading .startMenu button b { font-size: 14px; }
   #loading .startMenu button small { font-size: 11px; line-height: 1.15; }
 }
+
+#guideHint { position: absolute; top: 110px; left: 290px; width: min(340px, calc(100vw - 310px)); padding: 8px; font-size: 12px; }
+#guideHint:not([hidden]) { display: flex; gap: 8px; align-items: center; }
+#guideCard { padding: 12px; margin-bottom: 12px; line-height: 1.6; }
+.input-touch #guideHint { top: 110px; left: calc(min(180px, 46vw) + 20px); width: min(300px, calc(100vw - min(180px, 46vw) - 32px)); }
+#guideHintText { flex: 1; padding: 0; text-align: left; background: transparent; border: 0; color: inherit; font: inherit; }
+#guideHintTouch, #guideTouchText, .input-touch #guideHintPc, .input-touch #guideText { display: none; }
+.input-touch #guideHintTouch, .input-touch #guideTouchText { display: block; }
+#guideProgressBar { width: 100%; }

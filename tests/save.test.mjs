@@ -17,8 +17,8 @@ const caiMs = cai.growthSeconds * 1000, cucMs = cuc.cycleSeconds * 1000;
 const copy = value => JSON.parse(JSON.stringify(value));
 // T-028 adds empty fields; T-031 upgrades/repairs quests in legacy snapshots.
 const upgradedFarm = (farm, now) => ({ ...farm, version: 8, wildTrees: null, treeStorage: [],
-  quests: FarmState.importState(farm, { now }).exportState().quests });
-const upgradedSave = (save, now) => ({ ...save, version: 14, farm: upgradedFarm(save.farm, now) });
+  quests: FarmState.importState(farm, { now }).exportState().quests, guide: { step: FarmState.importState(farm, { now }).level >= 3 ? 8 : 0, progress: [] } });
+const upgradedSave = (save, now) => ({ ...save, version: 15, farm: upgradedFarm(save.farm, now) });
 const v2 = () => ({
   version: 2, terrain: { heights: [1, 2] }, ponds: [{ cells: [8] }], tiles: [11, 4, 12, 2],
   objects: [{ id: 'test' }], soil: 42, unlock: 2, hour: 21, day: 7, weather: 'rain',
@@ -71,7 +71,7 @@ test('T-031: tải save khi đồng hồ lùi trước epoch, giữ farm và k�
   delete legacy.farm.quests.nextFreeChangeAt; delete legacy.farm.quests.changedAt;
   for (const card of legacy.farm.quests.active) { delete card.startedAt; delete card.expiresAt; }
   const migrated = migrateSave(legacy, now);
-  assert.deepEqual(migrated.farm, raw.farm);
+  assert.deepEqual(migrated.farm, { ...raw.farm, guide: { step: 0, progress: [] } });
   assert.equal(migrated.farm.quests.changedAt, epoch);
   assert.ok(migrated.farm.quests.active.every(card => card.startedAt === epoch));
 });
@@ -92,7 +92,7 @@ test('T-031: save v12 thay nhiệm vụ con vật/quả bất khả, giữ tiế
   // instead of using the default catalog behind the migration's back.
   target.w.plantAssets = { assetIds: () => ['cai_ngot'] };
   const save = createSaveGame(target.w), loaded = save.load(raw);
-  assert.equal(loaded.version, SAVE_VERSION); assert.equal(SAVE_VERSION, 14);
+  assert.equal(loaded.version, SAVE_VERSION); assert.equal(SAVE_VERSION, 15);
   const quests = target.farm.exportState().quests;
   assert.deepEqual(quests.active[0], { ...original.farm.quests.active[0],
     startedAt: target.w.now(), expiresAt: target.w.now() + QUEST_DURATION_MS });
@@ -103,7 +103,7 @@ test('T-031: save v12 thay nhiệm vụ con vật/quả bất khả, giữ tiế
   }
   const { quests: ignoredOld, ...oldFarm } = original.farm;
   const { quests: ignoredNew, ...newFarm } = target.farm.exportState();
-  assert.deepEqual(newFarm, oldFarm);
+  assert.deepEqual(newFarm, { ...oldFarm, guide: { step: 0, progress: [] } });
   assert.deepEqual(raw, original, 'migration không sửa input');
   assert.deepEqual(migrateSave(copy(loaded), target.w.now(), ['cai_ngot']), loaded);
   const second = world(); second.setNow(target.w.now()); second.w.plantAssets = target.w.plantAssets;
@@ -125,7 +125,7 @@ test('T-027 fixture save trước task: 4 cây cũ giữ mốc/vụ, không tự
   const original = copy(raw), target = world();
   target.setNow(Date.parse(raw.savedAt));
   const save = createSaveGame(target.w);
-  assert.equal(SAVE_VERSION, 14);
+  assert.equal(SAVE_VERSION, 15);
   assert.deepEqual(save.load(raw), upgradedSave(original, target.w.now()));
   assert.deepEqual(target.farm.exportState(), upgradedFarm(raw.farm, target.w.now()));
   const second = world(); second.setNow(Date.parse(raw.savedAt));
@@ -168,13 +168,13 @@ test('T-026: save trước task có đủ 186 cây/hoa và 4 cây quả tải/ro
   const original = copy(raw), target = world();
   target.setNow(Date.parse(raw.savedAt));
   const save = createSaveGame(target.w);
-  assert.equal(SAVE_VERSION, 14);
+  assert.equal(SAVE_VERSION, 15);
   assert.deepEqual(save.load(raw), upgradedSave(original, target.w.now()));
   assert.deepEqual(raw, original);
   assert.equal(Object.keys(target.farm.exportState().tiles).length, 190);
   assert.deepEqual(target.farm.exportState(), upgradedFarm(original.farm, target.w.now()));
   const next = save.serialize(), second = world();
-  assert.equal(next.version, 14); assert.equal(next.farm.version, 8);
+  assert.equal(next.version, 15); assert.equal(next.farm.version, 8);
   createSaveGame(second.w).load(copy(next));
   assert.deepEqual(second.farm.exportState(), upgradedFarm(original.farm, target.w.now()));
   let checked = 0;
@@ -210,7 +210,7 @@ test('fixture v11 trước T-022 tải qua SaveGame không đổi schema/cây/v�
   const raw = copy(beforeT022), original = copy(raw), target = world();
   target.setNow(Date.parse(raw.savedAt));
   const save = createSaveGame(target.w), loaded = save.load(raw);
-  assert.equal(SAVE_VERSION, 14);
+  assert.equal(SAVE_VERSION, 15);
   assert.deepEqual(loaded, upgradedSave(original, target.w.now()));
   assert.deepEqual(raw, original);
   assert.deepEqual(target.farm.exportState(), upgradedFarm(original.farm, target.w.now()));
@@ -311,7 +311,7 @@ test('T-024: save có ví giữ nguyên xu khi tải và lưu lại, kể cả 0
       save.load(raw);
       assert.deepEqual(target.farm.wallet.exportState(), before.farm.wallet);
       const serialized = copy(save.serialize());
-      assert.equal(serialized.version, 14);
+      assert.equal(serialized.version, 15);
       assert.equal(serialized.farm.version, 8);
       assert.deepEqual(serialized.farm.wallet, before.farm.wallet);
       const second = world();
@@ -325,7 +325,7 @@ test('T-024: save có ví giữ nguyên xu khi tải và lưu lại, kể cả 0
 test('migration v2 → bản hiện tại giữ bản đồ, vật, mở vùng, đất cuốc và mức chuyển đổi cũ 200 xu', () => {
   const raw = v2(), before = copy(raw);
   const data = migrateSave(raw, epoch);
-  assert.equal(SAVE_VERSION, 14);
+  assert.equal(SAVE_VERSION, 15);
   assert.equal(data.version, SAVE_VERSION);
   assert.equal(data.farm.version, 8);
   assert.equal(data.farm.epoch, epoch);
@@ -454,7 +454,7 @@ test('v3/FarmState v1 → bản hiện tại/v8 giữ nguyên toàn bộ tiến 
   assert.equal(data.farm.version, 8);
   assert.equal(data.farmName, 'Vườn cũ');
   const expected = FarmState.importState(legacy.farm, { now: target.w.now() }).exportState();
-  expected.inventory.capacities.mang = 250;
+  expected.inventory.capacities.mang = 250; expected.guide = { step: target.farm.level >= 3 ? 8 : 0, progress: [] };
   assert.deepEqual(target.farm.exportState(), expected);
   assert.equal(target.farm.growthAt(11, epoch + caiMs), 1);
   assert.deepEqual(legacy, before);
@@ -723,10 +723,10 @@ test('T-034 v13 → v14: kho Đậu/Rau hỗn hợp giữ nguyên, Hạt/Măng k
   source.farm.inventory.setCapacity('rau', 250); source.farm.inventory.add('rau', 230);
   source.w.tiles.syncFarm(source.farm, epoch);
   const raw = copy(createSaveGame(source.w).serialize()); raw.version = 13;
-  const before = copy(raw), expected = copy(raw); expected.version = 14;
+  const before = copy(raw), expected = copy(raw); expected.version = 15; expected.farm.guide = { step: source.farm.level >= 3 ? 8 : 0, progress: [] };
   expected.farm.inventory.capacities.hat = 320; expected.farm.inventory.capacities.mang = 250;
   const target = world(), loaded = createSaveGame(target.w).load(raw);
-  assert.equal(SAVE_VERSION, 14); assert.deepEqual(loaded, expected); assert.deepEqual(raw, before);
+  assert.equal(SAVE_VERSION, 15); assert.deepEqual(loaded, expected); assert.deepEqual(raw, before);
   assert.equal(target.farm.inventory.get('dau'), 301); assert.equal(target.farm.inventory.get('rau'), 230);
   assert.equal(target.farm.inventory.get('hat'), 0); assert.equal(target.farm.inventory.get('mang'), 0);
   assert.deepEqual(migrateSave(copy(loaded), epoch), loaded);

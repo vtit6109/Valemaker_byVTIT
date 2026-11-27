@@ -152,7 +152,7 @@ test('snapshot tách biệt và validator chặn ID/giờ/chuỗi/hàng chờ h�
 test('fixture save v10/Farm6 → v12/Farm8 giữ toàn bộ dữ liệu cũ, thêm hàng chờ rỗng; migration không sửa input', () => {
   const old = read('fixtures/save_v10_before_T017.json'), before = copy(old);
   const migrated = migrateSave(old, epoch + 86400000), expected = copy(old);
-  expected.version = 14; expected.farm.version = 8; expected.farm.processing = []; expected.farm.wildTrees = null; expected.farm.treeStorage = [];
+  expected.version = 15; expected.farm.guide = { step: 8, progress: [] }; expected.farm.version = 8; expected.farm.processing = []; expected.farm.wildTrees = null; expected.farm.treeStorage = [];
   expected.farm.market.che_bien = new FarmState(old.farm.epoch).exportState().market.che_bien;
   expected.farm.quests = FarmState.importState(old.farm, { now: epoch + 86400000 }).exportState().quests;
   assert.deepEqual(migrated, expected); assert.deepEqual(old, before);

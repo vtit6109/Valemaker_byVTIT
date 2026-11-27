@@ -317,7 +317,7 @@ test('T-028 SaveGame v11/Farm7 → v12/v8 trên map thật: sinh một lần sau
   raw.tiles=[layout[0].id,1];const o=layout[1].id;
   raw.objects=[{item:'test_house',c:o%td.NX,r:Math.floor(o/td.NX),rot:0}];raw.ponds=[{id:layout[2].id}];
   const before=copy(raw),target=saveWorld(),loaded=createSaveGame(target.w).load(raw);
-  assert.equal(loaded.version,14);assert.equal(loaded.farm.version,8);assert.equal(target.generations,1);assert.deepEqual(raw,before);
+  assert.equal(loaded.version,15);assert.equal(loaded.farm.version,8);assert.equal(target.generations,1);assert.deepEqual(raw,before);
   assert.ok(target.farm.wildTreeList().length>=60);assert.ok(target.farm.wildTreeList().every(t=>!layout.slice(0,3).some(p=>p.id===t.id)));
   for(const field of ['epoch','wallet','inventory','xp','itemLevels','market','quests','buildings','processing'])assert.deepEqual(loaded.farm[field],raw.farm[field]);
   assert.deepEqual(loaded.farm.tiles[layout[0].id],raw.farm.tiles[layout[0].id]);
@@ -334,8 +334,8 @@ test('T-028 SaveGame v11/Farm7 → v12/v8 trên map thật: sinh một lần sau
 
 test('T-028 migration thuần giữ marker chờ map, không sửa input, lặp ổn định; layout rỗng cũng không sinh lại', () => {
   const raw=JSON.parse(readFileSync(new URL('fixtures/save_v11_before_T026.json',import.meta.url))),before=copy(raw);
-  const d=migrateSave(raw,epoch);assert.equal(SAVE_VERSION,14);assert.equal(d.farm.version,8);
-  assert.deepEqual(d.farm,{...raw.farm,version:8,wildTrees:null,treeStorage:[],quests:FarmState.importState(raw.farm).exportState().quests});assert.deepEqual(raw,before);
+  const d=migrateSave(raw,epoch);assert.equal(SAVE_VERSION,15);assert.equal(d.farm.version,8);
+  assert.deepEqual(d.farm,{...raw.farm,version:8,wildTrees:null,treeStorage:[],guide:{step:8,progress:[]},quests:FarmState.importState(raw.farm).exportState().quests});assert.deepEqual(raw,before);
   assert.deepEqual(migrateSave(copy(d),epoch+99999999),d);
   const f=new FarmState(epoch);f.initializeWildTrees([],epoch);f.initializeWildTrees(layout,epoch);
   assert.deepEqual(f.wildTreeList(),[]);assert.equal(FarmState.importState(f.exportState()).needsWildTrees,false);
@@ -353,7 +353,7 @@ test('T-028b save v12 bố cục cũ chưa hái/đào: thay một lần, bỏ qu
   assert.equal(FarmState.importState(raw.farm).needsWildTrees,true);
   const loaded=createSaveGame(target.w).load(raw);
   assert.deepEqual(raw,before);assert.equal(target.generations,1);
-  assert.equal(loaded.version,14);assert.equal(loaded.farm.version,8);
+  assert.equal(loaded.version,15);assert.equal(loaded.farm.version,8);
   assert.equal(loaded.farm.wildTreeLayoutVersion,WILD_TREE_LAYOUT_VERSION);
   assert.deepEqual(target.farm.wildTreeList(),layout);
   const oldIds=new Set(legacy.map(t=>String(t.id)));

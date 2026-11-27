@@ -98,7 +98,11 @@ test('T-026/T-048 nhãn vai nằm trong dải chi tiết, giá khớp cân bằn
   }
   card('Lúa nếp thơm').onpointerenter();
   assert.match($('seedDetail').textContent, /8 phút · Cần cuốc đất/);
+  assert.match($('seedDetail').textContent, /Nhiều XP/);
   card('Lúa nếp thơm').onpointerleave();
+  card(getPlant('ca_rot').name).onpointerenter();
+  assert.match($('seedDetail').textContent, /Nhiều xu/);
+  card(getPlant('ca_rot').name).onpointerleave();
   search('cai'); search(''); picker.update(farm, 2, new Set(['cai_ngot']));
   assert.deepEqual($('seedGrid').children, nodes);
   card('Cải ngọt').focus(); assert.match($('seedDetail').textContent, /Tiết kiệm/);

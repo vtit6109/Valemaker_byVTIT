@@ -148,3 +148,23 @@ test('T-031 Chợ: Đồng cỏ ghi Sắp có và khóa giao dịch/nâng cấp,
     assert.equal(vegetables.children.find(node => node.className === 'marketOffer').children[1].disabled, false);
   } finally { globalThis.document = previous; }
 });
+
+test('sổ tay: nhắc mở Nhiệm vụ, thanh tiến độ và biểu tượng thưởng cập nhật', () => {
+  const previous = globalThis.document, env = dom(); globalThis.document = env.doc;
+  try {
+    const farm = new FarmState(1_800_000_000_000), $ = env.doc.getElementById;
+    $('questPanel').hidden = true;
+    const panels = { open: id => { $(id).hidden = false; }, close() {} };
+    const panel = createQuestPanel({ assets: { definition: () => null }, getFarm: () => farm, panels, onChange() {}, toast() {} });
+    panel.update(farm);
+    assert.equal($('guideProgressBar').max, 4);
+    assert.equal($('guideProgressBar').value, 0);
+    assert.match($('guideReward').children[1].src, /cur_coins\.png$/);
+    $('guideHintText').onclick();
+    assert.equal($('questPanel').hidden, false);
+    for (let id = 0; id < 4; id++) farm.recordGuide({ type: 'plant', item: 'cai_ngot', id });
+    panel.update(farm);
+    assert.equal($('guideProgressBar').value, 4);
+    assert.match($('guideHintPc').textContent, /Nhấn J \(hoặc chạm vào đây\)/);
+  } finally { if (previous === undefined) delete globalThis.document; else globalThis.document = previous; }
+});

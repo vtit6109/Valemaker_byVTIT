@@ -318,13 +318,15 @@ export function plantBalance(id: string, kind: PlantGroup, requiredLevel: number
   const netRate = (anchor.coins - (kind === 'flower' ? 0 : anchor.seedCost)) / anchor.seconds;
   // Short cycles earn 8% extra coins/s for repeated player effort.
   const netCoins = Math.round(seconds * netRate * rateScale * (seconds <= 3600 ? 1.08 : 1) * (trait?.netCoins ?? 1));
+  const shortCrop = kind === 'crop' && seconds <= 600;
+  const longCrop = kind === 'crop' && seconds >= 1800;
   return {
     seedCost,
     reward: {
-      coins: netCoins + (kind === 'flower' ? 0 : seedCost),
-      xp: Math.round(seconds * anchor.xp / anchor.seconds * rateScale * (trait?.xp ?? 1)),
+      coins: Math.round(netCoins * (shortCrop ? 0.85 : longCrop ? 1.30 : 1)) + (kind === 'flower' ? 0 : seedCost),
+      xp: Math.round(seconds * anchor.xp / anchor.seconds * rateScale * (trait?.xp ?? 1) * (kind === 'flower' ? 1.5 : shortCrop ? 1.2 : longCrop ? 0.85 : 1)),
       resource: { type: resourceFor(id, kind),
-        qty: Math.ceil(anchor.qty * Math.sqrt(seconds / anchor.seconds) * rateScale ** 0.25) },
+        qty: Math.ceil(Math.ceil(anchor.qty * Math.sqrt(seconds / anchor.seconds) * rateScale ** 0.25) * (longCrop ? 1.25 : 1)) },
     },
   };
 }

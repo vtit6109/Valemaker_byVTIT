@@ -71,6 +71,11 @@ export function createSeedPicker(assets, onSelect, panels) {
       : def.kind === 'tree' ? `Vụ từ mùa kế tiếp · ${def.reward.coins} xu · ${def.reward.xp} XP/vụ` : `${durationLabel(def.growthSeconds ?? def.cycleSeconds)} · ${def.kind === 'flower' ? 'Tưới tăng xu' : 'Cần cuốc đất'}`;
     const trait = plantTrait(def.id);
     if (trait) timing += ` · ${trait.label}`;
+    if (plantGroup(def.id) === 'crop') {
+      const seconds = def.growthSeconds;
+      const role = seconds <= 600 ? 'Nhiều XP' : seconds >= 1800 ? 'Nhiều xu' : '';
+      if (role && role !== trait?.label) timing += ` · ${role}`;
+    }
     const seasons = def.seasons ? `Mùa: ${def.seasons.map(s => SEASONS[s]).join(', ')}` : 'Nuôi quanh năm';
     const status = document.createElement('span');
     price.className = 'cardPrice'; status.className = 'cardBadges';

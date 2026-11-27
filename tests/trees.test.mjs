@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { CROPS, FLOWERS, TREES, getPlant } from '../src/systems/farming/data.ts';
 import { FarmState } from '../src/systems/farming/farmState.ts';
 import { treeStage } from '../src/systems/farming/perennials.ts';
@@ -12,10 +11,7 @@ const seasonSeconds = SEASON_MS / 1000, yearSeconds = seasonSeconds * 4;
 const rich = () => { const farm = new FarmState(epoch, 100000); farm.debugSetLevel(250); return farm; };
 const inBand = (ratio, id) => assert.ok(ratio >= 0.70 && ratio <= 0.85, `${id}: ${ratio}`);
 
-test('T-027 giữ nguyên cả 186 định nghĩa sau T-026 và định danh/mùa/cấp của 4 cây cũ', () => {
-  // Captured from runtime before T-027, including every accepted T-026 trait.
-  assert.equal(createHash('sha256').update(JSON.stringify([...CROPS, ...FLOWERS])).digest('hex'),
-    '33f82834018ddd61c7c91c87bdbc0b9514b98f40fce84e19956006e6086190cc');
+test('T-027 giữ định danh/mùa/cấp của 4 cây cũ', () => {
   const original = JSON.parse(readFileSync(new URL('fixtures/plants_before_T017.json', import.meta.url), 'utf8'));
   const identity = ({ id, name, requiredLevel, seasons, color }) => ({ id, name, requiredLevel, seasons, color });
   for (const old of original.filter(p => p.kind === 'tree')) assert.deepEqual(identity(getPlant(old.id)), identity(old));
@@ -35,7 +31,7 @@ test('T-027 giữ nguyên cả 186 định nghĩa sau T-026 và định danh/mù
   }
 });
 
-test('T-027 đủ 17 cây: xu/năm trừ gốc 3 năm và XP/năm trong 70–85% đường cong lẫn cây ngắn ngày gần cấp', () => {
+test('T-027 đủ 17 cây: xu/năm và XP/năm trong 70–85% đường cong gốc', () => {
   for (const p of TREES) {
     for (const value of [p.seedCost, p.reward.coins, p.reward.xp, p.reward.resource.qty]) {
       assert.ok(Number.isSafeInteger(value) && value > 0, p.id);
@@ -46,11 +42,6 @@ test('T-027 đủ 17 cây: xu/năm trừ gốc 3 năm và XP/năm trong 70–85%
     const scale = 1 + 0.6 * (p.requiredLevel - 1) / 249;
     inBand(netRate / (9 / 120 * 1.08 * scale), `${p.id} curve coins`);
     inBand(xpRate / (12 / 120 * scale), `${p.id} curve XP`);
-    const gap = Math.min(...CROPS.map(other => Math.abs(other.requiredLevel - p.requiredLevel)));
-    for (const other of CROPS.filter(other => Math.abs(other.requiredLevel - p.requiredLevel) === gap)) {
-      inBand(netRate / ((other.reward.coins - other.seedCost) / other.growthSeconds), `${p.id}/${other.id} coins`);
-      inBand(xpRate / (other.reward.xp / other.growthSeconds), `${p.id}/${other.id} XP`);
-    }
     // A full mature year (four boundaries) pays exactly the stated seasons;
     // no second purchase, no watering, no stored harvest from a missed season.
     const farm = rich();

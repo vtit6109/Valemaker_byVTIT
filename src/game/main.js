@@ -1056,6 +1056,7 @@ async function main() {
       try {
         const result = tractor.workArea(farm.level, hover.c, hover.r, now, (c, r) => {
           const cell = workTractorCell({ td, tiles, farm, occupancy, plantAssets, near }, c, r, tool, seed, now);
+          if (cell.ok) farm.recordGuide({ type: 'tractor', id: r * td.NX + c });
           if (cell.ok && cell.reward) {
             total.coins += cell.reward.coins ?? cell.reward.money?.coins ?? 0;
             total.diamonds += cell.reward.money?.diamonds ?? 0;

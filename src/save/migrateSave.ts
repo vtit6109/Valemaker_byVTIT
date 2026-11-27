@@ -24,7 +24,7 @@ export function migrateSave(raw: unknown, now: number, assetIds?: readonly strin
       soil: data.soil ?? 0, unlock: data.unlock ?? 0, hour: data.hour ?? 9, weather: data.weather ?? 'sunny',
     };
   }
-  if (![2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, SAVE_VERSION].includes(data.version)) throw new Error('Phiên bản bản lưu không được hỗ trợ');
+  if (![2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, SAVE_VERSION].includes(data.version)) throw new Error('Phiên bản bản lưu không được hỗ trợ');
   data.unlock = data.unlock ?? 0;
   if (!Number.isSafeInteger(data.unlock) || data.unlock < 0) throw new Error('Mức mở vùng không hợp lệ');
   if (data.version === 2 && data.tiles == null) data.tiles = [];
@@ -56,6 +56,7 @@ export function migrateSave(raw: unknown, now: number, assetIds?: readonly strin
   if (data.version === 12 && data.farm?.version !== 8) throw new Error('Bản lưu v12 cần dữ liệu nông trại v8');
   if (data.version === 13 && data.farm?.version !== 8) throw new Error('Bản lưu v13 cần dữ liệu nông trại v8');
   if (data.version === 14 && data.farm?.version !== 8) throw new Error('Bản lưu v14 cần dữ liệu nông trại v8');
+  if (data.version === 15 && data.farm?.version !== 8) throw new Error('Bản lưu v15 cần dữ liệu nông trại v8');
   const questOptions = { now, assetIds };
   let farm = FarmState.importState(data.farm, questOptions);
   if (data.version < 14) {
@@ -67,6 +68,11 @@ export function migrateSave(raw: unknown, now: number, assetIds?: readonly strin
         farm.inventory.setCapacity(resource, farm.inventory.capacity(source));
       }
     }
+  }
+  if (data.version < 15) {
+    const snapshot = farm.exportState();
+    snapshot.guide = { step: farm.level >= 3 ? 8 : 0, progress: [] };
+    farm = FarmState.importState(snapshot, questOptions);
   }
   data.objects = data.objects ?? [];
   if (!Array.isArray(data.objects)) throw new Error('Danh sách công trình không hợp lệ');

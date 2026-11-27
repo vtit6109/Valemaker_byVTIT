@@ -2,6 +2,7 @@ import { gameNow } from "../core/gameTime.js";
 import { currencyIcon, resourceIcon, iconText } from './assetIcons.js';
 import { RESOURCES } from './farmHud.js';
 import { QUEST_ITEMS, QUEST_TIERS } from '../systems/quests/data.ts';
+import { questReward } from '../systems/quests/quests.ts';
 import { setDomValue } from './dom.js';
 import { audio } from '../audio/AudioManager.js';
 import { SFX } from '../audio/sfxKeys.ts';
@@ -13,6 +14,15 @@ export function createQuestPanel({ assets, getFarm, onChange, toast, panels }) {
     const element = document.createElement(tag); parent.appendChild(element); return element;
   };
   const text = (el, value) => { if (el.textContent !== value) el.textContent = value; };
+  const guideCard = $('guideCard'), guideHint = $('guideHint');
+  let lastStep = null, dismissedStep = null;
+  $('guideHintClose').onclick = () => { dismissedStep = lastStep; setDomValue(guideHint, 'hidden', true); };
+  $('guideClaim').onclick = () => {
+    const result = getFarm().claimGuide();
+    toast(result.ok ? 'Đã nhận thưởng sổ tay.' : result.reason, result.ok ? 'success' : 'error');
+    onChange(gameNow());
+  };
+  $('guideHintText').onclick = () => toggle(true);
   const rows = Array.from({ length: 3 }, () => {
     const section = add($('questList'), 'section');
     const heading = add(section, 'b');
@@ -35,6 +45,23 @@ export function createQuestPanel({ assets, getFarm, onChange, toast, panels }) {
     return row;
   });
   function update(farm) {
+    const guide = farm.guideCurrent();
+    lastStep = guide?.step ?? null;
+    setDomValue(guideCard, 'hidden', !guide);
+    setDomValue(guideHint, 'hidden', !guide || dismissedStep === guide.step);
+    if (guide) {
+      text($('guideHintPc'), `Sổ tay ${guide.step}/8 · ${guide.complete ? 'Nhấn J (hoặc chạm vào đây) để nhận thưởng' : guide.hint}`);
+      text($('guideHintTouch'), `Sổ tay ${guide.step}/8 · ${guide.complete ? 'Nhấn J (hoặc chạm vào đây) để nhận thưởng' : guide.touchHint}`);
+      text($('guideText'), `Bước ${guide.step}/8 · ${guide.hint}`);
+      text($('guideTouchText'), `Bước ${guide.step}/8 · ${guide.touchHint}`);
+      text($('guideProgress'), `Tiến độ ${guide.progress}/${guide.target}`);
+      setDomValue($('guideProgressBar'), 'max', guide.target);
+      setDomValue($('guideProgressBar'), 'value', guide.progress);
+      const names = { coins: 'xu', medals: 'huy chương', diamonds: 'kim cương' };
+      const [key, value] = Object.entries(guide.reward)[0];
+      iconText($('guideReward'), key === 'xp' ? [`Thưởng ${value} XP`] : [`Thưởng ${value} `, currencyIcon(key, names[key])]);
+      setDomValue($('guideClaim'), 'disabled', !guide.complete);
+    }
     const quests = farm.questList();
     text(button, `📜 Nhiệm vụ${quests.some(q => q.goals.every(g => g.done === g.target)) ? ' ●' : ''}`);
     if (panel.hidden) return;
@@ -57,7 +84,7 @@ export function createQuestPanel({ assets, getFarm, onChange, toast, panels }) {
           iconText(el, [icon, ` Thu ${item.name}: ${goal.done}/${goal.target} lần`]);
         }
       });
-      iconText(row.reward, [`Thưởng ${tier.medals} `, currencyIcon('medals', 'huy chương'), ` + ${tier.xp} XP`]);
+      iconText(row.reward, [`Thưởng ${tier.medals} `, currencyIcon('medals', 'huy chương'), ` + ${questReward(quest).xp} XP`]);
       setDomValue(row.claim, 'disabled', !completed);
     });
   }

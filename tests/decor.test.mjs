@@ -230,7 +230,7 @@ test('save v12 giữ dữ liệu cũ: 15 món giữ vị trí/hướng sau di ch
   DECOR.forEach((def, i) => assert.equal(w.occupancy.place(def.id, 2 + i % 5 * 4, 2 + Math.floor(i / 5) * 4, i % 4).ok, true));
   assert.equal(w.occupancy.move(w.occupancy.at(2, 6).id, 24, 24, 3).ok, true);
   const raw = JSON.parse(JSON.stringify(w.save.serialize())), before = structuredClone(raw), farm = w.farm.exportState();
-  assert.equal(SAVE_VERSION, 14); assert.deepEqual(migrateSave(raw, epoch), raw); assert.deepEqual(raw, before);
+  assert.equal(SAVE_VERSION, 15); assert.deepEqual(migrateSave(raw, epoch), raw); assert.deepEqual(raw, before);
   for (let i = 0; i < 3; i++) { w.save.load(raw); assert.deepEqual(w.occupancy.exportState(), raw.objects); assert.deepEqual(w.farm.exportState(), farm); }
   for (const mutate of [
     s => { s.objects[0].rot = 4; }, s => { s.objects[0].rot = NaN; }, s => { s.objects[0].c = 30; },

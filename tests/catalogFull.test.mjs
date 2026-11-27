@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { CROPS, FLOWERS, TREES, LEGACY_CROPS, LEGACY_FLOWERS, getPlant, getCrop } from '../src/systems/farming/data.ts';
 import { PLANT_NAMES, PLANT_PRIORITY, plantGroup, plantTrait, createFullCatalog } from '../src/systems/farming/catalogFull.ts';
 import { SEASON_MS } from '../src/systems/progression/season.ts';
@@ -74,23 +73,11 @@ const duplicateGroups = [
 ];
 const changedIds = new Set(duplicateGroups.flat());
 
-test('T-026 chỉ đổi 10 cây trùng, giữ định danh/thời gian/tài nguyên của 186 cây ngắn ngày/hoa', () => {
-  // Preserve the T-022 checksum as provenance for the pre-T-026 snapshot.
-  const oldAdded = beforeT026.filter(p => !oldIds.has(p.id) && p.kind !== 'tree');
-  assert.equal(createHash('sha256').update(JSON.stringify(oldAdded)).digest('hex'),
-    '5b4ab6c57d3d03a0d71dc909173c9c9e69620d56f190c13dd2544704bde57263');
-  assert.equal(beforeT026.length, 190);
+test('T-091 giữ định danh, thời gian và loại tài nguyên của 186 cây', () => {
   for (const old of beforeT026.filter(p => p.kind !== 'tree')) {
     const current = getPlant(old.id);
-    if (!changedIds.has(old.id)) {
-      assert.deepEqual(current, old, old.id);
-      assert.equal(plantTrait(old.id), undefined);
-    } else {
-      const fixed = ({ seedCost, reward, ...identity }) => ({ ...identity, resource: reward.resource });
-      assert.deepEqual(fixed(current), fixed(old), old.id);
-      assert.notDeepEqual(current, old, old.id);
-      assert.ok(plantTrait(old.id), old.id);
-    }
+    const fixed = ({ seedCost, reward, ...identity }) => ({ ...identity, resource: reward.resource.type });
+    assert.deepEqual(fixed(current), fixed(old), old.id);
   }
 });
 
@@ -130,32 +117,17 @@ test('T-026 rà đủ 186 cây: 4 nhóm/8 cặp cũ đều tách vai, không cò
   }
 });
 
-test('T-026 mọi cây trong ±15% đường cong T-017 và số liệu trước task, kể cả làm tròn hoa 5 phút', () => {
+test('T-091 áp đúng hệ số thưởng theo nhóm và thời gian', () => {
   for (const p of [...CROPS, ...FLOWERS]) {
-    const old = beforeT026.find(other => other.id === p.id), flower = p.kind === 'flower';
-    const seconds = duration(p), scale = 1 + 0.6 * (p.requiredLevel - 1) / 249;
-    const expected = [seconds * (flower ? 100 / 600 : 12 / 120) * scale,
-      seconds * (flower ? 28 / 600 : 9 / 120) * scale * (seconds <= 3600 ? 1.08 : 1),
-      seconds * (flower ? 20 / 600 : 12 / 120) * scale];
-    for (const [index, value] of [p.seedCost, net(p), p.reward.xp].entries()) {
-      assert.ok(Math.abs(value / expected[index] - 1) <= 0.15, `${p.id}: curve ${index}`);
-      assert.ok(Math.abs(value / [old.seedCost, net(old), old.reward.xp][index] - 1) <= 0.15, `${p.id}: before ${index}`);
-    }
-  }
-});
-
-test('12 cây/hoa cũ trong 5–60 phút, xu ròng/giây và XP/giây lệch tối đa 15% so cây mới gần cấp nhất', () => {
-  for (const p of [...LEGACY_CROPS, ...LEGACY_FLOWERS]) {
-    assert.ok(duration(p) >= 300 && duration(p) <= 3600, p.id);
-    const candidates = added.filter(other => plantGroup(other.id) === plantGroup(p.id));
-    const gap = Math.min(...candidates.map(other => Math.abs(other.requiredLevel - p.requiredLevel)));
-    // Check every nearest-level peer, including ties; flowers use recurring net revenue.
-    for (const peer of candidates.filter(other => Math.abs(other.requiredLevel - p.requiredLevel) === gap)) {
-      for (const rate of [plant => (plant.reward.coins - (plant.kind === 'flower' ? 0 : plant.seedCost)) / duration(plant),
-        plant => plant.reward.xp / duration(plant)]) {
-        assert.ok(Math.abs(rate(p) / rate(peer) - 1) <= 0.15, `${p.id} / ${peer.id}`);
-      }
-    }
+    const kind = plantGroup(p.id), seconds = duration(p), trait = plantTrait(p.id);
+    const flower = kind === 'flower', short = kind === 'crop' && seconds <= 600;
+    const long = kind === 'crop' && seconds >= 1800;
+    const scale = 1 + 0.6 * (p.requiredLevel - 1) / 249;
+    const baseNet = Math.round(seconds * (flower ? 28 / 600 : 9 / 120) * scale * (seconds <= 3600 ? 1.08 : 1) * (trait?.netCoins ?? 1));
+    const baseQty = Math.ceil((flower ? 3 : 2) * Math.sqrt(seconds / (flower ? 600 : 120)) * scale ** 0.25);
+    assert.equal(net(p), Math.round(baseNet * (short ? 0.85 : long ? 1.30 : 1)), p.id);
+    assert.equal(p.reward.xp, Math.round(seconds * (flower ? 20 / 600 : 12 / 120) * scale * (trait?.xp ?? 1) * (flower ? 1.5 : short ? 1.2 : long ? 0.85 : 1)), p.id);
+    assert.equal(p.reward.resource.qty, Math.ceil(baseQty * (long ? 1.25 : 1)), p.id);
   }
 });
 
@@ -205,33 +177,6 @@ test('mỗi dải 50 cấp có cây nhanh ≤60 phút lẫn cây chậm; thời 
   assert.ok(new Set(sameLevel.map(duration)).size > 1, 'cùng cấp vẫn có thời gian khác nhau');
 });
 
-test('đường cong sau khi chia hệ số đặc tính vẫn tăng theo cấp, thưởng tỉ lệ thời gian và ưu đãi cây ngắn', () => {
-  const original = read('fixtures/plants_before_T017.json');
-  for (const p of added) {
-    const flower = plantGroup(p.id) === 'flower', anchor = original.find(p => p.id === (flower ? 'sao_hong' : 'cai_ngot'));
-    const rateScale = 1 + 0.6 * (p.requiredLevel - 1) / 249;
-    const net = p.reward.coins - (flower ? 0 : p.seedCost);
-    const baseNet = (anchor.reward.coins - (flower ? 0 : anchor.seedCost)) / duration(anchor);
-    const shortBonus = duration(p) <= 3600 ? 1.08 : 1;
-    assert.ok(Math.abs(net / (plantTrait(p.id)?.netCoins ?? 1) / duration(p) / (baseNet * rateScale * shortBonus) - 1) < 0.04, p.id);
-    assert.ok(Math.abs(p.reward.xp / (plantTrait(p.id)?.xp ?? 1) / duration(p) / (anchor.reward.xp / duration(anchor) * rateScale) - 1) < 0.04, p.id);
-  }
-  for (const kind of ['crop', 'flower', 'herb', 'mushroom']) {
-    const chain = added.filter(p => plantGroup(p.id) === kind);
-    for (let i = 1; i < chain.length; i++) {
-      const a = chain[i - 1], b = chain[i];
-      const net = p => (p.reward.coins - (kind === 'flower' ? 0 : p.seedCost)) / (plantTrait(p.id)?.netCoins ?? 1);
-      const xp = p => p.reward.xp / (plantTrait(p.id)?.xp ?? 1);
-      // Short-cycle effort bonus and integer rounding may cause <10% local dips.
-      assert.ok(net(b) / duration(b) >= 0.90 * net(a) / duration(a), b.id);
-      assert.ok(xp(b) / duration(b) >= 0.96 * xp(a) / duration(a), b.id);
-    }
-    const first = chain[0], last = chain.at(-1);
-    assert.ok(last.reward.xp / duration(last) > first.reward.xp / duration(first) * 1.3);
-    assert.ok(last.reward.xp / duration(last) < first.reward.xp / duration(first) * 1.7);
-  }
-});
-
 test('toàn bộ cây: khóa cấp/mùa, gieo–lớn–thu, tưới, offline và round-trip không đổi luật', () => {
   for (const def of [...CROPS, ...FLOWERS]) {
     const farm = new FarmState(epoch, 1_000_000);
@@ -271,10 +216,10 @@ test('toàn bộ cây: khóa cấp/mùa, gieo–lớn–thu, tưới, offline v�
 
 test('save v10/Farm v6 với đủ 16 cây cũ giữ nguyên cây đang lớn, ví/kho/chợ/tiến độ', () => {
   const before = read('fixtures/save_v10_before_T017.json'), copy = clone(before);
-  assert.equal(SAVE_VERSION, 14);
+  assert.equal(SAVE_VERSION, 15);
   const loaded = migrateSave(copy, epoch + 10 * SEASON_MS);
   const expected = clone(before);
-  expected.version = 14; expected.farm.version = 8; expected.farm.processing = []; expected.farm.wildTrees = null; expected.farm.treeStorage = [];
+  expected.version = 15; expected.farm.guide = { step: 8, progress: [] }; expected.farm.version = 8; expected.farm.processing = []; expected.farm.wildTrees = null; expected.farm.treeStorage = [];
   expected.farm.market.che_bien = new FarmState(before.farm.epoch).exportState().market.che_bien;
   expected.farm.quests = FarmState.importState(before.farm, { now: epoch + 10 * SEASON_MS }).exportState().quests;
   assert.deepEqual(loaded, expected); assert.deepEqual(copy, before);

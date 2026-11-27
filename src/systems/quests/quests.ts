@@ -10,6 +10,13 @@ export interface QuestContext { epoch: number; now: number; assetIds: readonly s
 const copyQuest = (q: Quest): Quest => ({ ...q, goals: q.goals.map(g => ({ ...g })) });
 const complete = (q: Quest) => q.goals.every(g => g.done === g.target);
 
+export function questReward(q: Quest): { medals: number; xp: number } {
+  const tier = QUEST_TIERS[q.tier];
+  const harvestXp = q.goals.reduce((sum, goal) =>
+    sum + goal.target * QUEST_ITEMS.find(item => item.id === goal.itemId)!.reward.xp, 0);
+  return { medals: tier.medals, xp: Math.round(harvestXp * tier.xpFactor) };
+}
+
 /** Conservative capacity from a fresh purchase, without watering or stored/wild trees.
  * Crops can grow beyond their sowing season; flowers grow in every season.
  * Multiple plots allow parallel crop/animal harvests. One tree must suffice.
@@ -72,7 +79,7 @@ export class Quests {
       questCapacity(item, now, expiresAt, this.context.epoch) > 0 &&
       (level > 2 || ('growthSeconds' in item && item.seasons.includes(seasonAt(now, this.context.epoch).season))));
     if (!pool.length || !Number.isSafeInteger(expiresAt)) return null;
-    const tier = this.random(QUEST_TIERS.length), count = 1 + this.random(Math.min(3, pool.length));
+    const tier = this.random(level <= 2 ? 3 : QUEST_TIERS.length), count = 1 + this.random(Math.min(3, pool.length));
     const goals: QuestGoal[] = [];
     for (let i = 0; i < count; i++) {
       const item = pool.splice(this.random(pool.length), 1)[0];
@@ -91,7 +98,7 @@ export class Quests {
   }
   rewardFor(id: number) {
     const q = this.active.find(q => q.id === id);
-    return q && complete(q) ? QUEST_TIERS[q.tier] : null;
+    return q && complete(q) ? questReward(q) : null;
   }
   claim(id: number, level: number, now = this.context.now): boolean {
     const q = this.active.find(q => q.id === id);

@@ -243,7 +243,7 @@ test('SaveGame savedAt dùng đồng hồ được tiêm, version mới', () => 
   const save = createSaveGame({ now: () => epoch, getFarm: () => farm,
     td: { exportEdits: () => ({}) }, ponds: { exportState: () => [] }, tiles: { exportState: () => [] },
     occupancy: { exportState: () => [] }, terraform: { soil: 0 }, getUnlock: () => 0, sky: { hour: 9, day: 1 }, weather: { name: 'sunny' } });
-  const data = save.serialize(); assert.equal(data.version, SAVE_VERSION); assert.equal(SAVE_VERSION, 14);
+  const data = save.serialize(); assert.equal(data.version, SAVE_VERSION); assert.equal(SAVE_VERSION, 15);
   assert.equal(data.savedAt, new Date(epoch).toISOString()); assert.equal(Object.hasOwn(data, 'offsetMs'), false);
 });
 

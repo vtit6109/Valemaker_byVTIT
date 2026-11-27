@@ -8,6 +8,8 @@ import { Inventory } from '../economy/inventory.ts';
 import type { InventoryState } from '../economy/inventory.ts';
 import { Market } from '../economy/market.ts';
 import type { MarketSnapshot } from '../economy/market.ts';
+import { Guide } from '../quests/guide.ts';
+import type { GuideSnapshot } from '../quests/guide.ts';
 import { Quests } from '../quests/quests.ts';
 import type { QuestSnapshot } from '../quests/quests.ts';
 import { SPRINKLER_COST } from '../quests/data.ts';
@@ -57,6 +59,7 @@ export interface FarmSnapshot {
   tiles: Record<string, CropTile>;
   market: MarketSnapshot;
   quests: QuestSnapshot;
+  guide?: GuideSnapshot;
   gridWidth: number;
   buildings: BuildingState[];
   processing: ProcessingState[];
@@ -76,12 +79,13 @@ export class FarmState {
   private stateRevision = 0;
   treeStorageRevision = 0;
   /** Runtime invalidation only; never persisted. Includes public wallet/inventory mutations. */
-  get revision(): number { return this.stateRevision + this.wallet.revision + this.inventory.revision + this.quests.revision; }
+  get revision(): number { return this.stateRevision + this.wallet.revision + this.inventory.revision + this.quests.revision + this.guide.revision; }
   readonly epoch: number;
   readonly wallet: Wallet;
   readonly inventory: Inventory;
   private market: Market;
   private quests: Quests;
+  private guide = new Guide();
   private assetIds: readonly string[];
   private gridWidth = 0;
   private irrigation = new Map<number, number>();
@@ -315,6 +319,17 @@ export class FarmState {
       resource: resource ? { type: resource.type, qty: received, lost: resource.qty - received } : null } };
   }
 
+  guideCurrent() { return this.guide.current(); }
+  recordGuide(event: { type: string; id?: number; item?: string }) { this.guide.record(event); }
+  claimGuide() {
+    const current = this.guide.current();
+    if (!current?.complete) return fail('Bước này chưa hoàn thành.');
+    const reward: { coins?: number; medals?: number; diamonds?: number; xp?: number } = current.reward;
+    if (![this.totalXp + (reward.xp ?? 0), ...CURRENCIES.map(key => this.wallet.get(key) + (reward[key] ?? 0))].every(Number.isSafeInteger)) return fail('Phần thưởng vượt giới hạn lưu trữ.');
+    this.guide.claim(); this.wallet.add({ coins: reward.coins ?? 0, medals: reward.medals ?? 0, diamonds: reward.diamonds ?? 0 });
+    this.totalXp += reward.xp ?? 0; this.stateRevision++;
+    return { ok: true as const, reward };
+  }
   questList() { return this.quests.list(); }
   refreshQuests(now: number): void { this.quests.refresh(this.level, now); }
   featureReason(id: string): string | null { return animalFeatureReason(id, this.assetIds); }
@@ -396,6 +411,7 @@ export class FarmState {
     this.wallet.spend({ medals: SPRINKLER_COST });
     this.tileStates.set(id, { tilled: false, crop: null, sprinkler: { placedAt: now } });
     this.rebuildIrrigation();
+    this.recordGuide({ type: 'sprinkler', id });
     this.stateRevision++;
     return { ok: true, reward: {} };
   }
@@ -405,7 +421,9 @@ export class FarmState {
   sellAtMarket(id: string, resource: string, all: boolean, now: number) {
     const reason = this.featureReason(id);
     if (reason) return fail(reason);
-    return this.market.sell(id, resource, all, now, this.wallet, this.inventory);
+    const result = this.market.sell(id, resource, all, now, this.wallet, this.inventory);
+    if (result.ok && id === 'vuon_rau' && resource === 'rau') this.recordGuide({ type: 'sell' });
+    return result;
   }
 
   upgradeStall(id: string, now: number) {
@@ -418,7 +436,9 @@ export class FarmState {
 
   /** World adapter applies the returned threshold through tiles.setUnlock. */
   buyExpansion(unlock: number, zones: readonly number[]) {
-    return buyExpansion(unlock, zones, this.level, this.wallet);
+    const result = buyExpansion(unlock, zones, this.level, this.wallet);
+    if (result.ok && result.reward.number >= 2) this.recordGuide({ type: 'expansion' });
+    return result;
   }
 
   /** IDs only; rendering reads copies with getTile(), never mutable logic state. */
@@ -482,6 +502,7 @@ export class FarmState {
       } });
     } else plant(tile!, cropId, now);
     this.wallet.spend({ coins: definition.seedCost });
+    this.recordGuide({ type: 'plant', id, item: cropId });
     this.stateRevision++;
     return { ok: true, reward: {} };
   }
@@ -544,6 +565,7 @@ export class FarmState {
     }
     if (!tile?.crop) return fail('Ô đất chưa có cây để tưới.');
     if (!water(tile, now, this.wetSince(id, now))) return fail('Thời gian tưới sớm hơn lần chăm sóc trước.');
+    this.recordGuide({ type: 'water', id });
     this.stateRevision++;
     return { ok: true, reward: {} };
   }
@@ -605,6 +627,7 @@ export class FarmState {
     this.totalXp += base.xp;
     this.harvestCounts.set(cropId, count + 1);
     this.quests.recordHarvest(cropId, now);
+    this.recordGuide({ type: 'harvest', id, item: cropId });
     const received = this.inventory.add(base.resource.type, base.resource.qty);
     this.stateRevision++;
     return {
@@ -625,7 +648,7 @@ export class FarmState {
       itemLevels: this.itemLevels,
       tiles: Object.fromEntries(Array.from(this.tileStates, ([id, tile]) => [id, copyTile(tile)])),
       market: this.market.exportState(),
-      quests: this.quests.exportState(), gridWidth: this.gridWidth,
+      quests: this.quests.exportState(), guide: this.guide.exportState(), gridWidth: this.gridWidth,
       buildings: this.buildingList(), processing: this.processingList(),
     };
   }
@@ -639,6 +662,7 @@ export class FarmState {
     const wallet = record(data.wallet);
     farm.wallet.add({ coins: amount(wallet.coins), diamonds: amount(wallet.diamonds), medals: amount(wallet.medals) });
     farm.totalXp = amount(data.xp);
+    if (data.guide !== undefined) farm.guide = Guide.importState(data.guide);
     const context = { epoch: farm.epoch, now: Math.max(options.now ?? farm.epoch, farm.epoch), assetIds: farm.assetIds };
     if (!validTime(context.now)) throw new RangeError('Mốc nhiệm vụ không hợp lệ.');
     if (data.version >= 5) {
