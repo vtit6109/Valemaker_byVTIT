@@ -97,32 +97,36 @@
   </div>
 </div>
 <div id="gameUI" inert>
-  <div id="farmHud" aria-label="Nông trại">
-    <div class="levelCard hudCard"><span class="levelBadge" id="farmLevel">1</span><div><small class="eyebrow">NÔNG TRẠI CỦA BẠN</small><div class="hudRow"><b>Cấp nông trại</b><small id="xpLabel">0 / 100 XP</small></div><progress id="xpProgress" max="1" value="0" aria-label="Tiến độ cấp nông trại"></progress></div></div>
-    <div class="seasonCard hudCard"><div class="hudRow"><b id="seasonName">🌱 Xuân</b><small id="seasonTime">17:00 còn lại</small></div><progress id="seasonProgress" max="1" value="0" aria-label="Tiến độ mùa"></progress></div>
-    <div id="compass" class="hudCard" role="img" aria-label="La bàn"><div class="compassDial"><b class="n">B</b><b class="e">Đ</b><b class="s">N</b><b class="w">T</b></div><i class="compassNeedle"></i><small class="compassHeading">Bắc</small></div>
+  <div id="hudTL"><div id="farmHud" aria-label="Nông trại">
+    <div class="levelCard hudCard"><span class="levelBadge" id="farmLevel">1</span><div><small class="eyebrow">NÔNG TRẠI CỦA BẠN</small><div class="hudRow"><b>Cấp nông trại</b><small id="xpLabel">0 / 100 XP</small></div><progress id="xpProgress" max="1" value="0" aria-label="Tiến độ cấp nông trại"></progress></div>
+    <div class="seasonCard"><div class="hudRow"><b id="seasonName">🌱 Xuân</b><small id="seasonTime">17:00 còn lại</small></div><span id="hudWeather" title="Thời tiết"></span> <span id="hudClock">09:00</span><progress id="seasonProgress" max="1" value="0" aria-label="Tiến độ mùa"></progress></div></div>
     <small id="fpsHud" class="hudCard" hidden title="Đo trên máy bạn · trung bình và khung chậm nhất trong 5 giây gần nhất">Đang đo FPS…</small>
   </div>
-  <div id="walletHud"><div class="wallet">
+  <div id="guideHint" class="hudCard" hidden><button id="guideHintText" type="button"><span id="guideHintPc"></span><span id="guideHintTouch"></span></button><button id="guideHintClose" class="iconButton" aria-label="Ẩn nhắc sổ tay">✕</button></div>
+  <div id="tractorFuel" class="hudCard" hidden><b id="fuelLabel"></b><progress id="fuelProgress" max="50" value="50" aria-label="Xăng máy kéo"></progress></div>
+</div>
+  <div id="hudTR"><div id="walletHud"><div class="wallet">
     <span class="currency coins" title="Xu"><img class="assetIcon" src="assets/icons/cur_coins.png" alt="Xu" width="24" height="24"><b id="coins">200</b></span>
     <span class="currency diamonds" title="Kim cương"><img class="assetIcon" src="assets/icons/cur_diamonds.png" alt="Kim cương" width="24" height="24"><b id="diamonds">0</b></span>
     <span class="currency medals" title="Huy chương"><img class="assetIcon" src="assets/icons/cur_medals.png" alt="Huy chương" width="24" height="24"><b id="medals">0</b></span>
   </div><small id="saveStatus" role="status">Tự lưu mỗi 30 giây</small>
   <div id="saveConflict" class="hudCard" role="alert" hidden><p>Nông trại đã được lưu ở nơi khác</p><button id="saveLatest" type="button">Tải bản mới nhất</button><button id="saveOverwrite" type="button">Ghi đè bằng bản này</button></div></div>
-  <div id="guideHint" class="hudCard" hidden><button id="guideHintText" type="button"><span id="guideHintPc"></span><span id="guideHintTouch"></span></button><button id="guideHintClose" class="iconButton" aria-label="Ẩn nhắc sổ tay">✕</button></div>
+  <nav id="hudBR" aria-label="Nút nhanh">
+    <button id="inventoryToggle" data-tooltip="Kho tài nguyên & mở đất · K" aria-label="Kho tài nguyên & mở đất · K" aria-expanded="false" aria-controls="inventoryPanel"><span>🎒</span><span class="quickLabel"> Kho</span></button>
+    <button id="marketToggle" data-tooltip="Chợ nông sản · M" aria-label="Chợ nông sản · M" aria-expanded="false" aria-controls="marketPanel"><span>🏪</span><span class="quickLabel"> Chợ</span></button>
+    <button id="questToggle" data-tooltip="Nhiệm vụ · J" aria-label="Nhiệm vụ · J" aria-expanded="false" aria-controls="questPanel"><span>📜</span><span class="quickLabel"> Nhiệm vụ</span><span id="questReady" hidden> •</span></button>
+  </nav>
+  <div id="minimap" aria-label="La bàn"><canvas role="button" tabindex="0" aria-label="Mở bản đồ lớn"></canvas><div class="minimapZoom"><button type="button" data-zoom="far" aria-label="Thu nhỏ bản đồ">−</button><button type="button" data-zoom="near" aria-label="Phóng to bản đồ">+</button></div></div>
   <small id="tileStatus" class="hudCard" role="status" aria-live="polite"></small>
-  <div id="tractorFuel" class="hudCard" hidden><b id="fuelLabel"></b><progress id="fuelProgress" max="50" value="50" aria-label="Xăng máy kéo"></progress><small>1–4 rồi nhấp hoặc giữ E (vừa chạy vừa làm) vùng 3×3 · 1 xăng/ô · V nạp trong 3 m</small></div>
+</div>
   <nav id="panelActions" aria-label="Bảng nông trại">
-    <button id="inventoryToggle" data-tooltip="Kho tài nguyên & mở đất" aria-label="Kho tài nguyên & mở đất" aria-expanded="false" aria-controls="inventoryPanel">🎒 Kho</button>
-    <button id="marketToggle" data-tooltip="Chợ nông sản · M" aria-label="Chợ nông sản · M" aria-expanded="false" aria-controls="marketPanel">🏪 Chợ</button>
-    <button id="questToggle" data-tooltip="Nhiệm vụ · J" aria-label="Nhiệm vụ · J" aria-expanded="false" aria-controls="questPanel">📜 Nhiệm vụ</button>
     <button id="tractorToggle" data-tooltip="Gọi / lên / xuống máy kéo · T" aria-label="Gọi / lên / xuống máy kéo · T">🚜 Máy kéo</button>
     <button id="tractorRefuel" data-tooltip="Nạp xăng tại trạm trong 3 m · V" aria-label="Nạp xăng tại trạm trong 3 m · V">⛽ Nạp xăng</button>
     <button id="helpToggle" aria-controls="helpPanel" aria-expanded="false">❓ Hướng dẫn</button>
     <button id="teleportToggle" data-tooltip="Dịch chuyển gần trụ trong 2 m" aria-label="Dịch chuyển gần trụ trong 2 m">🌀 Dịch chuyển</button>
     <button id="settingsToggle" data-tooltip="Cài đặt" aria-label="Cài đặt" aria-expanded="false" aria-controls="settingsPanel">⚙ Cài đặt</button>
   </nav>
-  <div id="keyHint" class="hudCard"><span><kbd data-key-action="help">H</kbd> hướng dẫn · <kbd data-key-actions="moveForward moveLeft moveBack moveRight">WASD</kbd> đi · nhấp ô để làm</span><button id="hintClose" class="iconButton" aria-label="Ẩn gợi ý phím">✕</button></div>
+  <div id="keyHint" class="hudCard"><span id="tractorHint" hidden>1–4 rồi nhấp hoặc giữ E làm vùng 3×3 · 1 xăng/ô · V nạp trong 3 m</span><span id="normalKeyHint"><kbd data-key-action="help">H</kbd> hướng dẫn · <kbd data-key-actions="moveForward moveLeft moveBack moveRight">WASD</kbd> đi · nhấp ô để làm</span><button id="hintClose" class="iconButton" aria-label="Ẩn gợi ý phím">✕</button></div>
   <div id="toolContext"><span id="toolName">Cuốc đất</span><span class="keyboardHint wheelHint">· giữ <kbd data-key-action="toolWheel">Tab</kbd> đổi</span><button id="seedToggle" hidden aria-expanded="false" aria-controls="seedPanel">Chọn giống</button><button id="itemToggle" hidden aria-expanded="false" aria-controls="itemPanel">Chọn đồ đặt</button><span id="paintControls" hidden><select id="surfSel" title="Loại nền" aria-label="Loại nền"></select><select id="brush" title="Cỡ cọ" aria-label="Cỡ cọ"><option value="0">1×1</option><option value="1" selected>3×3</option><option value="2">5×5</option></select></span><span id="soilInfo" hidden>Đất: <b id="soil">0.0</b> m³</span></div>
   <nav id="tools" aria-label="Vòng chọn công cụ">
     <button data-t="0" id="toolWheelCenter" title="Tay không · nhấp / chạm đất để đi"><span aria-hidden="true">✋</span><small>Tay không</small></button>
@@ -143,6 +147,10 @@
   </nav>
 </div>
 <div id="panelShade" hidden aria-hidden="true"></div>
+<dialog id="mapPanel" class="panel" hidden aria-modal="true" aria-labelledby="mapTitle" tabindex="-1">
+  <header class="panelHeader"><h2 id="mapTitle">Bản đồ nông trại</h2><button class="iconButton" data-panel-close aria-label="Đóng bản đồ">✕</button></header>
+  <div class="mapBody"><canvas id="largeMap" aria-label="Bản đồ nông trại, Bắc ở trên"></canvas><p id="mapExpansion"></p></div>
+</dialog>
 <section id="inventoryPanel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="inventoryTitle" tabindex="-1">
   <header class="panelHeader"><div><small class="eyebrow">NÔNG TRẠI</small><h2 id="inventoryTitle">Kho tài nguyên</h2></div><button class="iconButton" data-panel-close aria-label="Đóng kho">✕</button></header>
   <div class="panelBody"><p class="muted catalogHint"><span class="keyboardHint">Nhấn <kbd data-key-action="help">H</kbd> để xem hướng dẫn</span><span class="touchHelp">Mở ☰ Menu → Hướng dẫn</span></p><div id="inventoryList" class="cardGrid"></div><section class="expansionCard"><b id="expansionStatus">Đã mở 1 vùng</b><button id="buyExpansion" class="primary">Mua mở rộng đất</button></section></div>
@@ -202,6 +210,9 @@
       <label class="field">Mật độ cỏ cao và hoa <input id="dens" type="range" min="0.3" max="1.6" step="0.1" value="1"></label>
       <label class="field">Đậm nhạt cỏ thấp <input id="lowg" type="range" min="0" max="2" step="0.05" value="1"></label>
       <label class="field check"><input id="showFps" type="checkbox" checked> Hiện FPS</label>
+      <label class="field check"><input id="showMinimap" type="checkbox" checked> Hiện bản đồ nhỏ</label>
+      <label class="field check"><input id="minimapRotate" type="checkbox" checked> Bản đồ xoay theo camera</label>
+      <label class="field">Tỉ lệ bản đồ <select id="minimapZoom"><option value="near">Gần</option><option value="far">Xa</option></select></label>
       <div class="hudRow"><h3>Thời tiết</h3><span>Giờ trong game <b id="clock">09:00</b></span></div>
       <div id="weather" class="buttonRow"><button data-w="auto" class="on">Tự động</button><button data-w="sunny">Luôn nắng (chỉ hình ảnh)</button></div>
       <p class="note">1 ngày trong game dài 15 phút. Mưa vẫn tưới cây theo thời tiết thật kể cả khi chọn Luôn nắng; cây và mùa theo giờ thực.</p>

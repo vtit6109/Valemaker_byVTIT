@@ -85,7 +85,7 @@ progress::-moz-progress-bar { background: var(--leaf); border-radius: 20px; }
 #panelActions #settingsToggle { grid-column: 1 / -1; }
 [data-tooltip] { position: relative; }
 [data-tooltip]::after { content: attr(data-tooltip); position: absolute; right: 0; bottom: calc(100% + 8px); padding: 7px 10px; border-radius: 8px; width: max-content; max-width: 280px; background: #354336; color: #fffaf0; font-weight: 400; font-size: 12px; box-shadow: var(--shadow); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(3px); transition: opacity var(--motion), transform var(--motion); z-index: 2; }
-[data-tooltip]:hover::after, [data-tooltip]:focus-visible::after { opacity: 1; visibility: visible; transform: translateY(0); }
+[data-tooltip]:hover:not(.tooltip-dismissed)::after, [data-tooltip]:focus-visible:not(.tooltip-dismissed)::after { opacity: 1; visibility: visible; transform: translateY(0); }
 #tools { position: absolute; bottom: var(--s4); left: 50%; transform: translateX(-50%); display: flex; gap: 5px; padding: var(--s2); border-radius: 20px; max-width: calc(100vw - 32px); overflow-x: auto; }
 #tools button { position: relative; display: flex; flex-direction: column; justify-content: flex-end; flex-shrink: 0; width: 59px; height: 67px; padding: 7px 3px; border-color: transparent; background: transparent; gap: 2px; }
 #tools button>span { font-size: 23px; line-height: 28px; }
@@ -240,7 +240,7 @@ input[type="checkbox"] { accent-color: var(--leaf); width: 16px; height: 16px; }
   #questList { grid-template-columns: 1fr; } #questList>section { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); } #questList>section>b { flex-basis: 100%; } #questList button { width: auto; margin-left: auto; }
 }
 @media (max-width: 580px) {
-  #farmHud { width: 194px; } .levelCard .hudRow>b { display: none; } .levelCard .eyebrow { letter-spacing: .2px; }
+  #farmHud { width: 194px; } .levelCard > div:not(.seasonCard) .hudRow>b { display: none; } .levelCard .eyebrow { letter-spacing: .2px; }
   .currency { min-width: 0; font-size: var(--text-xs); padding: 7px 5px; } .currency .assetIcon { width: 19px; height: 19px; } .wallet { gap: 4px; }
   #tileStatus { top: 156px; width: 180px; } #tractorFuel { bottom: 120px; width: 180px; }
   #panelActions { max-width: 190px; } .cardGrid, #inventoryList, #seedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -325,7 +325,7 @@ button, select, .tabs, #tools { touch-action: manipulation; }
 .input-touch #tractorFuel small { display: none; }
 .input-touch #farmHud { top: max(8px, env(safe-area-inset-top, 0px)); left: max(8px, env(safe-area-inset-left, 0px)); width: min(180px, 46vw); gap: 4px; }
 .input-touch #farmHud .levelCard { grid-template-columns: 32px 1fr; padding: 6px; gap: 6px; }
-.input-touch .levelCard .eyebrow, .input-touch .levelCard .hudRow>b { display: none; }
+.input-touch .levelCard .eyebrow, .input-touch .levelCard > div:not(.seasonCard) .hudRow>b { display: none; }
 .input-touch .seasonCard { padding: 6px 8px; font-size: 11px; }
 .input-touch #walletHud { top: max(8px, env(safe-area-inset-top, 0px)); right: var(--touch-right); max-width: 48vw; }
 .input-touch .wallet { gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
@@ -579,3 +579,105 @@ body:has(.panel:not(dialog):not([hidden]), dialog.panel[open], #debugPanel:not([
 #guideHintTouch, #guideTouchText, .input-touch #guideHintPc, .input-touch #guideText { display: none; }
 .input-touch #guideHintTouch, .input-touch #guideTouchText { display: block; }
 #guideProgressBar { width: 100%; }
+
+/* T-092: bản đồ đặt dưới ví; la bàn vẫn hiện khi tắt nền. */
+#minimap { position: absolute; top: 100px; right: var(--s6); width: 184px; pointer-events: auto; z-index: 3; text-align: center; }
+#minimap canvas { display: block; width: 184px; height: 184px; }
+#minimap .minimapZoom { display: flex; justify-content: center; gap: 4px; }
+#minimap .minimapZoom button { width: 24px; height: 24px; min-width: 0; padding: 0; line-height: 20px; }
+#minimap.compass-only, #minimap.compass-only canvas { width: 76px; }
+#minimap.compass-only canvas { height: 76px; }
+#minimap.compass-only .minimapZoom { display: none; }
+#tileStatus { top: 316px; }
+body:has(#minimap.compass-only) #tileStatus { top: 184px; }
+@media (min-width: 1600px) and (min-height: 960px) { #minimap, #minimap canvas { width: 208px; } #minimap canvas { height: 208px; } #tileStatus { top: 340px; } }
+.input-touch #minimap { top: calc(max(8px, env(safe-area-inset-top, 0px)) + 112px); right: var(--touch-right); width: 118px; }
+.input-touch #minimap canvas { width: 118px; height: 118px; }
+.input-touch #minimap .minimapZoom { display: flex; position: absolute; right: 0; bottom: 0; }
+.input-touch #minimap.compass-only .minimapZoom { display: none; }
+.input-touch #minimap.compass-only, .input-touch #minimap.compass-only canvas { width: 60px; }
+.input-touch #minimap.compass-only canvas { height: 60px; }
+.input-touch #tileStatus { top: calc(max(8px, env(safe-area-inset-top, 0px)) + 238px); }
+.input-touch:has(#minimap.compass-only) #tileStatus { top: calc(max(8px, env(safe-area-inset-top, 0px)) + 180px); }
+
+#minimap .minimapZoom button[aria-pressed="true"] { background: #745b39; color: #fff; border-color: #493722; }
+
+/* T-093: các vùng HUD tự xếp theo nội dung. */
+#hudTL, #hudTR { position: absolute; top: var(--s6); display: flex; flex-direction: column; gap: 6px; pointer-events: none; z-index: 3; }
+#hudTL { left: var(--s6); width: 250px; align-items: stretch; }
+#hudTR { right: var(--s6); align-items: flex-end; }
+#hudTL > *, #hudTR > * { flex-shrink: 0; }
+#hudTL #farmHud, #hudTL #guideHint, #hudTL #tractorFuel, #hudTR #walletHud, #hudTR #minimap, #hudTR #tileStatus { position: static; inset: auto; width: auto; max-width: 100%; }
+#hudTL #farmHud { display: grid; width: 100%; }
+#farmHud .levelCard { grid-template-columns: 36px 1fr; padding: 8px; gap: 4px 8px; }
+#farmHud .seasonCard { grid-column: 1 / -1; padding: 0; display: flex; align-items: center; gap: 5px; font-size: 11px; }
+#farmHud .seasonCard .hudRow { flex: 1; gap: 5px; }
+#farmHud .seasonCard progress { display: none; }
+#tractorFuel { display: flex; align-items: center; gap: 8px; padding: 8px; min-height: 44px; }
+#tractorFuel[hidden] { display: none; }
+#tractorFuel progress { flex: 1; min-width: 30px; }
+#fuelLabel { font-size: 11px; white-space: nowrap; }
+#hudWeather { font-size: 16px; line-height: 1; }
+#guideHint { width: 100%; }
+#saveStatus { background: #0009; border-radius: 999px; padding: 2px 8px; }
+#saveStatus::before { content: '● '; color: #a7df82; }
+#hudBR { position: fixed; right: var(--s6); bottom: var(--s6); display: flex; gap: 6px; pointer-events: auto; }
+#hudBR button { min-height: 44px; }
+#hudBR #farmMenuToggle { position: static; display: flex; }
+#hudTR #minimap { width: 184px; }
+#hudTR #tileStatus { width: 250px; }
+#toast { top: 24px; width: min(340px, calc(100vw - 32px)); }
+@media (min-width: 1600px) and (min-height: 960px) { #hudTR #minimap { width: 208px; } }
+@media (max-width: 1100px), (max-height: 700px) {
+  #keyHint { display: none; }
+  #saveStatus { font-size: 0; } #saveStatus::before { font-size: 11px; }
+  #hudTR #minimap, #minimap canvas { width: 140px; } #minimap canvas { height: 140px; }
+  #tileStatus { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-height: 500px) {
+  #hudTR #minimap, #minimap canvas { width: 112px; } #minimap canvas { height: 112px; }
+  #guideHintText { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #guideHintText span { overflow: hidden; text-overflow: ellipsis; }
+  #hudBR .quickLabel { display: none; }
+}
+.input-touch #hudTL { top: max(8px, env(safe-area-inset-top, 0px)); left: max(8px, env(safe-area-inset-left, 0px)); width: min(240px, 28vw); }
+.input-touch #hudTR { top: max(8px, env(safe-area-inset-top, 0px)); right: var(--touch-right); width: 200px; gap: 4px; }
+.input-touch #hudTL #farmHud { width: 100%; }
+.input-touch #farmHud .levelCard { grid-template-columns: 30px 1fr; padding: 4px; }
+.input-touch #farmHud .seasonCard { grid-column: 2; }
+.input-touch #hudTR #walletHud { max-width: 100%; }
+.input-touch #hudBR { position: static; order: 0; display: flex; gap: 4px; }
+.input-touch #hudBR button { width: 44px; height: 44px; min-width: 44px; padding: 0; justify-content: center; }
+.input-touch #farmMenuToggle > span:first-child { font-size: 18px; }
+.input-touch #tractorFuel progress { min-width: 80px; }
+.input-touch #hudTR #minimap, .input-touch #minimap canvas { width: 112px; }
+.input-touch #minimap canvas { height: 112px; }
+.input-touch #hudTR #tileStatus { display: block; width: 200px; max-height: 34px; padding: 4px; }
+.input-touch #hudTR #tileStatus:empty { display: none; }
+.input-touch #toast { top: calc(max(8px, env(safe-area-inset-top, 0px)) + 52px); width: min(340px, 40vw); }
+.input-touch.touch-menu-open #panelActions {
+  top: calc(max(8px, env(safe-area-inset-top, 0px)) + 110px);
+  right: calc(var(--touch-right) + 120px);
+  max-height: calc(100dvh - max(8px, env(safe-area-inset-top, 0px)) - 110px - max(8px, env(safe-area-inset-bottom, 0px)));
+}
+.input-touch #panelActions #tractorToggle, .input-touch #panelActions #tractorRefuel { display: inline-flex; }
+@media (max-height: 379px) { .input-touch #hudTR #minimap, .input-touch #minimap canvas { width: 96px; } .input-touch #minimap canvas { height: 96px; } }
+#hudTR #minimap.compass-only, #hudTR #minimap.compass-only canvas { width: 76px; }
+#hudTR #minimap.compass-only canvas { height: 76px; }
+.input-touch #hudTR #minimap.compass-only, .input-touch #hudTR #minimap.compass-only canvas { width: 60px; }
+.input-touch #hudTR #minimap.compass-only canvas { height: 60px; }
+.input-touch #hudBR .quickLabel { display: none; }
+.input-touch.touch-menu-open #touchDock { visibility: visible; }
+
+@media (max-width: 1050px) {
+  body:not(.input-touch) #toast { top: 52px; width: min(340px, max(0px, calc(100vw - 564px))); }
+}
+
+/* Bản đồ lớn dùng lại các lớp của minimap. */
+#minimap canvas { cursor: pointer; }
+#mapPanel { width: fit-content; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+#mapPanel .panelHeader { padding: 6px 12px; }
+#mapPanel .mapBody { min-height: 0; overflow: auto; padding: 6px; text-align: center; }
+#largeMap { display: block; width: min(80vw, 80dvh, calc(100dvh - 105px)); height: min(80vw, 80dvh, calc(100dvh - 105px)); }
+#mapExpansion { margin: 3px 0 0; line-height: 1.2; }
+.input-touch #mapPanel { width: fit-content; max-width: calc(100vw - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right))); max-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom))); }

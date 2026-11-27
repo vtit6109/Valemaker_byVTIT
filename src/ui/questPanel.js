@@ -63,7 +63,7 @@ export function createQuestPanel({ assets, getFarm, onChange, toast, panels }) {
       setDomValue($('guideClaim'), 'disabled', !guide.complete);
     }
     const quests = farm.questList();
-    text(button, `📜 Nhiệm vụ${quests.some(q => q.goals.every(g => g.done === g.target)) ? ' ●' : ''}`);
+    setDomValue($('questReady'), 'hidden', !(guide?.complete || quests.some(q => q.goals.every(g => g.done === g.target))));
     if (panel.hidden) return;
     quests.forEach((quest, i) => {
       const row = rows[i], tier = QUEST_TIERS[quest.tier];

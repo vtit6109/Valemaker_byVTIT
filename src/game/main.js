@@ -1,3 +1,4 @@
+import { weatherAt } from "../systems/progression/weather.ts";
 import { FEATURES, isBuyable } from '../systems/features.ts';
 import { generateWildTrees } from '../systems/farming/wildTrees.ts';
 import { collectWildTreeSites } from '../world/wildTreeSites.js';
@@ -59,7 +60,7 @@ import { createToolWheel } from '../ui/toolWheel.js';
 import { AutoQuality, DynamicResolution } from "../core/frameStats.ts";
 import { GRASS_DETAIL } from "../world/grassChunks.js";
 import { createFpsHud } from "../ui/fpsHud.js";
-import { createCompass } from "../ui/compass.js";
+import { createMinimap } from "../ui/minimap.js";
 import { SPRINKLER_COST } from "../systems/quests/data.ts";
 import { getBuilding } from "../systems/buildings/data.ts";
 import { createBuildingLabels } from "../ui/buildingLabels.js";
@@ -391,11 +392,13 @@ async function main() {
     setTooltip($('tractorToggle'), `${vehicle.driving ? 'Xuống máy kéo' : 'Gọi / lên máy kéo (cấp 2)'} · ${toggleKey}`);
     setTooltip($('tractorRefuel'), `Nạp xăng tại trạm trong ${FUEL_STATION.reach} m · ${refillKey}`);
     setDomValue($('tractorFuel'), 'hidden', !vehicle.driving);
+    setDomValue($('tractorHint'), 'hidden', !vehicle.driving);
+    setDomValue($('normalKeyHint'), 'hidden', vehicle.driving);
     if (vehicle.driving) {
       try {
         const fuel = tractor.fuelAt(now);
         setDomValue($('fuelProgress'), 'max', TRACTOR.capacity); setDomValue($('fuelProgress'), 'value', fuel);
-        setDomValue($('fuelLabel'), 'textContent', `Xăng ${fuel}/${TRACTOR.capacity} · Hồi 1 mỗi ${TRACTOR.refillSeconds} giây`);
+        setDomValue($('fuelLabel'), 'textContent', `Xăng ${fuel}/${TRACTOR.capacity}`);
       } catch (error) { setDomValue($('fuelLabel'), 'textContent', error.message); }
     }
   }
@@ -457,6 +460,8 @@ async function main() {
     if (action === 'pause' && teleport?.active) { teleport.reset(); return; }
     if (!debugPanel?.open && !teleport?.active) {
       if (action === 'help') { panels.toggle('helpPanel'); return; }
+      if (action === 'map') { panels.toggle('mapPanel'); return; }
+      if (action === 'inventory') { void panels.toggle('inventoryPanel'); return; }
       if (action === 'market') { void panels.toggle('marketPanel'); return; }
       if (action === 'quests') { questPanel.toggle(); return; }
     }
@@ -1310,7 +1315,7 @@ async function main() {
   document.querySelectorAll("#weather button").forEach(b => (b.onclick = () => settings.set('weatherEffects', b.dataset.w)));
   // T-062: bỏ điều khiển thử nghiệm bầu trời (kéo giờ, dừng, qua ngày, độ dài ngày, gió) – chỉ còn đồng hồ.
   const clockLabel = $("clock");
-  let clockMinute = -1;
+  let clockMinute = -1, hudWeatherTick = 0;
   const account = await welcome.choice;
   setupAccountSettings(account, authApi);
   progress.phase(70, 78, 'Đang khôi phục bản lưu và mùa vụ…');
@@ -1549,7 +1554,12 @@ async function main() {
   const t0 = performance.now();
   let farmTick = 0, regrowTick = 0;
   const hoverCamPos = new B.Vector3(NaN, 0, 0), hoverCamTarget = new B.Vector3();
-  const compass = createCompass();
+  const compass = createMinimap({ td, river, ponds, tiles, settings, bus, onOpenMap: () => panels.toggle('mapPanel'), getMarkers: () => [
+    { x: vehicle.position.x, z: vehicle.position.z, icon: '🚜' },
+    ...occupancy.objects.filter(o => o.item.id === FUEL_STATION.id || o.item.id === TELEPORT_POST.id)
+      .map(o => ({ x: td.X0 + o.c + .5, z: td.Y0 + o.r + .5, icon: o.item.id === FUEL_STATION.id ? '⛽' : '◆' })),
+  ] });
+  compass.refreshFarm(farm, gameNow());
   let touchHudTick = 0;
   scene.onBeforeRenderObservable.add(() => {
     const dt = Math.min(engine.getDeltaTime() / 1000, 0.05);
@@ -1649,13 +1659,13 @@ async function main() {
       cropView.cull();
     }
     env.camPos.copyFrom(cam.position);
-    compass.update(cam.alpha);
+    compass.update(cam.alpha, position, vehicle.driving ? vehicle.root.rotation.y : player.facing, performance.now());
     weather.update(dt, cam, position, gameNow(), farm.epoch, weatherResync);
     weatherResync = false;
     gameAudio.update(dt, position);
     // Real elapsed time, independent of the sky slider, pause and sleep controls.
     const frameTime = performance.now();
-    if (frameTime >= farmTick) { farmTick = frameTime + 1000; refreshFarm(gameNow()); }
+    if (frameTime >= farmTick) { farmTick = frameTime + 1000; const now = gameNow(); refreshFarm(now); compass.refreshFarm(farm, now); }
     sky.update(dt);
     if (frameTime >= regrowTick) { regrowTick = frameTime + 500; syncRegrowth(); }
     tiles.update();
@@ -1666,7 +1676,14 @@ async function main() {
     const h = sky.hour, minute = Math.floor(h) * 60 + Math.floor((h % 1) * 60);
     if (minute !== clockMinute) {
       clockLabel.textContent = String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0");
+      $("hudClock").textContent = clockLabel.textContent;
       clockMinute = minute;
+    }
+    if (frameTime >= hudWeatherTick) {
+      hudWeatherTick = frameTime + 1000;
+      const hudWeatherName = weatherAt(gameNow(), farm.epoch);
+      setDomValue($("hudWeather"), "textContent", { sunny: "☀", cloudy: "☁", rain: "🌧", storm: "⛈", snow: "❄" }[hudWeatherName]);
+      setDomValue($("hudWeather"), "title", hudWeatherName === "rain" || hudWeatherName === "storm" ? "Mưa: cây ngoài trời tự được tưới" : "Thời tiết");
     }
     input.endFrame();
   });

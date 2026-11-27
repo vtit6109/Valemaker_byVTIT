@@ -96,7 +96,7 @@ function environment(run, { ready = true } = {}) {
 
 test('Cài đặt đổi M/J/X/Delete/F/R/0–9/Y/T/V/U/H: phím mới tới handler thật, phím cũ hết tác dụng', () => environment(e => {
   const cases = [
-    ['market', 'KeyM', 'marketPanel'], ['quests', 'KeyJ', 'quests'],
+    ['inventory', 'KeyK', 'inventoryPanel'], ['map', 'KeyL', 'mapPanel'], ['market', 'KeyM', 'marketPanel'], ['quests', 'KeyJ', 'quests'],
     ['hotbar11', 'KeyX', ['set', 11]], ['tractorToggle', 'KeyT', 'tractor'],
     ['tractorRefuel', 'KeyV', 'fuel'], ['teleport', 'KeyU', 'teleport'], ['help', 'KeyH', 'helpPanel'],
     ...Array.from({ length: 10 }, (_, n) => [`hotbar${n + 1}`, `Digit${(n + 1) % 10}`, ['choose', n + 1]]),
@@ -386,3 +386,20 @@ test('T-077: lưu quyền input gốc khi bảng mở lúc đang chặn dọc', 
   const teleport = readFileSync(new URL('../src/game/Teleport.js', import.meta.url), 'utf8');
   assert.match(teleport, /previous = \{ input: input\.requested/);
 }));
+
+ test('Kho cũ chỉ nhận K nếu phím chưa được hành động khác dùng', () => {
+  const old = defaultBindings(); delete old.inventory;
+  assert.deepEqual(loadBindings(old).inventory, ['KeyK']);
+  old.help = ['KeyK'];
+  assert.deepEqual(loadBindings(old).inventory, []);
+});
+
+
+test('T-094: bindings cũ chỉ nhận L nếu chưa dùng và giữ phím bản đồ đã lưu', () => {
+  const old = defaultBindings(); delete old.map;
+  assert.deepEqual(loadBindings(old).map, ['KeyL']);
+  old.help = ['KeyL'];
+  assert.deepEqual(loadBindings(old).map, []);
+  old.map = ['KeyP'];
+  assert.deepEqual(loadBindings(old).map, ['KeyP']);
+});

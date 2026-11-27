@@ -25,7 +25,7 @@ function environment(run) {
     const visit = node => node.id === id ? node : node.children.map(visit).find(Boolean);
     return nodes.get(id) ?? visit(body);
   };
-  for (const id of ['gameUI','toolContext','touchWorkActions','panelActions','surfSel','brush']) {
+  for (const id of ['gameUI','hudBR','toolContext','touchWorkActions','panelActions','surfSel','brush']) {
     const node = new Node(); node.id = id; nodes.set(id,node); body.appendChild(node);
   }
   globalThis.document = { body, getElementById: find, createElement: () => new Node() };
@@ -62,7 +62,7 @@ test('HUD cảm ứng: context ẩn/hiện, dùng bus hành động và change s
 }));
 
 test('menu/cử chỉ thu gọn, đổi mode/mở bảng đóng menu và không gọi nút khi input bị khóa', () => environment(e => {
-  const menu=e.$('farmMenuToggle'); menu.onclick();
+  const menu=e.$('farmMenuToggle'); assert.ok(e.$('hudBR').contains(menu)); menu.onclick();
   assert.equal(menu.getAttribute('aria-expanded'),'true'); assert.deepEqual(e.calls,['menu']);
   e.$('panelActions').dispatchEvent(new Event('click'));
   assert.equal(menu.getAttribute('aria-expanded'),'false');

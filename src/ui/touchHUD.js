@@ -14,14 +14,22 @@ export function createTouchHUD({ input, bus, readContext, onMenu, feed, processi
   const context = document.createElement('nav'); context.id = 'touchContextActions';
   context.setAttribute('aria-label', 'Hành động đang dùng được');
   // T-050: ☰ Menu dùng cho cả PC và cảm ứng; gom Kho/Chợ/Nhiệm vụ/Cài đặt… cho đỡ rối.
-  const menu = document.createElement('button'); menu.type = 'button'; menu.id = 'farmMenuToggle'; menu.textContent = '☰ Menu';
+  const menu = document.createElement('button'); menu.type = 'button'; menu.id = 'farmMenuToggle';
+  const menuIcon = document.createElement('span'); menuIcon.textContent = '☰';
+  const menuLabel = document.createElement('span'); menuLabel.className = 'quickLabel'; menuLabel.textContent = ' Menu';
+  menu.append(menuIcon, menuLabel); menu.setAttribute('aria-label', 'Menu');
   menu.onclick = () => {
     if (!input.enabled) return;
     const open = menu.getAttribute('aria-expanded') !== 'true';
     if (open) onMenu();
     setMenu(open);
   };
-  $('gameUI').appendChild(menu);
+  ($('hudBR') || $('gameUI')).appendChild(menu);
+  for (const button of ($('hudBR')?.querySelectorAll?.('[data-tooltip]') ?? [])) {
+    button.addEventListener('click', () => button.classList.add('tooltip-dismissed'), { signal: events.signal });
+    button.addEventListener('pointerleave', () => button.classList.remove('tooltip-dismissed'), { signal: events.signal });
+    button.addEventListener('keydown', () => button.classList.remove('tooltip-dismissed'), { signal: events.signal });
+  }
   menu.setAttribute('aria-controls', 'panelActions'); menu.setAttribute('aria-expanded', 'false');
   const setMenu = open => {
     if (menu.getAttribute('aria-expanded') === String(open)) return;

@@ -40,6 +40,9 @@ export interface SettingsData {
   language: string;
   weatherEffects: WeatherEffects;
   showFps: boolean;
+  showMinimap: boolean;
+  minimapRotate: boolean;
+  minimapZoom: "near" | "far";
   autoReduceGraphics: boolean;
   /** T-057: camera tự xoay ra sau lưng hướng đi. */
   cameraFollow: boolean;
@@ -67,6 +70,9 @@ export function defaultSettings(touch = false): SettingsData {
     language: "vi",
     weatherEffects: "auto",
     showFps: false,
+    showMinimap: true,
+    minimapRotate: true,
+    minimapZoom: "far",
     autoReduceGraphics: true,
     cameraFollow: true,
   };
@@ -146,6 +152,9 @@ export class Settings {
       // Additive preference: old settings inherit true without a schema/version change.
       data.autoReduceGraphics = typeof parsed.autoReduceGraphics === 'boolean' ? parsed.autoReduceGraphics : true;
       data.cameraFollow = typeof parsed.cameraFollow === 'boolean' ? parsed.cameraFollow : true;
+      data.showMinimap = typeof parsed.showMinimap === 'boolean' ? parsed.showMinimap : true;
+      data.minimapRotate = typeof parsed.minimapRotate === 'boolean' ? parsed.minimapRotate : true;
+      data.minimapZoom = parsed.minimapZoom === 'near' ? 'near' : 'far';
       data.showFps = typeof parsed.showFps === 'boolean' ? parsed.showFps : def.showFps;
       // v1 had no visual-only preference; a legacy manual rain selection must not persist.
       data.weatherEffects = parsed.version >= 2 ? migrateWeatherEffects(parsed.weatherEffects) : "auto";

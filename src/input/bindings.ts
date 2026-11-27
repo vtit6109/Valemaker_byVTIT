@@ -48,6 +48,8 @@ export const ACTIONS: readonly ActionDef[] = [
   { group: "camera", id: "zoomOut", keys: ["Minus", "NumpadSubtract"] },
   { group: "camera", id: "buildMode", keys: ["KeyB", "Pad8"] },
 
+  { group: "system", id: "inventory", keys: ["KeyK"] },
+  { group: "system", id: "map", keys: ["KeyL"] },
   { group: "system", id: "market", keys: ["KeyM"] },
   { group: "system", id: "quests", keys: ["KeyJ"] },
   { group: "system", id: "help", keys: ["KeyH"] },
@@ -60,7 +62,7 @@ export const ACTIONS: readonly ActionDef[] = [
 ];
 
 /** Hành động vẫn chạy khi đang ở menu / tạm dừng. */
-export const SYSTEM_ACTIONS: ReadonlySet<string> = new Set(["pause", "debug", "testPanel", "quickSave", "muteToggle", "market", "quests", "help",
+export const SYSTEM_ACTIONS: ReadonlySet<string> = new Set(["pause", "debug", "testPanel", "quickSave", "muteToggle", "market", "quests", "inventory", "help", "map",
   // Cho phép chọn/đóng bảng giống và đồ đặt; entry vẫn kiểm tra panel đang mở.
   ...HOTBAR_KEYS.slice(0, 10).map((_, n) => `hotbar${n + 1}`)]);
 
@@ -80,7 +82,7 @@ export function loadBindings(saved: Bindings | null | undefined): Bindings {
   const usedByOtherAction = (code: string, action: string) =>
     Object.entries(bindings).some(([id, keys]) => id !== action && keys.includes(code));
   // Hành động mới (Tab vòng công cụ) chỉ nhận phím khi bindings cũ chưa dùng.
-  for (const [action, code] of [['toolWheel', 'Tab']]) {
+  for (const [action, code] of [['toolWheel', 'Tab'], ['inventory', 'KeyK'], ['map', 'KeyL']]) {
     if (saved && !Object.hasOwn(saved, action)) bindings[action] = usedByOtherAction(code, action) ? [] : [code];
   }
   if (saved && !Object.hasOwn(saved, 'help')) {

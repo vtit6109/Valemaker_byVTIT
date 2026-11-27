@@ -11,7 +11,7 @@ const LABELS = {
   useToolHold: 'Giữ để dùng công cụ', toolWheel: 'Giữ để mở vòng chọn công cụ', rotate: 'Xoay đồ', feed: 'Cho ăn',
   ...Object.fromEntries(['Cuốc', 'Tưới', 'Gieo', 'Thu', 'Đào', 'Đắp', 'San phẳng', 'Đổ nước', 'Sơn nền', 'Đặt đồ', 'Dỡ bỏ']
     .map((name, n) => [`hotbar${n + 1}`, name])),
-  market: 'Chợ', quests: 'Nhiệm vụ', help: 'Hướng dẫn', pause: 'Hủy / đóng bảng', quickSave: 'Lưu nhanh', muteToggle: 'Tắt / bật tiếng',
+  inventory: 'Kho', map: 'Bản đồ', market: 'Chợ', quests: 'Nhiệm vụ', help: 'Hướng dẫn', pause: 'Hủy / đóng bảng', quickSave: 'Lưu nhanh', muteToggle: 'Tắt / bật tiếng',
 };
 
 export function setupBindingsUI(input, bus) {
@@ -30,7 +30,7 @@ export function setupBindingsUI(input, bus) {
     for (const { button, action, description } of toolButtons) {
       button.title = `${description} · ${input.keysOf(action).map(keyLabel).join(' / ') || '—'}${action === 'hotbar10' ? `, ${key('rotate')} xoay` : ''}`;
     }
-    for (const [id, action] of [['marketToggle', 'market'], ['questToggle', 'quests'], ['settingsToggle', 'pause']]) {
+    for (const [id, action] of [['inventoryToggle', 'inventory'], ['marketToggle', 'market'], ['questToggle', 'quests'], ['settingsToggle', 'pause']]) {
       const button = $(id), label = id === 'settingsToggle' ? 'Cài đặt' : `${LABELS[action]} · ${key(action)}`; // T-073: Esc mở ☰ Menu, không mở Cài đặt
       button.dataset.tooltip = label; button.setAttribute('aria-label', label);
     }

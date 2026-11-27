@@ -6,7 +6,7 @@ export function createPanelManager(onChange = () => {}, canOpen = () => true, co
   let current = null, returnFocus = null, pending = null, request = 0;
   const preparations = new Map();
   const toggles = new Map([
-    ['inventoryPanel', 'inventoryToggle'], ['marketPanel', 'marketToggle'],
+    ['mapPanel', null], ['inventoryPanel', 'inventoryToggle'], ['marketPanel', 'marketToggle'],
     ['questPanel', 'questToggle'], ['seedPanel', 'seedToggle'],
     ['processingPanel', null], ['itemPanel', 'itemToggle'], ['settingsPanel', 'settingsToggle'], ['helpPanel', 'helpToggle'],
   ]);
@@ -15,6 +15,7 @@ export function createPanelManager(onChange = () => {}, canOpen = () => true, co
     request++; pending = null;
     if (!current) return;
     document.getElementById(current).hidden = true;
+    if (current === 'mapPanel') document.getElementById(current).removeAttribute('open');
     document.getElementById(toggles.get(current))?.setAttribute('aria-expanded', 'false');
     current = null; shade.hidden = true; onChange(false);
     audio.play(SFX.close);
@@ -43,7 +44,7 @@ export function createPanelManager(onChange = () => {}, canOpen = () => true, co
     returnFocus = document.getElementById(toggles.get(id)) ?? document.activeElement;
     current = id;
     const panel = document.getElementById(id);
-    panel.hidden = false; shade.hidden = false;
+    panel.hidden = false; if (id === 'mapPanel') panel.setAttribute('open', ''); shade.hidden = false;
     audio.play(SFX.open);
     document.getElementById(toggles.get(id))?.setAttribute('aria-expanded', 'true');
     onChange(true);
@@ -104,7 +105,7 @@ export function toast(message, kind = 'info', key = '') {
   }
   clearTimeout(toastTimers.get(node));
   toastTimers.set(node, setTimeout(() => node.remove(), 3600));
-  while (stack.children.length > 4) {
+  while (stack.children.length > 2) {
     clearTimeout(toastTimers.get(stack.firstElementChild));
     stack.firstElementChild.remove();
   }

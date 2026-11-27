@@ -54,7 +54,7 @@ test('refresh HUD/Chợ/Nhiệm vụ không ghi DOM khi nội dung giữ nguyên
     const priorProgress = env.doc.getElementById('seasonProgress').value;
     refresh(now + 1000); assert.ok(env.doc.getElementById('seasonProgress').value > priorProgress);
     farm.debugCompleteQuests(); refresh(now + 1000);
-    assert.match(env.doc.getElementById('questToggle').textContent, /●/);
+    assert.equal(env.doc.getElementById('questReady').hidden, false);
     env.reset(); refresh(now + 1000); assert.equal(env.writes, 0);
   } finally {
     if (previous === undefined) delete globalThis.document; else globalThis.document = previous;
