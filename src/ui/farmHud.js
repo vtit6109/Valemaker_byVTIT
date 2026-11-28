@@ -1,5 +1,6 @@
 import { getPlant } from '../systems/farming/data.ts';
 import { PRODUCTS } from '../systems/processing/data.ts';
+import { FEATURES } from '../systems/features.ts';
 import { resourceIcon, iconText, currencyIcon } from './assetIcons.js';
 import { setDomValue } from './dom.js';
 import { createSeedPicker } from './seedPicker.js';
@@ -13,6 +14,11 @@ import { SFX } from '../audio/sfxKeys.ts';
 const SEASONS = ['🌱 Xuân', '☀️ Hạ', '🍂 Thu', '❄️ Đông'];
 const RESOURCE_OFFERS = new Map(STALLS.flatMap(stall => stall.offers).map(offer => [offer.resource, offer]));
 export const RESOURCES = { rau: 'Rau củ', ngu_coc: 'Ngũ cốc', ca_chua: 'Cà chua', dau: 'Đậu', hat: 'Hạt', mang: 'Măng', qua_mong: 'Quả mọng', trai_cay: 'Trái cây', hoa: 'Hoa cắt cành', thao_moc: 'Thảo mộc', nam: 'Nấm', trung: 'Trứng', sua: 'Sữa', len: 'Len', long_vu: 'Lông vũ', ...Object.fromEntries(Object.entries(PRODUCTS).map(([id, p]) => [id, p.name])) };
+
+const ANIMAL_RESOURCES = new Set(['trung', 'sua', 'len', 'long_vu']);
+/** T-095: tài nguyên của tính năng đang ẩn chỉ hiện khi save cũ còn hàng. */
+export const resourceVisible = (type, amount) => amount > 0 ||
+  !((ANIMAL_RESOURCES.has(type) && !FEATURES.animals) || (type in PRODUCTS && !FEATURES.processing));
 
 export function createFarmHud(assets, onSelect = () => {}, panels, onStoredTree = () => {}) {
   const $ = id => document.getElementById(id);
@@ -57,6 +63,7 @@ export function createFarmHud(assets, onSelect = () => {}, panels, onStoredTree 
       for (const [type, name] of Object.entries(RESOURCES)) {
         const row = document.createElement('button'); row.type = 'button'; row.className = 'resourceCard compactCard';
         const amount = inventory.resources[type] ?? 0, capacity = farm.inventory.capacity(type);
+        if (!resourceVisible(type, amount)) continue;
         const offer = RESOURCE_OFFERS.get(type);
         const icon = document.createElement('span'); iconText(icon, [resourceIcon(type, '')]);
         const label = document.createElement('strong'); label.className = 'cardName'; label.textContent = name;

@@ -94,7 +94,7 @@ progress::-moz-progress-bar { background: var(--leaf); border-radius: 20px; }
 kbd { background: #e8e7d9; border: 1px solid #d2d4c1; border-radius: 4px; padding: 1px 5px; color: var(--ink); font: 11px system-ui, sans-serif; }
 #tools kbd { position: absolute; top: 3px; left: 4px; padding: 0 3px; font-size: 9px; line-height: 13px; }
 #tools .on kbd { background: #ffffff26; border-color: #ffffff40; color: #fff; }
-#toolContext { position: absolute; bottom: 107px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: var(--s2); white-space: nowrap; padding: 4px 10px; border-radius: 12px; background: #31482be6; color: #fffaf0; font-size: var(--text-xs); }
+#toolContext { position: absolute; bottom: 107px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: var(--s2); white-space: nowrap; padding: 4px 10px; border-radius: 12px; background: #263822; color: #fffaf0; font-size: var(--text-xs); }
 #toolContext button { min-height: 28px; padding: 3px 8px; font-size: var(--text-xs); }
 #toolContext select { min-height: 28px; padding: 2px 6px; font-size: var(--text-xs); }
 #paintControls { display: inline-flex; gap: 6px; } #paintControls[hidden], #soilInfo[hidden] { display: none; }
@@ -624,6 +624,7 @@ body:has(#minimap.compass-only) #tileStatus { top: 184px; }
 #hudBR { position: fixed; right: var(--s6); bottom: var(--s6); display: flex; gap: 6px; pointer-events: auto; }
 #hudBR button { min-height: 44px; }
 #hudBR #farmMenuToggle { position: static; display: flex; }
+#hudBR #farmMenuToggle.menu-inactive { visibility: hidden; }
 #hudTR #minimap { width: 184px; }
 #hudTR #tileStatus { width: 250px; }
 #toast { top: 24px; width: min(340px, calc(100vw - 32px)); }

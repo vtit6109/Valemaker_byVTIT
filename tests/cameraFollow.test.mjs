@@ -44,8 +44,26 @@ test('T-058: Alt bật/tắt chuột, mặc định theo việc đang làm', () 
   mode.toggle();
   assert.equal(mode.update('panel'), false, 'Alt không tác dụng khi đang mở bảng');
   assert.equal(mode.update('play'), true, 'đóng bảng: về mặc định');
+  assert.equal(mode.takeDeferredLock(), true, 'chờ nhấp canvas trước khi khóa lại');
+  assert.equal(mode.takeDeferredLock(), false, 'chỉ hoãn một lần');
   mode.released();
   assert.equal(mode.update('play'), false, 'trình duyệt nhả chuột (Esc) thì giữ hiện chuột');
+});
+
+test('T-095: chỉ hoãn khóa khi đóng bảng về play', () => {
+  const startup = createCursorMode();
+  startup.update('panel'); startup.update('play');
+  assert.equal(startup.takeDeferredLock(), false, 'bảng khởi động không đổi cách khóa lần đầu');
+  const mode = createCursorMode();
+  assert.equal(mode.update('play'), true);
+  assert.equal(mode.takeDeferredLock(), false, 'vào game giữ cách khóa cũ');
+  mode.update('panel'); mode.update('aim');
+  assert.equal(mode.takeDeferredLock(), false);
+  mode.update('panel'); mode.update('play');
+  assert.equal(mode.takeDeferredLock(), true);
+  mode.toggle(); assert.equal(mode.update('play'), false);
+  mode.toggle(); assert.equal(mode.update('play'), true);
+  assert.equal(mode.takeDeferredLock(), false, 'phím bật lại khóa ngay');
 });
 
 test('T-057: không xoay khi tắt, đứng yên, tự đi tới ô, hoặc đi lùi về phía camera', () => {

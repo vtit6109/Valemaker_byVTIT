@@ -44,7 +44,7 @@ void main(){vec4 w=world*vec4(position,1.);vPos=w.xyz;vN=normalize(mat3(world)*n
 /* vertex alpha < 1 marks glowing parts (lantern paper, windows): lit at dusk and night */
 B.Effect.ShadersStore.propVCFragmentShader = `precision highp float;
 varying vec3 vPos;varying vec3 vN;varying vec3 vCol;varying float vEm;
-uniform float outdoor;uniform float ghost;uniform vec3 tint;
+uniform float outdoor;uniform float ghost;uniform float emissive;uniform vec3 tint;
 ${GLSL_ENV}
 ${GLSL_LOCKED}
 void main(){
@@ -53,18 +53,18 @@ void main(){
  float sm=smoothstep(0.55,0.9,N.y)*smoothstep(0.1,0.7,snowCover)*outdoor;c=mix(c,vec3(0.93,0.95,1.),sm);
  vec3 lit=c*(ambient(N)*1.1+sunColor*max(dot(N,sunDir),0.)*cloudShade(vPos.xz));
  float night=smoothstep(0.18,-0.06,sunElevation);
- lit=mix(lit,vCol*(0.55+4.0*night)+lit*0.3,vEm);
+ lit=mix(lit,vCol*(0.55+4.0*night)+lit*0.3,vEm*emissive);
  if(ghost>0.){gl_FragColor=vec4(mix(lit,tint,0.55)*brightness,0.55);return;}
  gl_FragColor=vec4(applyFog(applyLockedFog(lit,vPos.xz),vPos,1.),1.);
 }`;
 
-export function propVCMaterial(scene, env, name, { outdoor = 1, ghost = false } = {}) {
+export function propVCMaterial(scene, env, name, { outdoor = 1, ghost = false, emissive = true } = {}) {
   const m = new B.ShaderMaterial(name, scene, "propVC", {
     attributes: ["position", "normal", "color"],
-    uniforms: ["world", "worldViewProjection", "outdoor", "ghost", "tint"].concat(ENV_UNIFORMS, LOCKED_UNIFORMS),
+    uniforms: ["world", "worldViewProjection", "outdoor", "ghost", "emissive", "tint"].concat(ENV_UNIFORMS, LOCKED_UNIFORMS),
     samplers: ["cloudTex", "lockedTex"], needAlphaBlending: ghost,
   });
-  m.setFloat("outdoor", outdoor); m.setFloat("ghost", ghost ? 1 : 0); m.setColor3("tint", new B.Color3(0.4, 1, 0.5));
+  m.setFloat("outdoor", outdoor); m.setFloat("ghost", ghost ? 1 : 0); m.setFloat("emissive", emissive ? 1 : 0); m.setColor3("tint", new B.Color3(0.4, 1, 0.5));
   m.backFaceCulling = false;
   env.materials.push(m);
   return m;

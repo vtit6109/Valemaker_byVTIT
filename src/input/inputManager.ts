@@ -65,6 +65,8 @@ export class InputManager {
   private altAlone = false;
   /** Cú nhấp gần nhất chỉ dùng để khóa chuột: entry bỏ qua tap Babylon của nó. */
   lockClick = false;
+  private deferredLock = false;
+  private exitingLock = false;
   /** Lần nhả khóa không do game gọi (Esc của trình duyệt…). */
   onLockLost: (() => void) | null = null;
   get mouseLook(): boolean { return globalThis.document?.pointerLockElement === this.canvas; }
@@ -109,6 +111,7 @@ export class InputManager {
       // Khóa tới trễ sau khi game đã thôi muốn khóa (vừa mở bảng): nhả ngay.
       if (this.mouseLook) { if (!this.wantLock) globalThis.document?.exitPointerLock?.(); return; }
       this.codesDown.forEach((c) => c.startsWith("Mouse") && this.codesDown.delete(c));
+      if (this.exitingLock) { this.exitingLock = false; return; }
       if (this.wantLock) { this.wantLock = false; this.onLockLost?.(); }
     }, options);
     this.offSettings = bus.on("settings:change", ({ path }) => {
@@ -250,6 +253,7 @@ export class InputManager {
     // Game muốn ẩn chuột mà chưa khóa: cú nhấp này chỉ để khóa chuột, không dùng công cụ.
     if (isDown && this.wantLock && !this.mouseLook && this.enabled && e.button === 0) {
       this.lockClick = true;
+      this.deferredLock = false;
       this.requestLock();
       return;
     }
@@ -301,12 +305,20 @@ export class InputManager {
   }
 
   /** T-058: game đặt chuột ẩn/hiện. Khóa có thể thất bại khi chưa có thao tác người dùng – cú nhấp kế tiếp sẽ khóa. */
-  setMouseLook(want: boolean): void {
+  setMouseLook(want: boolean, deferLock = false): void {
     if (this.inputMode === "touch") want = false;
     if (want === this.wantLock) return;
     this.wantLock = want;
-    if (want) this.requestLock();
-    else if (this.mouseLook) globalThis.document?.exitPointerLock?.();
+    this.deferredLock = want && deferLock;
+    if (want && !deferLock) this.requestLock();
+    else if (!want && this.mouseLook) { this.exitingLock = true; globalThis.document?.exitPointerLock?.(); }
+  }
+
+  lockDeferredMouseLook(): boolean {
+    if (!this.deferredLock || !this.wantLock) return false;
+    this.deferredLock = false;
+    this.requestLock();
+    return true;
   }
 
   private requestLock(): void {

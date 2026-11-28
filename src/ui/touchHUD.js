@@ -78,7 +78,9 @@ export function createTouchHUD({ input, bus, readContext, onMenu, feed, processi
   const offMode = bus.on('input:mode', () => { setMenu(false); closeEmotes(); update(); });
   function update() {
     const touch = input.mode === 'touch';
-    setDomValue(menu, 'hidden', !input.enabled);
+    // Giữ chỗ cho ☰ khi đang mở bảng (chỉ làm mờ + khóa): ẩn hẳn làm Kho/Chợ/Nhiệm vụ trượt, dễ bấm nhầm.
+    setDomValue(menu, 'disabled', !input.enabled);
+    menu.classList.toggle('menu-inactive', !input.enabled);
     setDomValue(context, 'hidden', !touch || !input.enabled);
     if (!input.enabled) setMenu(false);
     if (!touch || !input.enabled) { closeEmotes(); setDomValue(emoteToggle, 'hidden', true); return; }

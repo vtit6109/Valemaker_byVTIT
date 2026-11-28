@@ -60,6 +60,25 @@ function environment(run, coarse = false) {
   }
 }
 
+test('T-095: hoãn khóa sau bảng, nhấp canvas chỉ khóa; phím có thể khóa lại', () => environment(({ input, dispatch, canvas, doc, actions }) => {
+  let requests = 0;
+  canvas.requestPointerLock = () => { requests++; };
+  input.setMouseLook(true, true);
+  assert.equal(requests, 0);
+  dispatch('pointerdown', { pointerType: 'mouse' }, {});
+  assert.equal(requests, 0, 'nhấp HUD không khóa');
+  dispatch('pointerdown', { pointerType: 'mouse' });
+  dispatch('pointerup', { pointerType: 'mouse' });
+  assert.equal(requests, 1);
+  assert.equal(input.lockClick, true);
+  assert.equal(actions.includes('useTool'), false);
+  input.setMouseLook(false);
+  input.setMouseLook(true, true);
+  assert.equal(input.lockDeferredMouseLook(), true);
+  assert.equal(requests, 2);
+  assert.equal(input.lockDeferredMouseLook(), false);
+}));
+
 test('chế độ mặc định theo coarse, đổi touch/pen/mouse/phím cả trên UI, không phát lặp', () => environment(e => {
   assert.equal(e.input.mode, 'touch'); assert.deepEqual(e.modes, ['touch']);
   assert.ok(e.doc.body.classList.values.has('input-touch'));

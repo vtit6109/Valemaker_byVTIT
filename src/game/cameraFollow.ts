@@ -57,14 +57,16 @@ export type CursorContext = "panel" | "aim" | "play";
  * Alt đảo lựa chọn cho tới khi ngữ cảnh đổi.
  */
 export function createCursorMode() {
-  let context: CursorContext = "play", flipped = false;
+  let context: CursorContext = "play", flipped = false, deferLock = false, seenPlay = false;
   return {
     /** true = nên khóa/ẩn chuột (xoay camera bằng rê chuột). */
     update(next: CursorContext): boolean {
-      if (next !== context) { context = next; flipped = false; }
+      if (next !== context) { deferLock = seenPlay && context === "panel" && next === "play"; context = next; flipped = false; }
+      if (next === "play") seenPlay = true;
       if (context === "panel") return false;
       return (context === "play") !== flipped;
     },
+    takeDeferredLock() { const deferred = deferLock; deferLock = false; return deferred; },
     toggle() { if (context !== "panel") flipped = !flipped; },
     /** Trình duyệt tự nhả chuột (Esc…): coi như người chơi chọn hiện chuột. */
     released() { if (context !== "panel" && (context === "play") !== flipped) flipped = !flipped; },

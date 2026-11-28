@@ -189,7 +189,7 @@ async function main() {
   fixGlbRoot(bridgeGlb.root);
   const bridge = bridgeGlb.meshes["Bridge_V2"], bridgeWalk = bridgeGlb.meshes["Bridge_Walk"];
   await simplifyAsset(bridge, modelQuality);
-  bridge.material = propVCMaterial(scene, env, "bridgeMat");
+  bridge.material = propVCMaterial(scene, env, "bridgeMat", { emissive: false });
   bridge.isPickable = false;
   bridgeWalk.isVisible = false; bridgeWalk.isPickable = false;
   const walkables = createWalkables(td);
@@ -453,7 +453,7 @@ async function main() {
     if (toolWheel.open && action !== 'toolWheel') { toolWheel.close(); if (action === 'pause') return; }
     if (action === 'testPanel' && toggleDebugPanel) { void toggleDebugPanel(); return; }
     if (action === 'quickSave') { persist(true); return; }
-    if (action === 'cursorToggle') { cursorMode.toggle(); return; }
+    if (action === 'cursorToggle') { if (!input.lockDeferredMouseLook()) cursorMode.toggle(); return; }
     if (action === 'muteToggle') { toast(audio.toggleMute() ? 'Đã tắt tiếng' : 'Đã bật tiếng'); return; }
     if (action === 'pause') cancelWork();
     if (action === 'pause' && debugPanel?.open) { debugPanel.close(); return; }
@@ -477,7 +477,8 @@ async function main() {
     if (action === 'hotbar11') { setTool(T.REMOVE); return; }
     if (action === 'feed' && FEATURES.animals) { setTool(T.FEED); return; }
     if (action === 'rotate') { rotatePlacement(); return; }
-    if (action === 'toolWheel') { if (player.controllable && !teleport.active) toolWheel.openFromKey(); return; }
+    // Ngồi máy kéo: player.controllable = false nhưng vẫn đổi công cụ được (cuốc/tưới/gieo/thu).
+    if (action === 'toolWheel') { if ((player.controllable || vehicle.driving) && !teleport.active) toolWheel.openFromKey(); return; }
     if (action === 'processingInteract' && FEATURES.processing) return openProcessing();
     if (action === 'teleport') return openTeleport();
     if (action === 'tractorToggle') return toggleTractor();
@@ -916,7 +917,9 @@ async function main() {
     }
     const plantId = tile.crop?.cropId ?? tile.perennial?.plantId;
     let text = '';
-    if (tile.animal) {
+    if (tile.animal && !FEATURES.animals) {
+      text = `Vật nuôi (tạm ẩn) · ${hint('X để dỡ', 'Dỡ')}`;
+    } else if (tile.animal) {
       const def = getAnimal(tile.animal.animalId), status = animalStatus(tile.animal, now);
       text = `${def.name} · ${status.ready ? hint('Có sản phẩm · 4 để thu', 'Có sản phẩm · dùng Thu') : status.hungry ? (FEATURES.animals ? hint('Đói · F để cho ăn', 'Đói · Cho ăn') : 'Đói') : `Đang nuôi ${Math.floor(status.progress * 100)}%`} · Thức ăn ${Math.round(status.feedRatio * 100)}% · ${hint('X để dỡ', 'Dỡ')}`;
     } else if (plantId) {
@@ -933,7 +936,7 @@ async function main() {
         : fruit ? hint('Đã chín · 4 để hái', 'Đã chín · dùng Thu') : ripenessStatus(farm.growthAt(id, now), seconds);
       text = `${def.name} · Cây hoang · ${state} · ${hint('5 hoặc X', 'Đào hoặc Dỡ')} đào vào kho`;
     }
-    if (text && ((plantId && !plantAssets.hasAsset(plantId)) || (tile.animal && !plantAssets.hasAsset(tile.animal.animalId)))) text += ' · Chưa có mô hình';
+    if (text && ((plantId && !plantAssets.hasAsset(plantId)) || (FEATURES.animals && tile.animal && !plantAssets.hasAsset(tile.animal.animalId)))) text += ' · Chưa có mô hình';
     if (label.textContent !== text) label.textContent = text;
   }
   const walkHoldTool = t => t >= T.HOE && t <= T.CLEAR;
@@ -1573,7 +1576,8 @@ async function main() {
     if (touchHudTick <= 0) { touchHUD.update(); touchHudTick = .2; }
     if (!input.enabled && placement.preview) cancelTouchPlacement();
     if (touchActions.hidden !== touchActionsHidden()) updateTouchActions();
-    input.setMouseLook(input.mode !== 'touch' && cursorMode.update(cursorContext()));
+    const wantMouseLook = cursorMode.update(cursorContext());
+    input.setMouseLook(input.mode !== 'touch' && wantMouseLook, cursorMode.takeDeferredLock());
     if (input.mouseLook) {
       // Rê chuột xoay camera trực tiếp, không quán tính; ô chọn là ô trước mặt.
       const look = input.lookDelta(lookDelta), c = settings.data.controls, k = 0.0024 * (c.cameraSensitivity || 1);
