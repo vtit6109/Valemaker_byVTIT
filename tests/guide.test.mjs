@@ -6,6 +6,12 @@ import { migrateSave } from '../src/save/migrateSave.ts';
 import { TractorState } from '../src/systems/tractor/tractor.ts';
 
 const epoch = 1800000000000;
+test('hint PC chỉ rõ cách nhấp và giới hạn độ dài', () => {
+  for (const { hint } of GUIDE_STEPS) {
+    if (hint.includes('nhấp')) assert.match(hint, /Alt|trước mặt|đứng cạnh/);
+    assert.ok(hint.length <= 90, `Hint dài ${hint.length} ký tự: ${hint}`);
+  }
+});
 test('sổ tay chỉ tính đúng thứ tự, ô khác nhau, nhận thưởng một lần và lưu tiếp', () => {
   let guide = new Guide();
   guide.record({ type: 'water', id: 1 });

@@ -6,7 +6,9 @@ import { createDatabase } from './db.js';
 const migrationDirectory = new URL('./migrations/', import.meta.url);
 const migrationLock = 8040001;
 
-export async function runMigrations(db) {
+export async function runMigrations(db, { production = false, prodFlag = false } = {}) {
+  if (production !== prodFlag) throw new Error('Migration production yêu cầu NODE_ENV=production và cờ --prod cùng lúc.');
+  const expected = production ? 'myfarm_prod' : 'myfarm_test';
   const names = (await readdir(migrationDirectory)).filter(name => /^\d+_[a-z0-9_]+\.sql$/.test(name)).sort();
   const client = await db.pool.connect();
   const applied = [];
@@ -14,8 +16,8 @@ export async function runMigrations(db) {
   try {
     // Kiểm tra DB thực tế trước mọi DDL, kể cả khi caller không dùng readConfig.
     const result = await client.query('SELECT current_database() AS name', []);
-    if (result.rows[0]?.name !== 'myfarm_test') {
-      throw new Error('Migration chỉ được phép dùng database myfarm_test.');
+    if (result.rows[0]?.name !== expected) {
+      throw new Error(`Migration chỉ được phép dùng database ${expected}.`);
     }
     await client.query('BEGIN', []);
     await client.query('SELECT pg_advisory_xact_lock($1)', [migrationLock]);
@@ -49,28 +51,30 @@ export async function runMigrations(db) {
   }
 }
 
-export function migrationFailureMessage(error) {
+export function migrationFailureMessage(error, production = false) {
   const code = typeof error?.code === 'string' && /^(?:[0-9A-Z]{5}|E[A-Z_]{2,30})$/.test(error.code)
     ? error.code : 'UNKNOWN';
   const file = typeof error?.migrationFile === 'string' && /^\d+_[a-z0-9_]+\.sql$/.test(error.migrationFile)
     ? error.migrationFile : 'chưa bắt đầu file SQL';
-  return `Migration thất bại. Mã lỗi: ${code}; file: ${file}. Kiểm tra kết nối/quyền trên myfarm_test và file SQL.`;
+  return `Migration thất bại. Mã lỗi: ${code}; file: ${file}. Kiểm tra kết nối/quyền trên ${production ? 'myfarm_prod' : 'myfarm_test'} và file SQL.`;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   let db;
+  const production = process.env.NODE_ENV === 'production';
+  const prodFlag = process.argv.slice(2).includes('--prod');
   try {
     const config = readConfig();
-    assertTestDatabaseUrl(config.databaseUrl);
+    assertTestDatabaseUrl(config.databaseUrl, production, prodFlag);
     db = createDatabase(config);
-    const applied = await runMigrations(db);
-    console.log(`Migration myfarm_test hoàn tất: ${applied.length} migration mới.`);
+    const applied = await runMigrations(db, { production, prodFlag });
+    console.log(`Migration ${production ? 'myfarm_prod' : 'myfarm_test'} hoàn tất: ${applied.length} migration mới.`);
   } catch (error) {
     // Không in lỗi từ pg vì có thể chứa thông tin kết nối hoặc dữ liệu.
     try {
-      assertTestDatabaseUrl(readConfig().databaseUrl);
+      assertTestDatabaseUrl(readConfig().databaseUrl, production, prodFlag);
     } catch (configError) { console.error(configError.message); }
-    console.error(migrationFailureMessage(error));
+    console.error(migrationFailureMessage(error, production));
     process.exitCode = 1;
   } finally {
     if (db) await db.close();

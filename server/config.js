@@ -58,17 +58,17 @@ export function readConfig(env = process.env) {
     }
     publicAppOrigin = appUrl.origin;
   }
-  return { production, port, databaseUrl, sessionTtlDays, publicAppOrigin };
+  const trustProxy = env.TRUST_PROXY || '';
+  if (trustProxy !== '' && trustProxy !== 'cloudflare') throw new Error('TRUST_PROXY chỉ nhận cloudflare hoặc để trống.');
+  const staticDir = env.STATIC_DIR || '';
+  return { production, port, databaseUrl, sessionTtlDays, publicAppOrigin, trustProxy, staticDir };
 }
 
-// Migration của giai đoạn này tuyệt đối chỉ được chạy trên database thử nghiệm.
-export function assertTestDatabaseUrl(databaseUrl) {
-  let url;
-  try { url = new URL(databaseUrl); } catch {
-    throw new Error('Migration yêu cầu URL PostgreSQL hợp lệ của myfarm_test.');
-  }
-  if (!['postgres:', 'postgresql:'].includes(url.protocol) || url.pathname !== '/myfarm_test'
-      || url.searchParams.has('dbname') || url.searchParams.has('database')) {
-    throw new Error('Migration chỉ được phép dùng database myfarm_test.');
+// Production chỉ được migrate khi cả môi trường và cờ xác nhận khớp.
+export function assertTestDatabaseUrl(databaseUrl, production = false, prodFlag = false) {
+  if (production !== prodFlag) throw new Error('Migration production yêu cầu NODE_ENV=production và cờ --prod cùng lúc.');
+  const expected = production ? 'myfarm_prod' : 'myfarm_test';
+  try { assertDatabaseUrl(databaseUrl, production); } catch {
+    throw new Error(`Migration chỉ được phép dùng database ${expected}.`);
   }
 }

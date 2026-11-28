@@ -37,6 +37,7 @@ import { simplifyAsset } from '../core/simplifyAssets.js';
 import { EventBus } from "../core/eventBus.ts";
 import { Settings, prefersLowGraphics } from "../core/settings.ts";
 import { createCameraFollow, createCursorMode } from "./cameraFollow.ts";
+import { cursorHint } from "./cursorHint.ts";
 import { createAim, rayGroundT } from "./aimCell.ts";
 import { setupBindingsUI } from "../input/bindingsUI.js";
 import { InputManager } from "../input/inputManager.ts";
@@ -453,7 +454,7 @@ async function main() {
     if (toolWheel.open && action !== 'toolWheel') { toolWheel.close(); if (action === 'pause') return; }
     if (action === 'testPanel' && toggleDebugPanel) { void toggleDebugPanel(); return; }
     if (action === 'quickSave') { persist(true); return; }
-    if (action === 'cursorToggle') { if (!input.lockDeferredMouseLook()) cursorMode.toggle(); return; }
+    if (action === 'cursorToggle') { dismissCursorIntro(); if (!input.lockDeferredMouseLook()) cursorMode.toggle(); return; }
     if (action === 'muteToggle') { toast(audio.toggleMute() ? 'Đã tắt tiếng' : 'Đã bật tiếng'); return; }
     if (action === 'pause') cancelWork();
     if (action === 'pause' && debugPanel?.open) { debugPanel.close(); return; }
@@ -512,15 +513,13 @@ async function main() {
   let followDriving = false;
   // T-058: chuột ẩn = rê để xoay camera (như game góc nhìn thứ 3); Alt bật/tắt, tự đổi theo việc đang làm.
   const cursorMode = createCursorMode();
-  let lookHintShown = false;
   const lookDelta = { x: 0, y: 0 };
-  input.onLockLost = () => { cursorMode.released(); toast(`Đã hiện chuột · ${keyLabel(input.keysOf('cursorToggle')[0])} để ẩn lại`); };
+  input.onLockLost = () => { cursorMode.released(); };
   document.addEventListener('pointerlockchange', () => {
     // Babylon xoay khi kéo chuột: lúc chuột khóa thì tự xoay bằng rê chuột, tắt kéo để không xoay đôi.
     const pointers = cam.inputs.attached.pointers;
     if (input.mouseLook) {
       pointers?.detachControl();
-      if (!lookHintShown) { lookHintShown = true; toast(`Rê chuột để xoay camera · ${keyLabel(input.keysOf('cursorToggle')[0])} để hiện chuột`); }
     } else { pointers?.detachControl(); pointers?.attachControl(true); }
     hover = null; hoverCamPos.x = NaN;
   });
@@ -529,6 +528,35 @@ async function main() {
   // T-073: ☰ Menu đang mở cũng là ngữ cảnh bảng → nhả khóa chuột để bấm được các nút trong menu.
   const cursorContext = () => !input.enabled || teleport.active || document.body.classList.contains('touch-menu-open') ? 'panel'
     : !vehicle.driving && (aimTool() || movingObject) ? 'aim' : 'play';
+  const cursorChip = $('cursorChip'), cursorIntro = $('cursorIntro');
+  let cursorChipId = '', cursorChipText = '', chipAnimation = false;
+  let introSeen = false, introDeadline = 0;
+  function dismissCursorIntro() { introSeen = true; cursorIntro.hidden = true; }
+  function updateCursorHint(context) {
+    const key = keyLabel(input.keysOf('cursorToggle')[0]);
+    const state = cursorHint({ touch: input.mode === 'touch', panel: context === 'panel', locked: input.mouseLook,
+      pending: input.lockPending, aimTool: context === 'aim', driving: vehicle.driving, key });
+    if (state.id !== cursorChipId || state.text !== cursorChipText) {
+      cursorChipId = state.id; cursorChipText = state.text;
+      cursorChip.hidden = state.id === 'hidden';
+      cursorChip.dataset.state = state.id;
+      cursorChip.className = (chipAnimation = !chipAnimation) ? 'cursor-change-a' : 'cursor-change-b';
+      cursorChip.replaceChildren();
+      if (state.id !== 'hidden') {
+        const icon = document.createElement('span'), full = document.createElement('span'), short = document.createElement('span');
+        icon.textContent = state.icon; full.textContent = state.text; short.textContent = `[${key}]`;
+        full.className = 'cursor-full'; short.className = 'cursor-short';
+        cursorChip.append(icon, full, short);
+        cursorChip.setAttribute('aria-label', state.text);
+      }
+    }
+    if (!introSeen && state.id === 'pending') {
+      introSeen = true; introDeadline = performance.now() + 12000;
+      $('cursorIntroKey').textContent = `[${key}]`;
+      cursorIntro.hidden = false;
+    }
+    if (!cursorIntro.hidden && (state.id !== 'pending' || performance.now() >= introDeadline)) cursorIntro.hidden = true;
+  }
   /** Ô trước mặt nhân vật/máy kéo khi chuột đang ẩn. */
   // T-066: chuột ẩn – ô trước mặt khớp lưới (ô đứng + 1 bước theo 8 hướng, máy kéo 2 bước), có trễ để không nhảy ô.
   const aim = createAim();
@@ -828,8 +856,8 @@ async function main() {
   function updateHover() {
     const preview = input.mode === 'touch' && tool === T.PLACE ? placement.preview : null;
     // Chuột đang ở trên khung HUD/bảng (rời canvas): không chọn ô đất nằm dưới UI.
-    const offCanvas = input.mode !== 'touch' && !input.mouseLook && !input.pointer.overCanvas;
-    const p = preview ? { x: td.X0 + preview.c + 0.5, z: td.Y0 + preview.r + 0.5 } : offCanvas ? null : input.mouseLook ? (isShape(tool) ? frontPoint() : frontCellPoint()) : pickGround();
+    const offCanvas = input.mode !== 'touch' && !input.mouseLook && !input.lockPending && !input.pointer.overCanvas;
+    const p = preview ? { x: td.X0 + preview.c + 0.5, z: td.Y0 + preview.r + 0.5 } : offCanvas ? null : (input.mouseLook || input.lockPending) ? (isShape(tool) ? frontPoint() : frontCellPoint()) : pickGround();
     if (!p) { hl.isVisible = hlRound.isVisible = false; hover = null; ghost?.setEnabled(false); updateTileStatus(gameNow()); return; }
     const c = Math.floor(p.x - td.X0), r = Math.floor(p.z - td.Y0);
     const brush = +$("brush").value, selectedItem = movingObject?.item.id ?? $("itemSel").value;
@@ -1576,11 +1604,14 @@ async function main() {
     if (touchHudTick <= 0) { touchHUD.update(); touchHudTick = .2; }
     if (!input.enabled && placement.preview) cancelTouchPlacement();
     if (touchActions.hidden !== touchActionsHidden()) updateTouchActions();
-    const wantMouseLook = cursorMode.update(cursorContext());
+    const context = cursorContext();
+    const wantMouseLook = cursorMode.update(context);
     input.setMouseLook(input.mode !== 'touch' && wantMouseLook, cursorMode.takeDeferredLock());
-    if (input.mouseLook) {
+    updateCursorHint(context);
+    if (input.mouseLook || input.lockPending) {
       // Rê chuột xoay camera trực tiếp, không quán tính; ô chọn là ô trước mặt.
-      const look = input.lookDelta(lookDelta), c = settings.data.controls, k = 0.0024 * (c.cameraSensitivity || 1);
+      if (!input.mouseLook) { lookDelta.x = 0; lookDelta.y = 0; }
+      const look = input.mouseLook ? input.lookDelta(lookDelta) : lookDelta, c = settings.data.controls, k = 0.0024 * (c.cameraSensitivity || 1);
       cam.alpha -= look.x * k * (c.invertX ? -1 : 1);
       cam.beta = Math.min(cam.upperBetaLimit, Math.max(0.2, cam.beta - look.y * k * (c.invertY ? -1 : 1)));
       if (input.enabled) updateHover();

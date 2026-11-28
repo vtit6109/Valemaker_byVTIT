@@ -1,12 +1,12 @@
 export const GUIDE_STEPS = [
-  { event: 'plant', item: 'cai_ngot', target: 4, hint: 'Nhấn 1 để cuốc, 3 để gieo 4 Cải ngọt rồi nhấp ô.', touchHint: 'Chạm ⛏️ mở vòng công cụ, chọn cuốc rồi gieo 4 Cải ngọt bằng cách chạm ô.', reward: { coins: 20 } },
-  { event: 'water', target: 4, hint: 'Nhấn 2 rồi nhấp 4 ô để tưới.', touchHint: 'Chạm ⛏️ mở vòng công cụ, chọn bình tưới rồi chạm 4 ô.', reward: { xp: 10 } },
-  { event: 'harvest', item: 'cai_ngot', target: 4, hint: 'Nhấn 4 rồi nhấp 4 Cải ngọt chín để thu.', touchHint: 'Chạm ⛏️ mở vòng công cụ, chọn thu hoạch rồi chạm 4 Cải ngọt chín.', reward: { xp: 20 } },
-  { event: 'sell', target: 1, hint: 'Nhấn M, bán 1 lô rau tại Sạp Vườn rau.', touchHint: 'Chạm ☰ Menu → Chợ, bán 1 lô rau tại Sạp Vườn rau.', reward: { medals: 2 } },
-  { event: 'sprinkler', target: 1, hint: 'Giữ Tab, chọn 🚿 Vòi tưới, rồi nhấp ô trống.', touchHint: 'Chạm ⛏️ mở vòng công cụ, chọn 🚿 Vòi tưới, rồi chạm ô trống.', reward: { xp: 30 } },
+  { event: 'plant', item: 'cai_ngot', target: 4, hint: 'Nhấn 1 cuốc, 3 gieo 4 Cải ngọt: đứng cạnh ô rồi nhấp (Alt hiện chuột để nhấp ô xa).', touchHint: 'Chạm ⛏️ mở vòng công cụ, chọn cuốc rồi gieo 4 Cải ngọt bằng cách chạm ô.', reward: { coins: 20 } },
+  { event: 'water', target: 4, hint: 'Nhấn 2, đứng cạnh từng ô rồi nhấp để tưới 4 ô.', touchHint: 'Chạm ⛏️ mở vòng công cụ, chọn bình tưới rồi chạm 4 ô.', reward: { xp: 10 } },
+  { event: 'harvest', item: 'cai_ngot', target: 4, hint: 'Nhấn 4, đứng cạnh rồi nhấp để thu 4 Cải ngọt chín.', touchHint: 'Chạm ⛏️ mở vòng công cụ, chọn thu hoạch rồi chạm 4 Cải ngọt chín.', reward: { xp: 20 } },
+  { event: 'sell', target: 1, hint: 'Nhấn M, bán 1 lô rau tại Sạp Vườn rau.', touchHint: 'Chạm 🏪 Chợ, bán 1 lô rau tại Sạp Vườn rau.', reward: { medals: 2 } },
+  { event: 'sprinkler', target: 1, hint: 'Giữ Tab, chọn 🚿 Vòi tưới, đứng cạnh ô trống rồi nhấp.', touchHint: 'Chạm ⛏️ mở vòng công cụ, chọn 🚿 Vòi tưới, rồi chạm ô trống.', reward: { xp: 30 } },
   { event: 'tractor', target: 9, hint: 'Nhấn T lên máy kéo, chọn công cụ và làm 9 ô.', touchHint: 'Chạm 🚜 Máy kéo, chọn công cụ và làm 9 ô.', reward: { coins: 50 } },
-  { event: 'plant', item: 'oi_mat', target: 1, hint: 'Chọn Ổi mật rồi nhấp ô trống để trồng; cây chờ đúng mùa mới có quả.', touchHint: 'Chọn Ổi mật rồi chạm ô trống để trồng; cây chờ đúng mùa mới có quả.', reward: { xp: 40 } },
-  { event: 'expansion', target: 1, hint: 'Đạt cấp 5, mở Kho → Mở vùng 2: cần 35 kim cương – bán rau ở chợ để có kim cương (mỗi lô +5).', touchHint: 'Đạt cấp 5, chạm ☰ Menu → Kho → Mở vùng 2: cần 35 kim cương – bán rau ở chợ để có kim cương (mỗi lô +5).', reward: { diamonds: 10 } },
+  { event: 'plant', item: 'oi_mat', target: 1, hint: 'Chọn Ổi mật, đứng cạnh ô trống rồi nhấp để trồng; cây ra quả đúng mùa.', touchHint: 'Chọn Ổi mật rồi chạm ô trống để trồng; cây chờ đúng mùa mới có quả.', reward: { xp: 40 } },
+  { event: 'expansion', target: 1, hint: 'Đạt cấp 5, mở Kho → Mở vùng 2 (35 kim cương); bán rau ở chợ được kim cương, mỗi lô +5.', touchHint: 'Đạt cấp 5, chạm 🎒 Kho → Mở vùng 2: cần 35 kim cương – bán rau ở chợ để có kim cương (mỗi lô +5).', reward: { diamonds: 10 } },
 ] as const;
 export type GuideSnapshot = { step: number; progress: number[] };
 export class Guide {

@@ -1,15 +1,22 @@
 import { serve } from '@hono/node-server';
 import { getConnInfo } from '@hono/node-server/conninfo';
+import { isIP } from 'node:net';
 import { pathToFileURL } from 'node:url';
 import { readConfig, DatabaseGuardError } from './config.js';
 import { createDatabase } from './db.js';
 import { createApp } from './app.js';
 
+export function getClientIp(socketIp, headers, trustProxy = '') {
+  const forwarded = headers.get('CF-Connecting-IP');
+  return trustProxy === 'cloudflare' && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(socketIp)
+    && forwarded && isIP(forwarded) ? forwarded : socketIp;
+}
+
 export async function startApi(config, { db = createDatabase(config), serveApi = serve } = {}) {
   try {
     // Phải xác nhận DB thực tế trước khi mở cổng hoặc nhận request.
     await db.verifyDatabase();
-    const app = createApp(db, { ...config, getClientIp: c => getConnInfo(c).remote.address });
+    const app = createApp(db, { ...config, getClientIp: c => getClientIp(getConnInfo(c).remote.address, c.req.raw.headers, config.trustProxy) });
     const server = serveApi({ fetch: app.fetch, port: config.port, hostname: '127.0.0.1' }, () => {
       console.log(`API ValeMaker đang chạy tại http://127.0.0.1:${config.port}`);
     });

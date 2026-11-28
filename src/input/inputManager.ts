@@ -69,6 +69,7 @@ export class InputManager {
   private exitingLock = false;
   /** Lần nhả khóa không do game gọi (Esc của trình duyệt…). */
   onLockLost: (() => void) | null = null;
+  get lockPending(): boolean { return this.wantLock && !this.mouseLook; }
   get mouseLook(): boolean { return globalThis.document?.pointerLockElement === this.canvas; }
 
   constructor(bus: EventBus, settings: Settings, canvas: HTMLCanvasElement) {
