@@ -1,6 +1,28 @@
+import { isIP } from 'node:net';
+
+export function ipKey(ip) {
+  if (typeof ip !== 'string') return ip;
+  const mapped = ip.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i);
+  if (mapped && isIP(mapped[1]) === 4) return mapped[1];
+  if (isIP(ip) !== 6) return ip;
+  const [left, right] = ip.toLowerCase().split('::');
+  const expand = part => part ? part.split(':').flatMap(group => {
+    if (!group.includes('.')) return [group];
+    const bytes = group.split('.').map(Number);
+    return [((bytes[0] << 8) | bytes[1]).toString(16), ((bytes[2] << 8) | bytes[3]).toString(16)];
+  }) : [];
+  const a = expand(left), b = expand(right);
+  const groups = right === undefined ? a : [...a, ...Array(8 - a.length - b.length).fill('0'), ...b];
+  if (groups.slice(0, 5).every(g => parseInt(g, 16) === 0) && parseInt(groups[5], 16) === 65535) {
+    const high = parseInt(groups[6], 16), low = parseInt(groups[7], 16);
+    return `${high >> 8}.${high & 255}.${low >> 8}.${low & 255}`;
+  }
+  return groups.slice(0, 4).map(g => parseInt(g, 16).toString(16)).join(':') + '::/64';
+}
+
 const windowMs = 15 * 60 * 1000;
 const maxKeys = 10_000;
-const maxKeysPerIp = 100;
+const maxKeysPerIp = 20;
 
 // Đếm mọi yêu cầu đăng ký trước đọc body/hash/SQL, không reset khi thành công.
 export function createRegisterLimiter(now = Date.now) {
@@ -9,6 +31,7 @@ export function createRegisterLimiter(now = Date.now) {
   let nextSweep = 0;
   return {
     take(ip) {
+      ip = ipKey(ip);
       const time = now();
       if (time >= nextSweep) {
         for (const [key, value] of attempts) if (value.until <= time) attempts.delete(key);
@@ -59,12 +82,14 @@ export function createLoginLimiter(now = Date.now) {
   }
   return {
     wait(ip, username) {
+      ip = ipKey(ip);
       const key = JSON.stringify([ip, username]);
       const entry = get(key);
       if (entry?.count >= 5) return Math.max(1, Math.ceil((entry.until - now()) / 1000));
       return entry ? 0 : ipWait(ip);
     },
     fail(ip, username) {
+      ip = ipKey(ip);
       const key = JSON.stringify([ip, username]);
       let entry = get(key);
       if (!entry) {
@@ -80,6 +105,6 @@ export function createLoginLimiter(now = Date.now) {
       entry.count++;
       return entry.count > 5 ? Math.max(1, Math.ceil((entry.until - now()) / 1000)) : 0;
     },
-    reset(ip, username) { remove(JSON.stringify([ip, username])); },
+    reset(ip, username) { ip = ipKey(ip); remove(JSON.stringify([ip, username])); },
   };
 }

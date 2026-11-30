@@ -19,7 +19,7 @@ test('server config chọn test/fallback cho dev, production chỉ dùng DATABAS
   assert.equal(readConfig({ DATABASE_URL: testUrl, PORT: '8788' }).port, 8788);
   assert.equal(readConfig({ DATABASE_URL: testUrl }).databaseUrl, testUrl);
   assert.equal(readConfig({ DATABASE_URL: prodUrl, DATABASE_URL_TEST: testUrl }).databaseUrl, testUrl);
-  assert.equal(readConfig({ NODE_ENV: 'production', DATABASE_URL_PROD: prodUrl, PUBLIC_APP_URL: 'https://game.example' }).databaseUrl, prodUrl);
+  assert.equal(readConfig({ NODE_ENV: 'production', DATABASE_URL_PROD: prodUrl, PUBLIC_APP_URL: 'https://game.example', TRUST_PROXY: 'none' }).databaseUrl, prodUrl);
   assert.throws(() => readConfig({ NODE_ENV: 'production', DATABASE_URL: testUrl, DATABASE_URL_TEST: testUrl }), /Thiếu biến DATABASE_URL_PROD/);
 });
 
@@ -254,7 +254,7 @@ test('config auth: TTL mặc định/giới hạn và origin công khai không l
 });
 
 test('production bắt buộc PUBLIC_APP_URL trước khởi động', () => {
-  const base = { NODE_ENV: 'production', DATABASE_URL_PROD: prodUrl };
+  const base = { NODE_ENV: 'production', DATABASE_URL_PROD: prodUrl, TRUST_PROXY: 'none' };
   for (const PUBLIC_APP_URL of [undefined, '']) {
     assert.throws(() => readConfig({ ...base, PUBLIC_APP_URL }), /Thiếu biến PUBLIC_APP_URL/);
   }

@@ -95,9 +95,18 @@ test('auth API: CSRF, JSON/object, giới hạn byte thật và cookie productio
   assert.equal(cancelled, true);
   const reg = await request(JSON.stringify({ username: 'secure_farmer', password: 'strong password' }), {}, '/api/auth/register');
   assert.equal(reg.status, 201);
+  assert.match(reg.headers.get('set-cookie'), /^__Host-myfarm_session=[^;]+;/);
+  assert.match(reg.headers.get('set-cookie'), /Path=\//);
+  assert.match(reg.headers.get('set-cookie'), /HttpOnly/);
+  assert.match(reg.headers.get('set-cookie'), /SameSite=Lax/);
+  assert.doesNotMatch(reg.headers.get('set-cookie'), /Domain=/i);
   assert.match(reg.headers.get('set-cookie'), /Secure/);
+  const token = reg.headers.get('set-cookie').split(';')[0].split('=')[1];
+  assert.equal((await app.request('https://api.example/api/auth/me', { headers: { Cookie: 'myfarm_session=' + token } })).status, 401);
+  assert.equal((await app.request('https://api.example/api/auth/me', { headers: { Cookie: '__Host-myfarm_session=' + token } })).status, 200);
   assert.match(reg.headers.get('set-cookie'), /Max-Age=604800/);
   const logout = await request('{}');
+  assert.match(logout.headers.get('set-cookie'), /^__Host-myfarm_session=/);
   assert.match(logout.headers.get('set-cookie'), /HttpOnly/);
   assert.match(logout.headers.get('set-cookie'), /Secure/);
   assert.match(logout.headers.get('set-cookie'), /SameSite=Lax/);
@@ -111,7 +120,7 @@ test('auth Origin: alias localhost ↔ 127.0.0.1 chỉ ngoài production, giữ 
         const configured = `${scheme}://${hostname}:5174`;
         const config = readConfig({ NODE_ENV: nodeEnv, PUBLIC_APP_URL: configured,
           DATABASE_URL_TEST: 'postgres://test@localhost/myfarm_test',
-          DATABASE_URL_PROD: 'postgres://test@localhost/myfarm_prod' });
+          DATABASE_URL_PROD: 'postgres://test@localhost/myfarm_prod', TRUST_PROXY: 'none' });
         const app = createApp(createAuthMemoryDb(), config);
         const post = origin => app.request('http://127.0.0.1:8787/api/auth/logout', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin }, body: '{}',
@@ -209,9 +218,9 @@ test('auth limiter: đầy 10.000 khóa vẫn nhận khóa mới, loại khóa c
   for (const ip of ['attacker', 'other']) {
     for (let j = 0; j < 5; j++) perIp.fail(ip, 'oldest');
   }
-  for (let i = 1; i < 100; i++) perIp.fail('attacker', `user${i}`);
+  for (let i = 1; i < 20; i++) perIp.fail('attacker', `user${i}`);
   assert.equal(perIp.wait('attacker', 'oldest'), 900);
-  // IP đầy 100 khóa: chỉ IP đó phải chờ với tên mới; khóa đang bị chặn của nó KHÔNG bị đẩy ra.
+  // IP đầy 20 khóa: chỉ IP đó phải chờ với tên mới; khóa đang bị chặn của nó KHÔNG bị đẩy ra.
   assert.equal(perIp.fail('attacker', 'fresh'), 900);
   assert.equal(perIp.wait('attacker', 'fresh'), 900);
   assert.equal(perIp.wait('attacker', 'oldest'), 900);
@@ -240,7 +249,7 @@ test('auth API: tên sai định dạng không bị đếm; user mới vẫn đ�
   assert.equal(db.calls.length, callsBefore);
   // Mật khẩu sai kiểu tránh 10.000 lần scrypt, vẫn đi qua nhánh limiter.fail thật.
   for (let i = 0; i < 10_000; i++) {
-    ip = `ip${Math.floor(i / 100)}`;
+    ip = `ip${Math.floor(i / 20)}`;
     assert.equal((await post('login', `absent_${i}`, null)).status, 401);
   }
   ip = 'fresh_ip';

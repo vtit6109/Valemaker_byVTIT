@@ -1,7 +1,16 @@
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 
-const derive = promisify(scrypt);
+const scryptAsync = promisify(scrypt);
+export const MAX_CONCURRENT_SCRYPT = 6;
+let activeScrypt = 0;
+export class ScryptBusyError extends Error {}
+export function activeScryptCount() { return activeScrypt; }
+async function derive(...args) {
+  if (activeScrypt >= MAX_CONCURRENT_SCRYPT) throw new ScryptBusyError();
+  activeScrypt++;
+  try { return await scryptAsync(...args); } finally { activeScrypt--; }
+}
 const defaults = { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 };
 
 export async function hashPassword(password) {

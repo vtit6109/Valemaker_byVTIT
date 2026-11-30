@@ -36,9 +36,21 @@ export function jsonGuard(options, { methods, maxBytes, bodyKey, emptyBody = () 
         }
       } finally { reader.releaseLock(); }
     }
+    const text = Buffer.concat(chunks, size).toString('utf8');
+    let depth = 0, inString = false, escaped = false;
+    for (const char of text) {
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (char === '\\') escaped = true;
+        else if (char === '"') inString = false;
+      } else if (char === '"') inString = true;
+      else if (char === '{' || char === '[') {
+        if (++depth > 64) return c.json({ error: 'Dữ liệu lồng quá sâu.' }, 400);
+      } else if (char === '}' || char === ']') depth--;
+    }
     let body;
     try {
-      body = size === 0 && emptyBody(c) ? {} : JSON.parse(Buffer.concat(chunks, size).toString('utf8'));
+      body = size === 0 && emptyBody(c) ? {} : JSON.parse(text);
     } catch { return c.json({ error: 'Dữ liệu JSON không hợp lệ.' }, 400); }
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return c.json({ error: 'Dữ liệu JSON cần là một đối tượng.' }, 400);

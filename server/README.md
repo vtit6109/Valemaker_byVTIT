@@ -32,7 +32,7 @@ Dùng trình soạn thảo để điền `.env` cục bộ theo `.env.example`:
   `DATABASE_URL` chỉ là dự phòng nếu thiếu `DATABASE_URL_TEST`; cũng chỉ được trỏ
   `myfarm_test` trong môi trường này.
 - `SESSION_TTL_DAYS=30`: thời hạn phiên, cho phép số ngày nguyên từ 1 đến 400.
-- `TRUST_PROXY=cloudflare` chỉ tin `CF-Connecting-IP` hợp lệ từ socket loopback; để trống dùng IP socket.
+- `TRUST_PROXY=cloudflare` chỉ tin `CF-Connecting-IP` hợp lệ từ socket loopback; `none` dùng IP socket; ngoài production có thể để trống. Production bắt buộc chọn `cloudflare` hoặc `none`.
 - `STATIC_DIR=dist` phục vụ game từ thư mục build; để trống tắt. Xem [hướng dẫn deploy](DEPLOY.md).
 
 **Không in `.env`, gửi giá trị thật vào chat/log, hoặc commit file này.** File mẫu
@@ -135,8 +135,8 @@ SameSite=Lax, Path=/ và thêm Secure khi production.
 JSON lỗi và yêu cầu bị guard từ chối; lượt thứ 6 trả 429. Đăng nhập chặn sau 5 lần
 sai/15 phút theo cặp IP socket + tên không phân biệt hoa thường. 429 có `Retry-After`
 và `retryAfter` tính bằng giây. Hai bộ đếm độc lập, nằm trong bộ nhớ, tối đa 10.000
-khóa mỗi bộ, tự dọn hết hạn và loại khóa cũ nhất khi đầy; mất khi restart API.
-Không tin `X-Forwarded-For`; `CF-Connecting-IP` chỉ được tin khi cấu hình Cloudflare và socket loopback. Qua Vite, nhiều
+khóa mỗi bộ, tối đa 20 tên theo mỗi IP cho đăng nhập, tự dọn hết hạn và loại khóa cũ nhất khi đầy; mất khi restart API.
+IPv6 được gom theo /64, IPv4-mapped được tính theo IPv4. Không tin `X-Forwarded-For`; `CF-Connecting-IP` chỉ được tin khi cấu hình Cloudflare và socket loopback. Qua Vite, nhiều
 người có thể chung IP socket của proxy và chung hạn mức đăng ký.
 
 ## 6. Reset dữ liệu thử an toàn

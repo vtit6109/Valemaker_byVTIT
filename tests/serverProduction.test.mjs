@@ -65,8 +65,21 @@ test('static cache, MIME, API và đường dẫn an toàn', async () => {
     assert.equal(response.status, 200); assert.equal(response.headers.get('cache-control'), 'no-cache');
     assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(response.headers.get('referrer-policy'), 'same-origin');
+    assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+    assert.equal(response.headers.get('x-frame-options'), 'DENY');
     response = await app.request('/assets/main-AbCd1234.js');
     assert.match(response.headers.get('cache-control'), /immutable/);
+    assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+    assert.equal(response.headers.get('x-frame-options'), 'DENY');
+    const report = createApp({ query: async () => ({ rows: [] }) }, { staticDir: root, cspReportOnly: readConfig({ DATABASE_URL_TEST: dev, CSP_REPORT_ONLY: '1' }).cspReportOnly });
+    const reportResponse = await report.request('/');
+    assert.equal(reportResponse.headers.get('content-security-policy'), null);
+    assert.match(reportResponse.headers.get('content-security-policy-report-only'), /frame-ancestors 'none'/);
+    const health = await app.request('/api/health');
+    assert.equal(health.headers.get('content-security-policy'), null);
+    assert.equal(health.headers.get('content-security-policy-report-only'), null);
+    assert.equal(health.headers.get('x-frame-options'), 'DENY');
+    assert.equal(health.headers.get('x-content-type-options'), 'nosniff');
     for (const [ext, mime] of Object.entries({ glb: 'model/gltf-binary', json: 'application/json', wasm: 'application/wasm', png: 'image/png', ktx2: 'image/ktx2' })) {
       response = await app.request('/assets/a.' + ext);
       assert.equal(response.status, 200); assert.match(response.headers.get('content-type'), new RegExp(mime));

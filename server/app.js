@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { realpathSync, statSync } from 'node:fs';
 import { resolve, relative, isAbsolute, extname } from 'node:path';
+import { ScryptBusyError } from './auth/password.js';
 import { addAuthRoutes } from './auth/routes.js';
 import { addSaveRoutes } from './saves/routes.js';
 import { addFarmRoutes } from './farms/routes.js';
@@ -9,6 +10,16 @@ import { addFarmRoutes } from './farms/routes.js';
 // Không mở port hay kết nối DB khi import; test truyền query giả lập.
 export function createApp(db, options = {}) {
   const app = new Hono();
+  app.use('*', async (c, next) => {
+    c.header('X-Frame-Options', 'DENY');
+    c.header('X-Content-Type-Options', 'nosniff');
+    const path = c.req.path;
+    if (path !== '/api' && !path.startsWith('/api/')) {
+      c.header(options.cspReportOnly ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy',
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+    }
+    await next();
+  });
   app.get('/api/health', async c => {
     try {
       await db.query('SELECT 1', []);
@@ -51,6 +62,15 @@ export function createApp(db, options = {}) {
   }
   app.notFound(c => c.req.path === '/api' || c.req.path.startsWith('/api/')
     ? c.json({ ok: false, error: 'Không tìm thấy API.' }, 404) : c.text('Not Found', 404));
-  app.onError((_error, c) => c.json({ ok: false, error: 'Máy chủ gặp lỗi.' }, 500));
+  app.onError((error, c) => {
+    if (error instanceof ScryptBusyError) {
+      c.header('Retry-After', '2');
+      return c.json({ error: 'Máy chủ đang bận, thử lại sau ít giây.' }, 503);
+    }
+    const safe = value => typeof value === 'string' && /^[A-Za-z0-9_.-]{1,80}$/.test(value) ? value : 'unknown';
+    const path = c.req.path.replace(/[\r\n]/g, '');
+    console.error(`${safe(c.req.method)} ${path} ${safe(error.name)}${error.code ? ' ' + safe(error.code) : ''}`);
+    return c.json({ ok: false, error: 'Máy chủ gặp lỗi.' }, 500);
+  });
   return app;
 }

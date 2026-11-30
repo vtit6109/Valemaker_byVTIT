@@ -12,6 +12,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <title>ValeMaker - Thung Lũng của bạn</title>
 <link rel="stylesheet" href="/src/ui/theme.css">
+<script src="/boot-watchdog.js" defer></script>
 </head>
 <body>
 <dialog id="orientationGate" aria-labelledby="orientationMessage"><div class="rotateIllustration" aria-hidden="true"><span class="rotatePhone"></span><span class="rotateArrow">↻</span></div><p id="orientationMessage">Xoay ngang điện thoại để chơi</p></dialog>
@@ -280,16 +281,6 @@
 </dialog>
 <div id="teleportFade" aria-hidden="true"></div>
 <div id="toast" role="region" aria-label="Thông báo" aria-live="polite" aria-atomic="false"></div>
-<script>
-// T-055: mã game (module) chưa chạy sau 25 giây (mạng chậm / máy chủ dev đang dịch) → báo và cho tải lại,
-// không đứng mãi ở "Đang kiểm tra tài khoản…".
-setTimeout(function () {
-  if (window.__myfarmStarted) return;
-  var status = document.getElementById('authStatus'), retry = document.getElementById('authRetry');
-  if (status) status.textContent = 'Tải game lâu hơn bình thường. Hãy kiểm tra mạng rồi bấm Thử lại.';
-  if (retry) { retry.hidden = false; retry.onclick = function () { location.reload(); }; }
-}, 25000);
-</script>
 <script type="module" src="/src/game/main.js"></script>
 </body>
 </html>

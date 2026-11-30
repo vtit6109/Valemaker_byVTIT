@@ -2,11 +2,11 @@ import { createHash, randomBytes } from 'node:crypto';
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
 import { authSql } from './queries.js';
 
-const cookieName = 'myfarm_session';
 export const hashToken = token => createHash('sha256').update(token).digest('hex');
 export const publicUser = row => ({ id: row.id, username: row.username, email: row.email });
 
 export function createSessions(db, { production = false, sessionTtlDays = 30, now = Date.now } = {}) {
+  const cookieName = production ? '__Host-myfarm_session' : 'myfarm_session';
   const maxAge = sessionTtlDays * 86400;
   const cookieOptions = { httpOnly: true, sameSite: 'Lax', path: '/', secure: production };
   const readToken = c => {

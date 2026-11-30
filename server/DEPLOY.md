@@ -3,7 +3,7 @@
 Tài liệu cho người vận hành, tự làm từng bước trên máy chủ. Mọi lệnh chạy bằng tài khoản thường,
 không cần `sudo`, trừ phần PostgreSQL do quản trị viên DB làm.
 
-> Cần T-096 đã merge. T-096 thêm 3 thứ: `npm run db:migrate -- --prod`, biến `TRUST_PROXY` và biến `STATIC_DIR`.
+> Cần T-096, T-100, T-101 đã merge. Các task này thêm `npm run db:migrate -- --prod`, biến `TRUST_PROXY` (bắt buộc ở production), `STATIC_DIR`, CSP và cookie `__Host-myfarm_session`.
 
 ## Sơ đồ
 
@@ -53,22 +53,37 @@ SESSION_TTL_DAYS=30
 DATABASE_URL_PROD="postgresql://myfarm_app:<mat_khau_prod>@127.0.0.1:5432/myfarm_prod"
 TRUST_PROXY=cloudflare
 STATIC_DIR=dist
+# CSP_REPORT_ONLY=1        # chỉ bật tạm nếu nghi CSP chặn nhầm thứ gì (xem mục 11)
 ```
 
+- `TRUST_PROXY=cloudflare` là bắt buộc: thiếu thì API không khởi động.
 - Không điền `DATABASE_URL` hay `DATABASE_URL_TEST` ở đây.
 - Ký tự đặc biệt trong mật khẩu phải mã hóa URL, ví dụ `@` → `%40`.
 
 ## 3. Sao lưu rồi tạo bảng
 
-Lần đầu DB còn trống, nhưng từ lần cập nhật sau **luôn sao lưu trước**:
+Lần đầu DB còn trống, nhưng từ lần cập nhật sau **luôn sao lưu trước**. File sao lưu chứa email và mã băm mật khẩu, nên thư mục chỉ mình bạn đọc được:
 
 ```sh
 mkdir -p ~/valemaker-backup
+chmod 700 ~/valemaker-backup
 pg_dump -h 127.0.0.1 -U myfarm_app -d myfarm_prod -W -Fc -f ~/valemaker-backup/prod-$(date +%Y%m%d-%H%M).dump
 npm run db:migrate -- --prod
 ```
 
 Chạy migration thành công sẽ báo số migration mới. Chạy lại cũng an toàn.
+
+### Sao lưu tự động mỗi ngày (nên làm)
+
+1. Cho `pg_dump` đọc mật khẩu mà không hỏi: tạo `~/.pgpass` một dòng
+   `127.0.0.1:5432:myfarm_prod:myfarm_app:<mat_khau_prod>` rồi `chmod 600 ~/.pgpass`.
+2. `crontab -e`, thêm dòng (3 giờ sáng mỗi ngày, giữ 14 ngày gần nhất):
+
+```cron
+0 3 * * * pg_dump -h 127.0.0.1 -U myfarm_app -d myfarm_prod -Fc -f ~/valemaker-backup/prod-$(date +\%Y\%m\%d).dump && find ~/valemaker-backup -name 'prod-*.dump' -mtime +14 -delete
+```
+
+3. Hôm sau kiểm tra `ls -l ~/valemaker-backup` có file mới. Thỉnh thoảng chép một bản ra máy khác hoặc ổ ngoài.
 
 ## 4. Chạy thử API
 
@@ -138,7 +153,8 @@ cloudflared tunnel route dns <ten-tunnel> valemaker.example.com
 - [ ] **SSL/TLS:** chọn `Full`. Tunnel đã mã hóa sẵn, không cần chứng chỉ trên máy.
 - [ ] **Always Use HTTPS:** bật.
 - [ ] **Caching:** để mặc định. Cloudflare không cache JSON của `/api`. Sau mỗi lần deploy, bấm *Purge Everything* nếu thấy người chơi còn bản cũ.
-- [ ] *(Nên có)* **Security → WAF → Rate limiting rules**, gói Free có 1 rule: đường dẫn bắt đầu bằng `/api/auth/`, tối đa 20 yêu cầu/phút mỗi IP, quá thì chặn.
+- [ ] **Bắt buộc – Security → WAF → Rate limiting rules** (gói Free có 1 rule): đường dẫn bắt đầu bằng `/api/auth/`, tối đa 20 yêu cầu/phút mỗi IP, quá thì chặn 10 giây. Đây là lớp chặn spam đăng nhập trước khi tới máy chủ.
+- [ ] **SSL/TLS → Edge Certificates → HSTS:** bật, `max-age` 6 tháng, **chưa** bật *include subdomains*/*preload* nếu tên miền còn trang khác chưa chạy HTTPS. Chỉ bật sau khi đã mở được game bằng `https` ổn định.
 - [ ] *(Tùy chọn)* **Bot Fight Mode:** chỉ bật nếu bị spam đăng ký. Bật xong thì thử lại đăng ký trên điện thoại.
 
 ## 8. Kiểm tra sau khi lên mạng
@@ -183,5 +199,9 @@ Nếu bản mới đã đổi bảng trong DB, nhờ quản trị viên phục h
 | 403 "nguồn gửi không hợp lệ" | `PUBLIC_APP_URL` phải khớp đúng `https://tên-miền`, không thừa `/` hay `www` |
 | Đăng nhập xong tải lại lại bị đăng xuất | Trang phải mở bằng `https` (bật Always Use HTTPS). Cookie prod có cờ Secure. |
 | Mọi người cùng bị 429 khi đăng ký | Thiếu `TRUST_PROXY=cloudflare`, hoặc tunnel không trỏ vào `127.0.0.1` |
+| API không khởi động, log ghi "Production cần TRUST_PROXY" | Thêm `TRUST_PROXY=cloudflare` vào `.env` rồi `systemctl --user restart valemaker` |
+| 503 "Máy chủ đang bận" khi đăng nhập | Quá nhiều người đăng nhập cùng lúc (hoặc bị spam). Đợi vài giây; nếu kéo dài, kiểm luật rate limit trên Cloudflare |
+| Game trắng, console báo "Content Security Policy" | Đặt `CSP_REPORT_ONLY=1`, restart, chụp lỗi console gửi Claude; xong nhớ xóa dòng đó |
+| Sau khi cập nhật lên bản có T-101 ai cũng bị đăng xuất | Bình thường: cookie đổi tên thành `__Host-myfarm_session`, mọi người đăng nhập lại một lần |
 | Migration từ chối | Thiếu `-- --prod`, `NODE_ENV` khác `production`, hoặc URL không kết thúc bằng `/myfarm_prod` |
 | Người chơi thấy bản cũ | Purge cache trên Cloudflare; tải lại mạnh (Ctrl+Shift+R) |

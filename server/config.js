@@ -59,9 +59,10 @@ export function readConfig(env = process.env) {
     publicAppOrigin = appUrl.origin;
   }
   const trustProxy = env.TRUST_PROXY || '';
-  if (trustProxy !== '' && trustProxy !== 'cloudflare') throw new Error('TRUST_PROXY chỉ nhận cloudflare hoặc để trống.');
+  if (!['', 'cloudflare', 'none'].includes(trustProxy)) throw new Error('TRUST_PROXY chỉ nhận cloudflare, none hoặc để trống ngoài production.');
+  if (production && !trustProxy) throw new Error('Production cần TRUST_PROXY=cloudflare hoặc TRUST_PROXY=none.');
   const staticDir = env.STATIC_DIR || '';
-  return { production, port, databaseUrl, sessionTtlDays, publicAppOrigin, trustProxy, staticDir };
+  return { production, port, databaseUrl, sessionTtlDays, publicAppOrigin, trustProxy, staticDir, cspReportOnly: env.CSP_REPORT_ONLY === '1' };
 }
 
 // Production chỉ được migrate khi cả môi trường và cờ xác nhận khớp.
