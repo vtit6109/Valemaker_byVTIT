@@ -19,8 +19,10 @@ label { cursor: inherit; } /* T-076: Chrome mặc định label = default → gi
 #c { width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
 #c:active { cursor: var(--cursor-grabbing); }
 #c, .touch-stick { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.touch-stick { display: none; position: fixed; z-index: 4; width: 112px; height: 112px; margin: -56px 0 0 -56px; border: 2px solid #fffaf0b3; border-radius: 50%; background: #31482b59; pointer-events: none; touch-action: none; }
+.touch-stick { display: none; position: fixed; z-index: 4; width: 112px; height: 112px; left: calc(env(safe-area-inset-left, 0px) + 16px); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); opacity: .45; border: 2px solid #fffaf0b3; border-radius: 50%; background: #31482b59; pointer-events: none; touch-action: none; }
 .input-touch .touch-stick { display: grid; place-items: center; }
+.input-touch.touch-menu-open .touch-stick, .touch-stick[hidden] { display: none; }
+.touch-stick.active { opacity: .9; }
 .touch-stick-knob { width: 44px; height: 44px; border-radius: 50%; background: #fffaf0b3; border: 2px solid #42694680; }
 #touchWorkActions { display: none; position: fixed; left: 50%; bottom: calc(114px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5; gap: 6px; }
 .input-touch #touchWorkActions, .touch-placement-actions { display: flex; gap: 6px; }

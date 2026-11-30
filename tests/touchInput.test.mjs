@@ -9,7 +9,7 @@ function environment(run, coarse = false) {
   const previous = { window: globalThis.window, document: globalThis.document };
   class Node {
     listeners = new Map(); children = []; style = {}; hidden = false; captures = new Set();
-    classList = { values: new Set(), toggle(c, on) { on ? this.values.add(c) : this.values.delete(c); } };
+    classList = { values: new Set(), toggle(c, on) { on ? this.values.add(c) : this.values.delete(c); }, add(c) { this.values.add(c); }, remove(c) { this.values.delete(c); } };
     addEventListener(type, fn, options = {}) {
       const capture = typeof options === 'boolean' ? options : !!options.capture;
       const entry = { fn, capture };
@@ -26,7 +26,7 @@ function environment(run, coarse = false) {
     releasePointerCapture(id) { this.captures.delete(id); dispatch('lostpointercapture', { pointerId: id }); }
   }
   const win = new Node(), doc = new Node(), canvas = new Node();
-  win.matchMedia = () => ({ matches: coarse }); doc.body = new Node(); doc.createElement = () => new Node();
+  win.matchMedia = () => ({ matches: coarse }); doc.body = new Node(); doc.createElement = () => { const node = new Node(); node.rect = { left: 44, top: 544, width: 112, height: 112 }; return node; };
   globalThis.window = win; globalThis.document = doc;
   const bus = new EventBus(), modes = [], taps = [], actions = [], camera = [];
   bus.on('input:mode', e => modes.push(e.mode));
@@ -94,19 +94,18 @@ test('chế độ mặc định theo coarse, đổi touch/pen/mouse/phím cả t
   assert.deepEqual(e.input.moveVector(), { x: 0, y: 0 });
 }, true));
 
-test('cần floating góc trái dưới: analog, giới hạn biên độ, chạy và dừng khi thả', () => environment(e => {
-  e.dispatch('pointerdown', { clientX: 120, clientY: 550 });
+test('cần cố định góc trái dưới: analog, giới hạn biên độ, chạy và dừng khi thả', () => environment(e => {
+  e.dispatch('pointerdown', { clientX: 100, clientY: 600 });
   const stick = e.doc.body.children[0];
-  assert.equal(stick.hidden, false); assert.equal(stick.style.left, '120px');
-  assert.equal(stick.style.top, '550px');
-  e.dispatch('pointermove', { clientX: 148, clientY: 550 });
+  assert.equal(stick.hidden, false); assert.ok(stick.classList.values.has('active'));
+  e.dispatch('pointermove', { clientX: 128, clientY: 600 });
   assert.deepEqual(e.input.moveVector(), { x: .5, y: 0 });
   assert.equal(e.input.down('run'), false);
-  e.dispatch('pointermove', { clientX: 120, clientY: 450 });
+  e.dispatch('pointermove', { clientX: 100, clientY: 500 });
   assert.deepEqual(e.input.moveVector(), { x: 0, y: 1 }); assert.equal(e.input.down('run'), true);
-  e.dispatch('pointerup', { clientX: 120, clientY: 450, timeStamp: 100 });
+  e.dispatch('pointerup', { clientX: 100, clientY: 500, timeStamp: 100 });
   assert.deepEqual(e.input.moveVector(), { x: 0, y: 0 }); assert.equal(e.input.down('run'), false);
-  assert.equal(stick.hidden, true); assert.deepEqual(e.camera, []); assert.deepEqual(e.taps, []);
+  assert.equal(stick.hidden, false); assert.deepEqual(e.camera, []); assert.deepEqual(e.taps, []);
 }));
 
 test('ngưỡng chạy 85%; cộng cần với WASD và chuẩn hóa đường chéo', () => environment(e => {
@@ -176,7 +175,7 @@ test('cancel, mất capture, blur, orientationchange, mở bảng và đổi thi
     assert.equal(e.input.down('run'), true);
     end();
     assert.deepEqual(e.input.moveVector(), { x: 0, y: 0 });
-    assert.equal(e.input.down('run'), false); assert.equal(e.doc.body.children[0].hidden, true);
+    assert.equal(e.input.down('run'), false); assert.equal(e.doc.body.children[0].classList.values.has('active'), false);
     e.dispatch('pointerup', { timeStamp: 100 });
   }
   assert.deepEqual(e.taps, []); assert.ok(e.resets >= 5);
@@ -194,7 +193,7 @@ test('resetTouch hủy cần/capture/tap, giữ quyền điều khiển kể c�
   assert.equal(e.input.enabled, true);
   assert.deepEqual(e.input.moveVector(), { x: 0, y: 0 });
   assert.equal(e.canvas.hasPointerCapture(1), false);
-  assert.equal(e.doc.body.children[0].hidden, true);
+  assert.equal(e.doc.body.children[0].classList.values.has('active'), false);
   e.dispatch('pointerup', { timeStamp: 100 });
   assert.deepEqual(e.taps, []);
   e.input.enabled = false; e.input.resetTouch();
@@ -230,15 +229,14 @@ test('resize nhỏ/thanh địa chỉ giữ cần, đổi kích thước canvas 
   e.dispatch('pointerup', { timeStamp: 100 }); assert.equal(e.taps.length, 0);
 }));
 
-test('chạm nhanh vùng cần đánh dấu fromStick; kéo rồi về tâm không biến thành tap', () => environment(e => {
+test('chạm nhanh vùng cần không phát tap; kéo rồi về tâm không biến thành tap', () => environment(e => {
   e.dispatch('pointerdown', { clientX: 100, clientY: 600 });
   e.dispatch('pointerup', { clientX: 100, clientY: 600, timeStamp: 100 });
-  assert.equal(e.taps.length, 1); assert.equal(e.taps[0].x, 100);
-  assert.equal(e.taps[0].fromStick, true);
+  assert.equal(e.taps.length, 0);
   e.dispatch('pointerdown', { clientX: 100, clientY: 600 });
   e.dispatch('pointermove', { clientX: 150, clientY: 600 });
   e.dispatch('pointerup', { clientX: 100, clientY: 600, timeStamp: 100 });
-  assert.equal(e.taps.length, 1);
+  assert.equal(e.taps.length, 0);
 }));
 
 test('ngón kéo đồ/làm liên tục được bắt trước camera/cần; ngón thêm không tạo tap', () => environment(e => {
@@ -292,13 +290,13 @@ test('PC giữ WASD/Shift, ngưỡng kéo 6px, nhấp Mouse0 và cuộn; không 
 test('T-051: tắt cần thì chạm góc trái-dưới thành tap/camera; tắt giữa lúc giữ cần thì thả cần', () => environment(e => {
   const stick = e.doc.body.children[0];
   e.input.setTouchStick(false);
-  e.dispatch('pointerdown', { clientX: 120, clientY: 550 });
+  e.dispatch('pointerdown', { clientX: 100, clientY: 600 });
   assert.equal(stick.hidden, true); assert.deepEqual(e.camera, [['down', 1]]);
-  e.dispatch('pointerup', { clientX: 120, clientY: 550, timeStamp: 50 });
+  e.dispatch('pointerup', { clientX: 100, clientY: 600, timeStamp: 50 });
   assert.equal(e.taps.length, 1); assert.equal(e.taps[0].fromStick, undefined);
   e.input.setTouchStick(true);
-  e.dispatch('pointerdown', { pointerId: 2, clientX: 120, clientY: 550, timeStamp: 100 });
-  e.dispatch('pointermove', { pointerId: 2, clientX: 148, clientY: 550, timeStamp: 110 });
+  e.dispatch('pointerdown', { pointerId: 2, clientX: 100, clientY: 600, timeStamp: 100 });
+  e.dispatch('pointermove', { pointerId: 2, clientX: 128, clientY: 600, timeStamp: 110 });
   assert.deepEqual(e.input.moveVector(), { x: .5, y: 0 });
   e.input.setTouchStick(false);
   assert.deepEqual(e.input.moveVector(), { x: 0, y: 0 }); assert.equal(stick.hidden, true);
@@ -306,4 +304,26 @@ test('T-051: tắt cần thì chạm góc trái-dưới thành tap/camera; tắt
   assert.deepEqual(e.input.moveVector(), { x: 0, y: 0 });
   e.dispatch('pointerup', { pointerId: 2, clientX: 170, clientY: 550, timeStamp: 130 });
   assert.equal(e.taps.length, 1); // ngón cần cũ không tạo tap
+}));
+
+test('T-103: cài đặt cũ mặc định bật cần, lưu được trạng thái tắt', () => {
+  const store = memoryStore(), bus = new EventBus();
+  assert.equal(new Settings(bus, store).data.touchStick, true);
+  store.setItem('myfarm.settings', JSON.stringify({ version: 3 }));
+  const settings = new Settings(bus, store);
+  assert.equal(settings.data.touchStick, true);
+  settings.set('touchStick', false);
+  assert.equal(new Settings(bus, store).data.touchStick, false);
+});
+
+test('T-103: ngoài vòng cần vẫn là tap, trong vòng điều khiển di chuyển', () => environment(e => {
+  e.input.setTouchStick(true);
+  e.dispatch('pointerdown', { clientX: 250, clientY: 600 });
+  e.dispatch('pointerup', { clientX: 250, clientY: 600, timeStamp: 50 });
+  assert.equal(e.taps.length, 1);
+  e.dispatch('pointerdown', { clientX: 100, clientY: 600 });
+  e.dispatch('pointermove', { clientX: 128, clientY: 600 });
+  assert.equal(e.input.moveVector().x, .5);
+  e.dispatch('pointerup', { clientX: 128, clientY: 600 });
+  assert.equal(e.input.moveVector().x, 0);
 }));

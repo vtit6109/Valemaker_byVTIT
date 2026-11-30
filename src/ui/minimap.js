@@ -56,7 +56,7 @@ export function createMinimap({ td, river, ponds, tiles, settings, bus, getMarke
   }
   function drawLarge(position, facing) {
     const size = large.clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1), pixels = Math.round(size * dpr);
-    if (!pixels) return;
+    if (size < 32 || !pixels) return;
     if (large.width !== pixels || large.height !== pixels) large.width = large.height = pixels;
     const c = largeCtx, scale = size / Math.max(td.NX, td.NY), ox = (size - td.NX * scale) / 2, oy = (size - td.NY * scale) / 2;
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, size, size);
@@ -78,8 +78,10 @@ export function createMinimap({ td, river, ponds, tiles, settings, bus, getMarke
     const name = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'][Math.round(heading / 45) % 8];
     if (name !== lastName) { root.setAttribute('aria-label', `La bàn: đang nhìn hướng ${name}`); lastName = name; }
     if (now - lastDraw < 100 || (!force && !needsRedraw(last, position.x, position.z, heading, now))) return;
+    const size = canvas.clientWidth;
+    if (size < 32) return;
     last = { x: position.x, z: position.z, heading, time: now }; lastDraw = now; force = false;
-    const size = canvas.clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1), pixels = Math.round(size * dpr);
+    const dpr = Math.min(2, window.devicePixelRatio || 1), pixels = Math.round(size * dpr);
     if (canvas.width !== pixels || canvas.height !== pixels) canvas.width = canvas.height = pixels;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, size, size);
     const mid = size / 2, radius = mid - 4, k = settings.data.minimapZoom === 'near' ? 2.4 : 1.2;

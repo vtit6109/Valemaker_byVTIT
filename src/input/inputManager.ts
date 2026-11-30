@@ -138,7 +138,7 @@ export class InputManager {
     if (this.touchControls) this.touchControls.interaction = interaction;
   }
 
-  /** T-051: cần di chuyển cảm ứng chỉ bật khi lái máy kéo. */
+  /** Bật hoặc tắt cần di chuyển cảm ứng theo trạng thái game. */
   setTouchStick(on: boolean): void { this.touchControls?.setStickEnabled(on); }
 
   /** Hủy cử chỉ/capture đang giữ mà không thay đổi quyền điều khiển. */

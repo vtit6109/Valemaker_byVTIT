@@ -1265,7 +1265,8 @@ async function main() {
     updateHover(); apply();
   });
   input.setTouchInteraction({
-    wants(x, y) {
+    wants(x, y, stickArea) {
+      if (stickArea) return false;
       if (!placement.preview || !ghost?.isEnabled() || !hover) return false;
       // Bắt cả thân/mái mô hình nhô lên khỏi footprint khi nhìn nghiêng.
       if (scene.pick(x, y, mesh => mesh === ghost, true, cam)?.hit) return true;
@@ -1332,7 +1333,10 @@ async function main() {
   $('autoGraphics').onchange = e => settings.set('autoReduceGraphics', e.target.checked);
   $('cameraFollow').checked = settings.data.cameraFollow;
   $('cameraFollow').onchange = e => settings.set('cameraFollow', e.target.checked);
+  $('touchStick').checked = settings.data.touchStick;
+  $('touchStick').onchange = e => settings.set('touchStick', e.target.checked);
   bus.on('settings:change', ({ path }) => {
+    if (path === '*' || path === 'touchStick') $('touchStick').checked = settings.data.touchStick;
     if (path === '*' || path === 'graphics' || path === 'graphics.brightness') applyBrightness();
     if (path === '*' || path === 'autoReduceGraphics' || path === 'graphics' || (path.startsWith('graphics.') && path !== 'graphics.brightness')) { applyGraphics(); updateFarForestQuality(); }
   });
@@ -1591,7 +1595,7 @@ async function main() {
       .map(o => ({ x: td.X0 + o.c + .5, z: td.Y0 + o.r + .5, icon: o.item.id === FUEL_STATION.id ? '⛽' : '◆' })),
   ] });
   compass.refreshFarm(farm, gameNow());
-  let touchHudTick = 0;
+  let touchHudTick = 0, minimapWarned = false;
   scene.onBeforeRenderObservable.add(() => {
     const realDt = engine.getDeltaTime() / 1000;
     const dt = Math.min(realDt, 0.05);
@@ -1627,8 +1631,7 @@ async function main() {
         if (input.enabled) { hoverCamPos.copyFrom(cam.position); hoverCamTarget.copyFrom(cam.target); updateHover(); }
       }
     }
-    // Điện thoại: chỉ hiện cần di chuyển khi lái máy kéo; đi bộ bằng chạm ô.
-    input.setTouchStick(vehicle.driving);
+    input.setTouchStick((settings.data.touchStick || vehicle.driving) && input.enabled && !document.body.classList.contains('touch-menu-open'));
     input.moveVector(manualMove);
     if ((manualMove.x || manualMove.y || !input.enabled || !player.controllable || vehicle.driving) && (work.current || work.pending.length)) {
       if ((manualMove.x || manualMove.y) && input.enabled && player.controllable && !vehicle.driving && input.down('useToolHold') && walkHoldTool(tool)) {
@@ -1695,13 +1698,14 @@ async function main() {
       cropView.cull();
     }
     env.camPos.copyFrom(cam.position);
-    compass.update(cam.alpha, position, vehicle.driving ? vehicle.root.rotation.y : player.facing, performance.now());
+    try { compass.update(cam.alpha, position, vehicle.driving ? vehicle.root.rotation.y : player.facing, performance.now()); }
+    catch (error) { if (!minimapWarned) { minimapWarned = true; console.warn('[minimap] Không thể vẽ bản đồ', error); } }
     weather.update(dt, cam, position, gameNow(), farm.epoch, weatherResync, realDt);
     weatherResync = false;
     gameAudio.update(dt, position);
     // Real elapsed time, independent of the sky slider, pause and sleep controls.
     const frameTime = performance.now();
-    if (frameTime >= farmTick) { farmTick = frameTime + 1000; const now = gameNow(); refreshFarm(now); compass.refreshFarm(farm, now); }
+    if (frameTime >= farmTick) { farmTick = frameTime + 1000; const now = gameNow(); refreshFarm(now); try { compass.refreshFarm(farm, now); } catch (error) { if (!minimapWarned) { minimapWarned = true; console.warn('[minimap] Không thể vẽ bản đồ', error); } } }
     sky.update(dt);
     if (frameTime >= regrowTick) { regrowTick = frameTime + 500; syncRegrowth(); }
     tiles.update();

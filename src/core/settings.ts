@@ -46,6 +46,7 @@ export interface SettingsData {
   autoReduceGraphics: boolean;
   /** T-057: camera tự xoay ra sau lưng hướng đi. */
   cameraFollow: boolean;
+  touchStick: boolean;
 }
 
 export const QUALITY_PRESETS: Record<QualityLevel, Omit<GraphicsSettings, "preset" | "brightness">> = {
@@ -75,6 +76,7 @@ export function defaultSettings(touch = false): SettingsData {
     minimapZoom: "far",
     autoReduceGraphics: true,
     cameraFollow: true,
+    touchStick: true,
   };
 }
 
@@ -151,6 +153,7 @@ export class Settings {
       }
       // Additive preference: old settings inherit true without a schema/version change.
       data.autoReduceGraphics = typeof parsed.autoReduceGraphics === 'boolean' ? parsed.autoReduceGraphics : true;
+      data.touchStick = typeof parsed.touchStick === 'boolean' ? parsed.touchStick : true;
       data.cameraFollow = typeof parsed.cameraFollow === 'boolean' ? parsed.cameraFollow : true;
       data.showMinimap = typeof parsed.showMinimap === 'boolean' ? parsed.showMinimap : true;
       data.minimapRotate = typeof parsed.minimapRotate === 'boolean' ? parsed.minimapRotate : true;

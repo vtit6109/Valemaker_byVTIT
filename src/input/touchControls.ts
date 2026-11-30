@@ -16,7 +16,6 @@ export interface TouchInteraction {
 export class TouchControls {
   private events = new AbortController();
   private gestures = new Gestures();
-  private stickGesture = new Gestures();
   private fingers = new Set<number>();
   private stickId: number | null = null;
   private originX = 0;
@@ -24,7 +23,7 @@ export class TouchControls {
   private actionId: number | null = null;
   private actionFingers = new Set<number>();
   interaction: TouchInteraction | null = null;
-  /** T-051: đi bộ bằng chạm ô; cần di chuyển chỉ bật khi lái máy kéo. */
+  /** Cần cố định chỉ bắt ngón bắt đầu gần vòng cần. */
   private stickOn = true;
   private size: { width: number; height: number };
   private stick = document.createElement("div");
@@ -73,9 +72,10 @@ export class TouchControls {
     if (!this.isTouch(e)) return;
     if (!this.input.enabled) { e.stopImmediatePropagation(); return; }
     this.fingers.add(e.pointerId);
-    if (this.stickId !== null) this.stickGesture.reset();
     const r = this.canvas.getBoundingClientRect();
-    const stickArea = this.stickOn && this.stickId === null && e.clientX - r.left < r.width / 2 && e.clientY - r.top > r.height / 2;
+    const sr = this.stick.getBoundingClientRect();
+    const cx = sr.left + sr.width / 2, cy = sr.top + sr.height / 2;
+    const stickArea = this.stickOn && this.stickId === null && Math.hypot(e.clientX - cx, e.clientY - cy) <= sr.width / 2 + 16;
     if (this.actionFingers.size || (!this.gestures.count && this.interaction?.wants(e.clientX - r.left, e.clientY - r.top, stickArea))) {
       const first = !this.actionFingers.size;
       if (first) this.actionId = e.pointerId;
@@ -88,9 +88,8 @@ export class TouchControls {
     }
     if (stickArea) {
       this.stickId = e.pointerId;
-      if (!this.gestures.count) this.stickGesture.feed({ id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, type: 'down' });
-      this.originX = e.clientX; this.originY = e.clientY;
-      this.stick.style.left = `${e.clientX}px`; this.stick.style.top = `${e.clientY}px`;
+      this.originX = cx; this.originY = cy;
+      this.stick.classList.add('active');
       this.knob.style.transform = "translate(0px, 0px)";
       this.stick.hidden = false;
       this.canvas.setPointerCapture(e.pointerId);
@@ -111,7 +110,6 @@ export class TouchControls {
       e.preventDefault(); e.stopImmediatePropagation(); return;
     }
     if (e.pointerId === this.stickId) {
-      this.stickGesture.feed({ id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, type: 'move' });
       const dx = e.clientX - this.originX, dy = e.clientY - this.originY;
       const scale = Math.max(RADIUS, Math.hypot(dx, dy));
       this.input.setTouchMove(dx / scale, -dy / scale);
@@ -133,16 +131,12 @@ export class TouchControls {
       if (this.canvas.hasPointerCapture(e.pointerId)) this.canvas.releasePointerCapture(e.pointerId);
       e.preventDefault(); e.stopImmediatePropagation();
     } else if (e.pointerId === this.stickId) {
-      const gesture = this.stickGesture.feed({ id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, type: cancelled ? 'cancel' : 'up' });
       this.stickId = null;
       this.input.setTouchMove(0, 0);
-      this.stick.hidden = true;
+      this.stick.classList.remove('active');
+      this.knob.style.transform = 'translate(0px, 0px)';
       // Xóa ID trước release: lostpointercapture có thể phát đồng bộ.
       if (this.canvas.hasPointerCapture(e.pointerId)) this.canvas.releasePointerCapture(e.pointerId);
-      // Entry chỉ cho tap vùng cần đi khi tay không, không dùng công cụ nhầm ô.
-      if (gesture === 'tap' && !this.fingers.size && this.input.enabled) {
-        this.input.updatePointer(e.clientX, e.clientY); this.bus.emit('input:tap', { ...this.input.pointer, fromStick: true });
-      }
       e.preventDefault(); e.stopImmediatePropagation();
     } else {
       this.input.updatePointer(e.clientX, e.clientY);
@@ -153,23 +147,28 @@ export class TouchControls {
   }
 
   setStickEnabled(on: boolean): void {
+    const hide = !on || !this.input.enabled;
+    if (this.stick.hidden !== hide) this.stick.hidden = hide;
     if (this.stickOn === on) return;
     this.stickOn = on;
     if (on || this.stickId === null) return;
     // Tắt giữa lúc đang giữ cần (vừa xuống xe): thả cần, ngón đó không làm gì nữa.
     const id = this.stickId;
-    this.stickId = null; this.fingers.delete(id); this.stickGesture.reset();
+    this.stickId = null; this.fingers.delete(id);
     this.input.setTouchMove(0, 0); this.stick.hidden = true;
+    this.stick.classList.remove('active'); this.knob.style.transform = 'translate(0px, 0px)';
     if (this.canvas.hasPointerCapture(id)) this.canvas.releasePointerCapture(id);
   }
 
   reset(): void {
     const ids = [...this.fingers];
-    this.fingers.clear(); this.gestures.reset(); this.stickGesture.reset(); this.stickId = null;
+    this.fingers.clear(); this.gestures.reset(); this.stickId = null;
     const acting = this.actionId !== null;
     this.actionId = null; this.actionFingers.clear();
     if (acting) this.interaction?.end(true);
-    this.input.setTouchMove(0, 0); this.stick.hidden = true;
+    this.input.setTouchMove(0, 0); this.stick.classList.remove('active');
+    this.knob.style.transform = 'translate(0px, 0px)';
+    this.stick.hidden = !this.stickOn || !this.input.enabled;
     if (ids.length) this.resetCamera();
     for (const id of ids) if (this.canvas.hasPointerCapture(id)) this.canvas.releasePointerCapture(id);
   }
