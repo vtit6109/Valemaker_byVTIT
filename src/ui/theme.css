@@ -699,3 +699,10 @@ body:has(#minimap.compass-only) #tileStatus { top: 184px; }
 .input-touch #cursorChip, .input-touch #cursorIntro { display: none; }
 @media (max-width: 1099px) { #cursorChip .cursor-full { display: none; } #cursorChip .cursor-short { display: inline; } }
 @media (prefers-reduced-motion: reduce) { #cursorChip { animation: none !important; } }
+
+/* T-099: keep the level and placement guidance readable within the HUD. */
+button.guideClaim { background: #dcefd4; border-color: #78a66c; color: #264d25; }
+#farmHud .levelCard .hudRow { flex-wrap: nowrap; }
+.levelCard .hudRow > b { white-space: nowrap; }
+#farmHud #xpLabel { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#toolName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

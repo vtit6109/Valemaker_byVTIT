@@ -1593,7 +1593,8 @@ async function main() {
   compass.refreshFarm(farm, gameNow());
   let touchHudTick = 0;
   scene.onBeforeRenderObservable.add(() => {
-    const dt = Math.min(engine.getDeltaTime() / 1000, 0.05);
+    const realDt = engine.getDeltaTime() / 1000;
+    const dt = Math.min(realDt, 0.05);
     env.time = (performance.now() - t0) / 1000;
     // Thu dần góc nhìn khi zoom xa; ở gần giữ nguyên giới hạn cũ.
     cam.upperBetaLimit = 2.05 - 0.8 * Math.min(1, Math.max(0, (cam.radius - 60) / 5));
@@ -1695,7 +1696,7 @@ async function main() {
     }
     env.camPos.copyFrom(cam.position);
     compass.update(cam.alpha, position, vehicle.driving ? vehicle.root.rotation.y : player.facing, performance.now());
-    weather.update(dt, cam, position, gameNow(), farm.epoch, weatherResync);
+    weather.update(dt, cam, position, gameNow(), farm.epoch, weatherResync, realDt);
     weatherResync = false;
     gameAudio.update(dt, position);
     // Real elapsed time, independent of the sky slider, pause and sleep controls.

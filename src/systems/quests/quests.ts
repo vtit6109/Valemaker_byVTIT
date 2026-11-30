@@ -73,20 +73,37 @@ export class Quests {
     return Math.floor(this.seed / 0x100000000 * limit);
   }
 
-  private generate(level: number, now: number): Quest | null {
+  private generate(level: number, now: number, replacingId?: number): Quest | null {
     const expiresAt = now + QUEST_DURATION_MS;
     const pool = itemsWithAssets(QUEST_ITEMS, this.context.assetIds).filter(item => item.requiredLevel <= level && (FEATURES.animals || !('food' in item)) &&
       questCapacity(item, now, expiresAt, this.context.epoch) > 0 &&
       (level > 2 || ('growthSeconds' in item && item.seasons.includes(seasonAt(now, this.context.epoch).season))));
     if (!pool.length || !Number.isSafeInteger(expiresAt)) return null;
-    const tier = this.random(level <= 2 ? 3 : QUEST_TIERS.length), count = 1 + this.random(Math.min(3, pool.length));
-    const goals: QuestGoal[] = [];
-    for (let i = 0; i < count; i++) {
-      const item = pool.splice(this.random(pool.length), 1)[0];
-      goals.push({ itemId: item.id, target: Math.min(QUEST_TIERS[tier].harvests,
-        questCapacity(item, now, expiresAt, this.context.epoch)), done: 0 });
+    const tierCount = level <= 2 ? 3 : QUEST_TIERS.length;
+    const signature = (q: Pick<Quest, 'tier' | 'goals'>) =>
+      `${q.tier}:${q.goals.map(g => `${g.itemId}:${g.target}`).sort().join(',')}`;
+    const existing = new Set(this.active.filter(q => q.id !== replacingId).map(signature));
+    let candidate: Pick<Quest, 'tier' | 'goals'>;
+    let attempts = 0;
+    do {
+      const tier = this.random(tierCount), count = 1 + this.random(Math.min(3, pool.length));
+      const available = [...pool], goals: QuestGoal[] = [];
+      for (let i = 0; i < count; i++) {
+        const item = available.splice(this.random(available.length), 1)[0];
+        goals.push({ itemId: item.id, target: Math.min(QUEST_TIERS[tier].harvests,
+          questCapacity(item, now, expiresAt, this.context.epoch)), done: 0 });
+      }
+      candidate = { tier, goals };
+      attempts++;
+    } while (existing.has(signature(candidate)) && attempts <= 8);
+    if (pool.length === 1 && existing.has(signature(candidate))) {
+      for (let tier = 0; tier < tierCount; tier++) {
+        const alternative = { tier, goals: [{ ...candidate.goals[0], target: Math.min(QUEST_TIERS[tier].harvests,
+          questCapacity(pool[0], now, expiresAt, this.context.epoch)) }] };
+        if (!existing.has(signature(alternative))) { candidate = alternative; break; }
+      }
     }
-    return { id: this.nextId++, tier, goals, startedAt: now, expiresAt };
+    return { id: this.nextId++, ...candidate, startedAt: now, expiresAt };
   }
 
   list(): Quest[] { return this.active.map(copyQuest); }
@@ -103,7 +120,7 @@ export class Quests {
   claim(id: number, level: number, now = this.context.now): boolean {
     const q = this.active.find(q => q.id === id);
     if (!q || !Number.isSafeInteger(now) || !Number.isSafeInteger(now + QUEST_DURATION_MS) || now < q.startedAt || now < this.changedAt || !this.rewardFor(id) || !Number.isSafeInteger(this.nextId + 1)) return false;
-    const replacement = this.generate(level, now);
+    const replacement = this.generate(level, now, id);
     if (!replacement) return false;
     this.active[this.active.indexOf(q)] = replacement;
     this.revision++;
@@ -119,7 +136,7 @@ export class Quests {
     const price = this.changePrice(id, now);
     if (!price) return false;
     const index = this.active.findIndex(q => q.id === id);
-    const replacement = this.generate(level, now);
+    const replacement = this.generate(level, now, id);
     if (!replacement) return false;
     this.active[index] = replacement;
     if (!price.coins) this.nextFreeChangeAt = now + QUEST_CHANGE_FREE_MS;
@@ -131,7 +148,7 @@ export class Quests {
   refresh(level: number, now: number): void {
     if (!Number.isSafeInteger(now) || !Number.isSafeInteger(now + QUEST_DURATION_MS) || now < this.changedAt) return;
     for (let i = 0; i < this.active.length; i++) if (!complete(this.active[i]) && now >= this.active[i].expiresAt && Number.isSafeInteger(this.nextId + 1)) {
-      const replacement = this.generate(level, now);
+      const replacement = this.generate(level, now, this.active[i].id);
       if (replacement) { this.active[i] = replacement; this.revision++; }
     }
   }
@@ -180,7 +197,7 @@ export class Quests {
       });
       if (impossible) {
         if (Number.isSafeInteger(quests.nextId + 1)) {
-          const replacement = quests.generate(level, context.now);
+          const replacement = quests.generate(level, context.now, q.id);
           if (replacement) quests.active[i] = replacement;
         }
       }

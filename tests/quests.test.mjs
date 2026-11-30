@@ -327,3 +327,30 @@ test('nạp nhiệm vụ khi không có món phù hợp giữ thẻ và không �
   assert.equal(quests.claim(complete.active[0].id, 1, 0), false);
   assert.deepEqual(quests.exportState(), complete);
 });
+
+test('thẻ mới tránh trùng chữ ký qua seed, nhận thưởng và đổi nhiệm vụ', () => {
+  const signature = q => `${q.tier}:${q.goals.map(g => `${g.itemId}:${g.target}`).sort().join(',')}`;
+  for (const mode of ['claim', 'change']) for (const level of [1, 3, 10]) for (let seed = 0; seed < 200; seed++) {
+    const q = new Quests(seed, level);
+    const check = () => assert.equal(new Set(q.list().map(signature)).size, 3, `level=${level} seed=${seed}`);
+    check();
+    for (let i = 0; i < 20; i++) {
+      const id = q.list()[i % 3].id;
+      if (mode === 'claim') { q.debugComplete(); assert.equal(q.claim(id, level, 0), true); }
+      else assert.equal(q.change(id, level, 0), true);
+      check();
+    }
+  }
+});
+
+test('pool một món đổi tier và save cũ có thẻ trùng được giữ nguyên', () => {
+  const context = { epoch: 0, now: 0, assetIds: ['cai_ngot'] };
+  const q = new Quests(4, 1, context);
+  assert.equal(new Set(q.list().map(card => card.tier)).size, 3);
+  const state = q.exportState();
+  state.active[1] = { ...clone(state.active[0]), id: state.active[1].id };
+  const loaded = Quests.importState(state, 1, context);
+  assert.deepEqual(loaded.list(), state.active);
+  assert.equal(loaded.change(state.active[0].id, 1, 0), true);
+  assert.notEqual(loaded.list()[0].tier, loaded.list()[1].tier);
+});

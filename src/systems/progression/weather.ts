@@ -43,3 +43,9 @@ export function isRain(name: WeatherName): boolean { return name === 'rain' || n
 export function migrateWeatherEffects(value: unknown): WeatherEffects {
   return value === 'sunny' ? 'sunny' : 'auto';
 }
+
+/** Accumulate real seconds, limiting a stalled frame to one second. */
+export function rainTick(timer: number, realDt: number): { timer: number; water: boolean } {
+  const next = timer + Math.max(0, Math.min(1, realDt));
+  return next >= 4 ? { timer: next - 4, water: true } : { timer: next, water: false };
+}

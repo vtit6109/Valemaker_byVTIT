@@ -47,7 +47,7 @@ export function createGameUI(panels, input = null) {
     get 6() { return `Đắp đất · giữ ${key('useToolHold', 'KeyE')}`; },
     get 7() { return `San phẳng · giữ ${key('useToolHold', 'KeyE')}`; }, 8: 'Đổ nước',
     9: 'Sơn nền',
-    get 10() { return `Đặt đồ · ${key('rotate', 'KeyR')} xoay`; },
+    get 10() { const item = itemButtons.get($('itemSel').value)?.item; return item ? `Đặt ${item.name} · nhấp ô (hoặc giữ ${key('useToolHold', 'KeyE')} trước mặt) · ${key('rotate', 'KeyR')} xoay · ${key('pause', 'Escape')} hủy` : 'Đặt đồ · chọn món trong bảng'; },
     11: 'Dỡ bỏ', 12: 'Cho vật nuôi ăn', 13: `Vòi tưới · ${SPRINKLER_COST} huy chương · vùng 3×3`,
     get 14() { return `Di chuyển · chọn trang trí / nội thất đã mua · ${key('pause', 'Escape')} hủy`; },
   };
@@ -174,6 +174,7 @@ export function createGameUI(panels, input = null) {
       if (selected) selectItemGroup(itemGroup(selected.item));
       const label = $('itemSel').selectedOptions[0]?.textContent ?? 'Chọn đồ đặt';
       $('itemToggle').textContent = label.split(' (')[0];
+      if (selectedTool === 10) $('toolName').textContent = names[10];
     },
   };
 }

@@ -2,7 +2,7 @@
 // Particles use the Blender sprites (rain_drop, splash, snowflake, soft).
 // Writes cloudCover / rainAmt / snowAmt / wetness / snowCover / rainbow into env,
 // waters farm tiles while it rains and keeps footprints in the snow.
-import { weatherAt, isRain, migrateWeatherEffects, WEATHER_SPELL_MS } from "../systems/progression/weather.ts";
+import { weatherAt, isRain, rainTick, migrateWeatherEffects, WEATHER_SPELL_MS } from "../systems/progression/weather.ts";
 import { B } from "../engine/babylon.ts";
 
 const WEATHER = {
@@ -112,7 +112,7 @@ export function createWeather(scene, env, terrain, tiles, water, options = {}) {
     footDirty = true;
   }
 
-  function update(dt, cam, playerPos, now, epoch, instant = false) {
+  function update(dt, cam, playerPos, now, epoch, instant = false, realDt = dt) {
     // Only the farm clock determines rain watering; visual interpolation never does.
     if (now !== undefined && epoch !== undefined) {
       const spell = Math.floor(Math.max(0, now - epoch) / WEATHER_SPELL_MS);
@@ -152,10 +152,10 @@ export function createWeather(scene, env, terrain, tiles, water, options = {}) {
 
     // rain waters tilled tiles
     if (isRain(name)) {
-      rainTimer += dt;
-      if (rainTimer >= 4) {
+      const tick = rainTick(rainTimer, realDt);
+      rainTimer = tick.timer;
+      if (tick.water) {
         if (options.onRain) options.onRain(); else tiles.waterAll();
-        rainTimer = 0;
       }
     } else rainTimer = 0;
     // rainbow when the rain stops while the sun is up
